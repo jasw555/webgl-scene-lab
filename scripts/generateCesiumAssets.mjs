@@ -83,7 +83,7 @@ const primitives = groups.map((group, material) => ({
   material,
 }));
 const gltf = {
-  asset: { version: '2.0', generator: 'WebGL 示例原创程序建筑', copyright: '本项目原创示例几何，可随项目使用' },
+  asset: { version: '2.0', generator: 'webgl-scene-lab', copyright: '本项目原创示例几何，可随项目使用' },
   scene: 0,
   scenes: [{ nodes: [0] }],
   nodes: [{ mesh: 0, name: '示例建筑组' }],

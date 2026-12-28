@@ -6,7 +6,7 @@ import NavigationBar from "./NavigationBar";
 function Layout(): React.JSX.Element {
   return (
     <div className={styles.container} id="global-layout-container" data-transparent-interactive="true">
-      <nav aria-label="WebGL 示例导航">
+      <nav aria-label="WebGL 场景与特效库导航">
         <NavigationBar />
       </nav>
 

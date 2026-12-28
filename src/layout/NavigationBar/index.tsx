@@ -45,9 +45,9 @@ function NavigationBar(): React.JSX.Element {
 
   return (
     <div className={styles.container}>
-      <Link className={styles.brand} to="/" aria-label="WebGL 示例首页">
+      <Link className={styles.brand} to="/" aria-label="WebGL 场景与特效库首页">
         <span className={styles.brandIcon} aria-hidden="true">W</span>
-        <strong>WebGL 示例</strong>
+        <strong>WebGL <span>场景与特效库</span></strong>
       </Link>
 
       <div className={styles.engines} role="group" aria-label="切换示例引擎">

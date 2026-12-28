@@ -1,6 +1,6 @@
-# WebGL 示例
+# WebGL 场景与特效库
 
-31 个 Three.js 示例和 50 个 CesiumJS 示例，用 React 和 TypeScript 编写。在左侧切换引擎，可以按分类浏览，也可以直接搜索示例名称。[在线演示](https://jasw555.github.io/threejs-react-examples/)
+WebGL Scene Lab 收录 31 个 Three.js 示例和 50 个 CesiumJS 示例，用 React 和 TypeScript 编写。在左侧切换引擎，可以按分类浏览，也可以直接搜索示例名称。[在线演示](https://jasw555.github.io/webgl-scene-lab/)
 
 ## 本地运行
 
@@ -17,10 +17,10 @@ pnpm dev
 
 | 示例 | 可以试什么 |
 | --- | --- |
-| [三维地图](https://jasw555.github.io/threejs-react-examples/#/map) | 点击省份让它升起，再点城市标记查看设备数量。 |
-| [全局看房](https://jasw555.github.io/threejs-react-examples/#/three/house-tour) | 在户型图上选一个房间，相机会绕开家具走过去。 |
-| [迁徙飞线](https://jasw555.github.io/threejs-react-examples/#/cesium/flylines) | 从武汉出发的五条航线共用一组速度和尾长控件。 |
-| [地形剖面](https://jasw555.github.io/threejs-react-examples/#/cesium/terrain-profile) | 沿山地剖线查看采样点，在图表上读出距离和高程。 |
+| [三维地图](https://jasw555.github.io/webgl-scene-lab/#/map) | 点击省份让它升起，再点城市标记查看设备数量。 |
+| [全局看房](https://jasw555.github.io/webgl-scene-lab/#/three/house-tour) | 在户型图上选一个房间，相机会绕开家具走过去。 |
+| [迁徙飞线](https://jasw555.github.io/webgl-scene-lab/#/cesium/flylines) | 从武汉出发的五条航线共用一组速度和尾长控件。 |
+| [地形剖面](https://jasw555.github.io/webgl-scene-lab/#/cesium/terrain-profile) | 沿山地剖线查看采样点，在图表上读出距离和高程。 |
 
 ## 源码目录
 
