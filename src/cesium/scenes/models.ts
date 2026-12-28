@@ -13,7 +13,7 @@ import {
 import type { Viewer } from 'cesium';
 import type { ExampleSession } from '../types';
 
-const assetDirectory = `${import.meta.env.BASE_URL}cesium-demo/`;
+const assetDirectory = `${import.meta.env?.BASE_URL ?? './'}cesium-demo/`;
 
 function errorMessage(error: unknown): string {
   if (error instanceof Error) return error.message;
@@ -56,18 +56,24 @@ async function setupModel(viewer: Viewer, report: (message: string) => void): Pr
     model,
   });
   let disposed = false;
+  let focusId = 0;
   const focus = (): void => {
     if (disposed || viewer.isDestroyed()) return;
-    // zoomTo 会等待模型包围球就绪；其 Promise 可能晚于页面卸载完成，回调必须重新检查所有权。
+    // 新定位会让上一次 zoomTo 以 false 结束，只有当前请求可以更新提示。
+    const id = ++focusId;
+    const isCurrent = (): boolean => id === focusId && !disposed && !viewer.isDestroyed();
     void viewer.zoomTo(entity, new HeadingPitchRange(CesiumMath.toRadians(30), CesiumMath.toRadians(-25), 360))
       .then((focused: boolean): void => {
-        if (focused && !disposed && !viewer.isDestroyed()) {
-          report('建筑已载入。拖动滑块调整朝向和大小。');
-          viewer.scene.requestRender();
+        if (!isCurrent()) return;
+        if (!focused) {
+          report('未能定位建筑，请检查模型资源或重试。');
+          return;
         }
+        report('建筑已载入。拖动滑块调整朝向和大小。');
+        viewer.scene.requestRender();
       })
       .catch((error: unknown): void => {
-        if (!disposed && !viewer.isDestroyed()) report(`模型加载失败：${errorMessage(error)}`);
+        if (isCurrent()) report(`模型加载失败：${errorMessage(error)}`);
       });
   };
   focus();

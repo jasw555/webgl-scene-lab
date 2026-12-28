@@ -4,7 +4,7 @@ export type ExampleEngine = "three" | "cesium";
 export function getExampleEngine(pathname: string): ExampleEngine {
   const segment = pathname.split("/").filter(Boolean)[0] ?? "";
   try {
-    return decodeURIComponent(segment) === "cesium" ? "cesium" : "three";
+    return decodeURIComponent(segment).toLowerCase() === "cesium" ? "cesium" : "three";
   } catch {
     return "three";
   }

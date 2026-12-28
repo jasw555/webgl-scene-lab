@@ -1,7 +1,9 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { mock, test } from "node:test";
 import { Clock, ClockStep, DataSourceCollection, EntityCollection, Event, GeoJsonDataSource, ImageryLayerCollection, JulianDate, OpenStreetMapImageryProvider, type Viewer } from "cesium";
 import { setupLayers } from "../src/cesium/scenes/layers.ts";
+import { setupModels } from "../src/cesium/scenes/models.ts";
 import { setupVisualization } from "../src/cesium/scenes/visualization.ts";
 
 /** 只替换 Viewer 的宿主外壳，实体、时钟、事件与数据源仍运行真实 Cesium 实现。 */
@@ -58,6 +60,66 @@ test("OSM 失败后的重试重建瓦片缓存，正常图层切换复用且保�
     session.dispose?.(); session.dispose?.();
     assert.equal(layers.length, 1);
   } finally { session.dispose?.(); layers.destroy(); harness.viewer.dataSources.destroy(); }
+});
+
+test("切回本地底图后，OSM 迟到的错误只使旧缓存失效，不覆盖当前状态", async (): Promise<void> => {
+  const harness = createViewerHarness();
+  const layers = harness.viewer.imageryLayers;
+  layers.addImageryProvider(new OpenStreetMapImageryProvider());
+  let status = "";
+  const session = await setupLayers("imagery", harness.viewer, (message: string): void => { status = message; });
+  try {
+    const local = session.actions?.find((action): boolean => action.label === "本地自然地球")?.run;
+    const online = session.actions?.find((action): boolean => action.label === "OpenStreetMap")?.run;
+    assert.ok(local && online);
+    online();
+    const layer = layers.get(1);
+    local();
+    const renders = harness.renders();
+    layer.imageryProvider.errorEvent.raiseEvent({ message: "迟到的网络错误" });
+    assert.match(status, /Natural Earth II/);
+    assert.equal(harness.renders(), renders);
+    online();
+    assert.notEqual(layers.get(1), layer);
+    assert.equal(layer.isDestroyed(), true);
+  } finally { session.dispose?.(); layers.destroy(); harness.viewer.dataSources.destroy(); }
+});
+
+test("模型定位返回 false 时结束加载提示，重复定位和退出后忽略迟到结果", async (): Promise<void> => {
+  const harness = createViewerHarness();
+  const bytes = await readFile(new URL("../public/cesium-demo/buildings.glb", import.meta.url));
+  const fetchModel = mock.method(globalThis, "fetch", async (): Promise<Response> => new Response(bytes));
+  const messages: string[] = [];
+  const requests: PromiseWithResolvers<boolean>[] = [];
+  harness.viewer.zoomTo = (): Promise<boolean> => {
+    const request = Promise.withResolvers<boolean>();
+    requests.push(request);
+    return request.promise;
+  };
+  try {
+    const session = await setupModels("model", harness.viewer, (message: string): void => { messages.push(message); });
+    try {
+      const focus = session.actions?.[0].run;
+      assert.ok(focus);
+      requests[0].resolve(false);
+      await requests[0].promise;
+      assert.match(messages.at(-1) ?? "", /未能定位/);
+      focus();
+      focus();
+      requests[2].resolve(true);
+      await requests[2].promise;
+      assert.match(messages.at(-1) ?? "", /已载入/);
+      const count = messages.length;
+      requests[1].resolve(false);
+      await requests[1].promise;
+      assert.equal(messages.length, count);
+      focus();
+      session.dispose?.();
+      requests[3].resolve(true);
+      await requests[3].promise;
+      assert.equal(messages.length, count);
+    } finally { session.dispose?.(); }
+  } finally { fetchModel.mock.restore(); harness.viewer.dataSources.destroy(); }
 });
 
 test("扩散调速保留当前半径，仅改变后续增量；释放监听且保留外部实体", (): void => {

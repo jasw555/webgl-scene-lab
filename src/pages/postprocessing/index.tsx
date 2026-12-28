@@ -5,10 +5,11 @@ import { OrbitControls } from "@react-three/drei";
 import {
   Bloom,
   EffectComposer,
+  ToneMapping,
   Vignette,
 } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
 import {
-  ACESFilmicToneMapping,
   AdditiveBlending,
   type Group,
   type WebGLRenderer,
@@ -129,7 +130,6 @@ function Postprocessing(): React.JSX.Element {
           rendererRef.current = gl;
           configureRenderer(gl);
 
-          gl.toneMapping = ACESFilmicToneMapping;
           gl.toneMappingExposure = INITIAL_SETTINGS.exposure;
         }}
         fallback={
@@ -218,7 +218,7 @@ function Postprocessing(): React.JSX.Element {
           target={[0, 0.35, 0]}
         />
 
-        {/* 先用 Bloom 扩散亮部，再用 Vignette 压暗边缘。 */}
+        {/* 合成器关闭了渲染器的色调映射，末尾单独做 ACES 映射才能应用曝光。 */}
         <EffectComposer multisampling={4} resolutionScale={0.85}>
           <Bloom
             mipmapBlur
@@ -228,6 +228,7 @@ function Postprocessing(): React.JSX.Element {
             luminanceSmoothing={0.72}
           />
           <Vignette eskil={false} offset={0.24} darkness={0.62} />
+          <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
         </EffectComposer>
       </Canvas>
 
@@ -328,7 +329,7 @@ function Postprocessing(): React.JSX.Element {
 
         <div className={styles.footerHint}>
           <span className={styles.statusDot} />
-          <span>场景渲染 → 亮部提取 → 模糊扩散 → 边缘暗角</span>
+          <span>场景渲染 → 辉光 → 暗角 → ACES 色调映射</span>
         </div>
       </div>
     </section>

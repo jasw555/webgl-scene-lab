@@ -14,7 +14,7 @@ export function ExampleLayout({ id, controls, children, status, onReset }: Examp
   // 展示名称与介绍始终读取同一目录元数据，防止左侧导航和页面标题各维护一份。
   // 场景、说明层、控制面板分别由 CSS 管理 pointer-events，面板外拖拽仍到达画布。
   const example = getThreeExample(id);
-  return <section className={styles.container} aria-label={`Three.js ${example?.name ?? id}示例`}>
+  return <section className={styles.container} data-example={id} aria-label={`Three.js ${example?.name ?? id}示例`}>
     <div className={styles.scene}>{children}</div>
     <div className={styles.overlay}>
       <header className={styles.heading}>

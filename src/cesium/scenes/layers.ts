@@ -140,6 +140,8 @@ export async function setupLayers(id: string, viewer: Viewer, report: (message: 
             removeErrorListener = provider.errorEvent.addEventListener((): void => {
               if (disposed || viewer.isDestroyed() || !online || online.isDestroyed()) return;
               onlineFailed = true;
+              // 已切回本地时只记录失败缓存，重试仍需换层。
+              if (!online.show) return;
               report("在线地图暂时不可用，已显示本地底图；可再次点击 OpenStreetMap 重试。");
               online.show = false;
               viewer.scene.requestRender();

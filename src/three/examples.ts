@@ -44,7 +44,7 @@ export const THREE_EXAMPLES: ThreeExample[] = [
 
 export const BASIC_EXPERIMENT_IDS = ["geometries", "cameras", "materials", "lighting", "picking", "transform"];
 export const ADVANCED_EXPERIMENT_IDS = ["model-loader", "animation", "curves", "particles", "clipping", "render-target", "textures", "sprites", "lod", "morph", "instanced-picking"];
-// 全局看房复用扩展组入口，但房屋页面内部保留独立懒加载，避免其他示例提前加载户型。
+// 全局看房归入扩展组，路由入口直接按需加载户型，避免串行下载其他扩展示例。
 export const EXTENDED_EXPERIMENT_IDS = ["skinning", "drag-controls", "decals", "reflector", "multi-view", "house-tour"];
 
 export function getThreeExample(id: string | undefined): ThreeExample | undefined {
