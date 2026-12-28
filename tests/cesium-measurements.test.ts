@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Cartesian3, Ellipsoid, Matrix4, Transforms } from "cesium";
-import { formatArea, formatDistance, measureLocalPolygon, measureSurfaceDistance } from "../src/cesium/measurements.ts";
+import { formatArea, formatDistance, measureLocalPolygon, measureSurfaceDistance } from "../src/shared/cesium/measurements.ts";
 
 function closeTo(actual: number, expected: number, tolerance: number): void {
   assert.ok(Math.abs(actual - expected) <= tolerance, `期望 ${expected} ± ${tolerance}，实际 ${actual}`);

@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { HOUSE_BOUNDS, HOUSE_OBSTACLES, HOUSE_ROOMS, HOUSE_START, HOUSE_WALK_RADIUS, HOUSE_WALLS } from "../src/pages/house-tour/houseData.ts";
-import type { HousePoint, HouseRect } from "../src/pages/house-tour/houseData.ts";
-import { findWalkPath, getRoomAt, isWalkable } from "../src/pages/house-tour/navigation.ts";
+import { HOUSE_BOUNDS, HOUSE_OBSTACLES, HOUSE_ROOMS, HOUSE_START, HOUSE_WALK_RADIUS, HOUSE_WALLS } from "../src/pages/threejs/house-tour/houseData.ts";
+import type { HousePoint, HouseRect } from "../src/pages/threejs/house-tour/houseData.ts";
+import { findWalkPath, getRoomAt, isWalkable } from "../src/pages/threejs/house-tour/navigation.ts";
 
 /** 独立用点到真实矩形的欧氏距离验证身体净空，不复用生产代码的膨胀矩形算法。 */
 function distanceToRectangle(point: HousePoint, rect: HouseRect): number {

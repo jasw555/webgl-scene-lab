@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PerspectiveCamera } from "three";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
-import { bindTransformCancellation } from "../src/pages/three-examples/basic/transformLifecycle.ts";
+import { bindTransformCancellation } from "../src/pages/threejs/transform/transformLifecycle.ts";
 
 class PointerSurface extends EventTarget {
   captures = new Set<number>();

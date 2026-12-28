@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Cartographic, Math as CesiumMath } from "cesium";
-import { assessSightline, createDemoTerrain, sampleDemoTerrain, syntheticTerrainHeight, terrainTransect } from "../src/cesium/terrainData.ts";
+import { assessSightline, createDemoTerrain, sampleDemoTerrain, syntheticTerrainHeight, terrainTransect } from "../src/shared/cesium/terrainData.ts";
 
 test("合成 DEM 在峰顶形成明确高差且返回有限高程", (): void => {
   const peak = syntheticTerrainHeight(111, 30);

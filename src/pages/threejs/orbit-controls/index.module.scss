@@ -1,0 +1,155 @@
+@use '@/shared/styles/chrome' as chrome;
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: #081321;
+  @include chrome.theme;
+
+  &:fullscreen {
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
+.canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  background: #081321;
+}
+
+// 空白区域的指针事件交给画布，重置按钮单独接收点击。
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  pointer-events: none;
+}
+
+.introPanel {
+  @include chrome.panel(16px 18px);
+  display: flex;
+  flex-direction: column;
+  width: min(390px, 100%);
+  pointer-events: auto;
+
+  h1 {
+    @include chrome.title;
+    order: -1;
+  }
+}
+
+.eyebrow {
+  @include chrome.subtitle;
+}
+
+.description {
+  max-width: 330px;
+  margin: 9px 0 0;
+  color: var(--scene-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+
+  span {
+    padding: 5px 8px;
+    border: var(--scene-border);
+    border-radius: 6px;
+    color: var(--scene-text);
+    background: var(--scene-tint);
+    font-size: 11px;
+    line-height: 1;
+  }
+}
+
+.helpPanel {
+  @include chrome.panel(14px);
+  pointer-events: auto;
+  align-self: flex-end;
+  display: flex;
+  min-width: 228px;
+  flex-direction: column;
+  gap: 8px;
+
+  p {
+    margin: 0;
+    color: var(--scene-muted);
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
+
+.resetButton {
+  @include chrome.button;
+  @include chrome.action;
+  font-size: 12px;
+  margin-top: 4px;
+  span:first-child { font-size: 16px; }
+}
+
+.canvasFallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  place-items: center;
+  color: rgba(240, 247, 255, 0.78);
+  background: #081321;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@container (max-width: 720px) {
+  .overlay {
+    display: block;
+    padding: 16px;
+  }
+
+  .introPanel {
+    width: min(390px, 100%);
+    padding: 16px 17px 15px;
+
+    h1 { font-size: 19px; }
+  }
+
+  .helpPanel {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    display: flex;
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+
+    p {
+      display: none;
+    }
+  }
+
+  .resetButton {
+    width: 100%;
+    margin-top: 0;
+  }
+}

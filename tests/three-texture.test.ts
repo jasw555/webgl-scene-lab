@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { LinearFilter, LinearMipmapLinearFilter, SRGBColorSpace, Texture } from "three";
-import { configureTextureSampling, disposeTexture } from "../src/three/texture.ts";
+import { configureTextureSampling, disposeTexture } from "../src/shared/threejs/texture.ts";
 
 test("普通照片使用已生成的 mip 层，VR 关闭 mipmap 时保持线性采样", (): void => {
   const photo = configureTextureSampling(new Texture(), null);

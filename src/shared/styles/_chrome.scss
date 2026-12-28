@@ -1,0 +1,244 @@
+// 两个引擎共用的场景界面。设备材质、管线类别和告警采用各场景自身的颜色。
+@mixin theme {
+  --scene-accent: #64d9ff;
+  --scene-text: #f1f7ff;
+  --scene-muted: #aec1d5;
+  --scene-ink: #061927;
+  --scene-glass: #0d1b2df2;
+  --scene-field: #14293e;
+  --scene-stroke: #93bce042;
+  --scene-border: 1px solid var(--scene-stroke);
+  --scene-hover: #213d56;
+  --scene-tint: #50cfff24;
+  --scene-selected-border: #64d9ff70;
+  --scene-track: #415770;
+  color: var(--scene-text);
+  font: 14px/1.4 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums;
+  :focus-visible { outline: 2px solid var(--scene-accent); outline-offset: 3px; }
+  input[type="range"], input[type="checkbox"] { accent-color: var(--scene-accent); }
+}
+
+@mixin panel($padding: 4px) {
+  background: var(--scene-glass);
+  border: var(--scene-border);
+  box-shadow: 0 6px 22px #020b1838;
+  backdrop-filter: blur(14px);
+  padding: $padding;
+  border-radius: 12px;
+}
+
+@mixin title {
+  color: var(--scene-text);
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: .04em;
+  text-shadow: 0 1px 5px #071526a6;
+}
+
+@mixin subtitle {
+  margin: 3px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--scene-accent);
+  font-size: 11px;
+  line-height: 1.25;
+  letter-spacing: .1em;
+  font-weight: 600;
+  text-shadow: 0 1px 4px #061321;
+  &::before {
+    content: "";
+    width: 8px;
+    height: 9px;
+    border-inline: 2px solid currentColor;
+    transform: skewX(-22deg);
+    margin-left: 2px;
+  }
+}
+
+@mixin heading($responsive: false) {
+  white-space: nowrap;
+  h1 { @include title; }
+  > small, > span { @include subtitle; }
+  @if $responsive {
+    @container (width < 790px) { h1 { font-size: 18px; } }
+    @container (width < 640px) {
+      h1 { font-size: clamp(16px, 5cqw, 18px); letter-spacing: .02em; }
+      > small, > span { display: none; }
+    }
+  }
+}
+
+@mixin selected {
+  color: var(--scene-accent);
+  background: var(--scene-tint);
+  border-color: var(--scene-selected-border);
+}
+
+@mixin button {
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  min-height: 36px;
+  background: transparent;
+  padding: 0 9px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 550;
+  touch-action: manipulation;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  @media (hover: hover) and (pointer: fine) {
+    &:where(:hover:enabled) { background: var(--scene-hover); border-color: var(--scene-stroke); }
+  }
+  &[aria-pressed="true"], &[aria-expanded="true"] { @include selected; }
+  &:active:enabled { filter: brightness(.86); }
+  &:disabled { opacity: .48; cursor: default; }
+}
+
+@mixin active {
+  color: var(--scene-ink);
+  background: var(--scene-accent);
+  border-color: transparent;
+  &:hover:enabled { background: #91e5ff; }
+}
+
+@mixin cluster($padding: 4px, $gap: 4px) {
+  @include panel($padding);
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+
+@mixin views {
+  @include cluster;
+  button[aria-pressed="true"] { @include active; }
+}
+
+@mixin header {
+  position: absolute;
+  inset: 20px 24px auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  pointer-events: none;
+  > * { pointer-events: auto; }
+}
+
+@mixin picker {
+  position: relative;
+  > button {
+    @include panel(0 13px);
+    min-height: 46px;
+    &:hover, &[aria-expanded="true"] {
+      color: var(--scene-accent);
+      background: var(--scene-hover);
+      border-color: var(--scene-selected-border);
+    }
+  }
+}
+
+@mixin dock {
+  position: absolute;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 100%;
+}
+
+@mixin action {
+  @include selected;
+  &:hover:enabled { background: var(--scene-hover); }
+}
+
+@mixin switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border: 1px solid var(--scene-stroke);
+  border-radius: 12px;
+  background: var(--scene-track);
+  color: var(--scene-text);
+  cursor: pointer;
+  margin: 0;
+  &::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    top: 3px;
+    left: 3px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  &:checked { color: var(--scene-ink); background: var(--scene-accent); border-color: transparent; }
+  &:checked::after { transform: translateX(14px); }
+  @media (forced-colors: active) { appearance: auto; &::after { content: none; } }
+}
+
+// 保留原生键盘步进和拖动。填充随滑块同步，动态时间轴无需每帧重新计算进度样式。
+@mixin range {
+  appearance: none;
+  height: 22px;
+  background: linear-gradient(var(--scene-track), var(--scene-track)) center / 100% 4px no-repeat;
+  cursor: pointer;
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--scene-ink);
+    border-radius: 50%;
+    background: var(--scene-accent);
+    box-shadow: calc(-100vmax - 7px) 0 0 100vmax var(--scene-accent);
+    clip-path: polygon(-100vmax 5px, 0 5px, 1px 3px, 3px 1px, 5px 0, 100% 0, 100% 100%, 5px 100%, 3px 13px, 1px 11px, 0 9px, -100vmax 9px);
+  }
+  // WebKit 的滑块阴影只保留轨道以内的部分。
+  overflow: hidden;
+  &::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: 2px solid var(--scene-ink);
+    border-radius: 50%;
+    background: var(--scene-accent);
+  }
+  &::-moz-range-progress { background: var(--scene-accent); height: 4px; }
+  @media (forced-colors: active) { appearance: auto; }
+}
+
+@mixin field {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #d2e1ef;
+  > span { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  output { color: var(--scene-accent); font-weight: 600; }
+  input[type="range"] { @include range; width: 100%; display: block; margin: 5px 0 0; }
+}
+
+@mixin footnote {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--scene-muted);
+  font-size: 11px;
+  line-height: 1.4;
+  padding: 6px 10px;
+  border-radius: 7px;
+  background: var(--scene-glass);
+  pointer-events: none;
+  i { width: 6px; height: 6px; border-radius: 50%; background: var(--scene-accent); }
+  @container (width < 610px) { left: 12px; bottom: 10px; }
+}

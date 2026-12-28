@@ -1,0 +1,28 @@
+Offshore wind farm — adapted turbine profiles, layout, station and camera presets
+Source: https://github.com/yinweinidongle/screen-picture-demo
+forecast.js  https://api.github.com/repos/yinweinidongle/screen-picture-demo/git/blobs/3ce7397485d03e6a117ac26ebea6130dc1d2f7a0
+rotor.js  https://api.github.com/repos/yinweinidongle/screen-picture-demo/git/blobs/9daecfea3dbbed4bba27bca777af5a58bba506cb
+offshore.js  https://api.github.com/repos/yinweinidongle/screen-picture-demo/git/blobs/a944adad1bb9ec8af7dbd10de2f6332d172a4184
+scene.js  https://api.github.com/repos/yinweinidongle/screen-picture-demo/git/blobs/e94ac4ce7e9691994ee2bd83780f43e6aa952b26
+
+MIT License
+
+Copyright (c) 2026 yinweinidongle and VIZ / LAB contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

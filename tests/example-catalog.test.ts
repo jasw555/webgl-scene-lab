@@ -1,8 +1,12 @@
 import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join, posix } from "node:path";
 import { test } from "node:test";
-import { ADVANCED_EXPERIMENT_IDS, BASIC_EXPERIMENT_IDS, EXTENDED_EXPERIMENT_IDS, THREE_EXAMPLES, getThreeExample } from "../src/three/examples.ts";
-import { CESIUM_EXAMPLES, getCesiumExample } from "../src/cesium/examples.ts";
-import { ANALYSIS_EXAMPLE_IDS, DATA_EXAMPLE_IDS } from "../src/cesium/sceneGroups.ts";
+import { fileURLToPath } from "node:url";
+import ts from "typescript";
+import { THREE_EXAMPLES, getThreeExample } from "../src/shared/threejs/examples.ts";
+import { CESIUM_EXAMPLES, getCesiumExample } from "../src/shared/cesium/examples.ts";
+import { ANALYSIS_EXAMPLE_IDS, DATA_EXAMPLE_IDS } from "../src/shared/cesium/sceneGroups.ts";
 
 const LEGACY_THREE_IDS = ["orbit-controls", "map", "panorama", "vr-house", "postprocessing", "instancing", "physics", "shader"];
 const LEGACY_CESIUM_IDS = [
@@ -13,12 +17,12 @@ const LEGACY_CESIUM_IDS = [
 function sorted(values: readonly string[]): string[] { return [...values].sort(); }
 
 test("双引擎目录数量正确且标识、最终路径唯一", (): void => {
-  assert.equal(THREE_EXAMPLES.length, 31);
-  assert.equal(CESIUM_EXAMPLES.length, 50);
-  assert.equal(new Set(THREE_EXAMPLES.map((example) => example.id)).size, 31);
-  assert.equal(new Set(CESIUM_EXAMPLES.map((example) => example.id)).size, 50);
+  assert.equal(THREE_EXAMPLES.length, 49);
+  assert.equal(CESIUM_EXAMPLES.length, 51);
+  assert.equal(new Set(THREE_EXAMPLES.map((example) => example.id)).size, 49);
+  assert.equal(new Set(CESIUM_EXAMPLES.map((example) => example.id)).size, 51);
   const paths = [...THREE_EXAMPLES.map((example) => example.path), ...CESIUM_EXAMPLES.map((example) => `/cesium/${example.id}`)];
-  assert.equal(new Set(paths).size, 81);
+  assert.equal(new Set(paths).size, 100);
   for (const example of [...THREE_EXAMPLES, ...CESIUM_EXAMPLES]) {
     assert.match(example.id, /^[a-z][a-z0-9-]*$/);
     assert.ok(example.name.trim() && example.description.trim() && example.category.trim());
@@ -35,26 +39,85 @@ test("原有八个 Three.js 路径与二十六个 Cesium 示例保持可查", ()
   assert.equal(getCesiumExample("missing-example"), undefined);
 });
 
-test("三个 Three.js 分派组互不重叠且完整覆盖二十三个新示例", (): void => {
-  assert.equal(BASIC_EXPERIMENT_IDS.length, 6);
-  assert.equal(ADVANCED_EXPERIMENT_IDS.length, 11);
-  assert.equal(EXTENDED_EXPERIMENT_IDS.length, 6);
-  // 参数路由先按分组判断入口；看房元数据与扩展组必须同时注册，才能进入懒加载页面。
-  assert.ok(EXTENDED_EXPERIMENT_IDS.includes("house-tour"));
-  const assigned = [...BASIC_EXPERIMENT_IDS, ...ADVANCED_EXPERIMENT_IDS, ...EXTENDED_EXPERIMENT_IDS];
-  assert.equal(assigned.length, 23);
-  assert.equal(new Set(assigned).size, 23);
-  const added = THREE_EXAMPLES.filter((example) => !LEGACY_THREE_IDS.includes(example.id));
-  assert.deepEqual(sorted(assigned), sorted(added.map((example) => example.id)));
-  for (const example of added) assert.equal(example.path, `/three/${example.id}`);
+test("三维示例目录与每个引擎的独立入口一一对应", (): void => {
+  for (const [engine, catalog, entry] of [
+    ["threejs", THREE_EXAMPLES, "index.tsx"],
+    ["cesium", CESIUM_EXAMPLES, "index.ts"],
+  ] as const) {
+    const root = new URL(`../src/pages/${engine}/`, import.meta.url);
+    const folders = readdirSync(root, { withFileTypes: true }).filter((item) => item.isDirectory());
+    assert.deepEqual(sorted(folders.map((item) => item.name)), sorted(catalog.map((example) => example.id)));
+    for (const { id } of catalog) {
+      assert.ok(existsSync(new URL(`${id}/${entry}`, root)), `${engine}/${id}/${entry}`);
+    }
+  }
 });
 
-test("两个 Cesium 分派组互不重叠且完整覆盖二十四个新示例", (): void => {
+function exampleFolder(file: string): string | undefined {
+  return file.match(/^pages\/(?:threejs|cesium)\/[a-z][a-z0-9-]*(?=\/|$)/)?.[0];
+}
+
+// 包含静态导入、重新导出、字符串形式的动态导入，以及样式模块依赖。
+function dependencies(file: string, source: string): string[] {
+  const imports = file.endsWith(".scss") || file.endsWith(".css")
+    ? [...source.matchAll(/@(?:use|forward|import)\s+["']([^"']+)["']/g)].map((match) => match[1])
+    : ts.preProcessFile(source, true, true).importedFiles.map((item) => item.fileName);
+  const result: string[] = [];
+  for (const specifier of imports) {
+    const path = specifier.split(/[?#]/, 1)[0];
+    if (path.startsWith("@/")) result.push(posix.normalize(path.slice(2)));
+    else if (path.startsWith("/src/")) result.push(posix.normalize(path.slice(5)));
+    else if (path.startsWith(".")) result.push(posix.join(posix.dirname(file), path));
+  }
+  return result;
+}
+
+test("示例之间不能直接导入，共享代码不能反向依赖页面", (): void => {
+  const src = fileURLToPath(new URL("../src/", import.meta.url));
+  const violations: string[] = [];
+  for (const name of readdirSync(src, { recursive: true, encoding: "utf8" })) {
+    const file = name.replaceAll("\\", "/");
+    if (!/\.(?:[mc]?[jt]sx?|s?css)$/.test(file)) continue;
+    const owner = exampleFolder(file);
+    const shared = file.startsWith("shared/");
+    if (!owner && !shared) continue;
+    for (const target of dependencies(file, readFileSync(join(src, file), "utf8"))) {
+      const other = exampleFolder(target);
+      if ((owner && other && other !== owner) || (shared && (target === "pages" || target.startsWith("pages/")))) {
+        violations.push(`${file} → ${target}`);
+      }
+    }
+  }
+  assert.deepEqual(violations, [], "请将跨示例复用的逻辑提取到 src/shared/\n" + violations.join("\n"));
+});
+
+test("Three.js 保留八个根路径，其余示例按标识访问，实战场景位于目录开头", (): void => {
+  for (const example of THREE_EXAMPLES) {
+    const prefix = LEGACY_THREE_IDS.includes(example.id) ? "/" : "/three/";
+    assert.equal(example.path, prefix + example.id);
+  }
+  const cases = [
+    "wind-turbine", "warehouse-agv", "building-floors", "solar-patrol", "subterra", "flux-core", "assembly-hall", "turbofan",
+    "hydro-works", "tideport", "strata", "factory", "heliostat", "skyport", "span", "refinery", "tomogram", "drone-ballet",
+  ];
+  assert.deepEqual(THREE_EXAMPLES.slice(0, cases.length).map((example) => example.id), cases);
+  assert.deepEqual(THREE_EXAMPLES.filter((example) => example.category === "实战场景").map((example) => example.id), cases);
+});
+
+test("两个 Cesium 分派组和独立加载的海上风场完整覆盖二十五个新示例", (): void => {
   assert.equal(DATA_EXAMPLE_IDS.length, 12);
   assert.equal(ANALYSIS_EXAMPLE_IDS.length, 12);
   const assigned = [...DATA_EXAMPLE_IDS, ...ANALYSIS_EXAMPLE_IDS];
   assert.equal(new Set(assigned).size, 24);
+  assert.ok(!assigned.includes("offshore-wind"));
   const added = CESIUM_EXAMPLES.filter((example) => !LEGACY_CESIUM_IDS.includes(example.id));
-  assert.deepEqual(sorted(assigned), sorted(added.map((example) => example.id)));
+  assert.deepEqual(sorted([...assigned, "offshore-wind"]), sorted(added.map((example) => example.id)));
   for (const id of assigned) assert.ok(!LEGACY_CESIUM_IDS.includes(id));
+});
+
+test("海上风场位于 Cesium 实战场景首位", (): void => {
+  const example = getCesiumExample("offshore-wind");
+  assert.equal(example?.name, "海上风场");
+  assert.equal(example?.category, "实战场景");
+  assert.equal(CESIUM_EXAMPLES[0].id, "offshore-wind");
 });

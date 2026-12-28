@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { MAP_POINTS } from "../src/pages/map/mapPoints.ts";
-import type { MapPoint } from "../src/pages/map/mapPoints.ts";
+import { MAP_POINTS } from "../src/pages/threejs/map/mapPoints.ts";
+import type { MapPoint } from "../src/pages/threejs/map/mapPoints.ts";
 
 type Position = readonly [number, number, ...number[]];
 type Ring = readonly Position[];

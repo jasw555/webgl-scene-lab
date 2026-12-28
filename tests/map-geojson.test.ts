@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { parseGeoJson } from "../src/pages/map/mapGeoJson.ts";
+import { parseGeoJson } from "../src/pages/threejs/map/mapGeoJson.ts";
 
 const OUTER = [[0, 0], [5, 0], [5, 5], [0, 5], [0, 0]];
 const HOLE = [[1, 1], [2, 1], [2, 2], [1, 2], [1, 1]];

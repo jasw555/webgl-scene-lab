@@ -1,0 +1,34 @@
+Building floors — adapted procedural buildings, interiors, lighting, traffic and shaders
+Source: https://github.com/yinweinidongle/screen-picture-demo/tree/master/src/screens/lumina
+Original Git blob IDs
+plan.js  2fa0e2ba03e433095cc24326a16238013b38b50d
+kit.js  12b9c9d81d389f10da0333178cd3b619dbb591f9
+materials.js  ccea8dcee22208d60d960b7a28ece8dc6d231e22
+buildings.js  93a3020322f0eda5c5a078ab65fbb13ef9dea401
+gardens.js  8845104840e4a167b717dcd77cac82274a7f0236
+mobility.js  6431870a197683eb908da739ce16fee2ba9a5b84
+scene.js  9fc18aa59c5d1bd2516ebf2d86873477b9974e66
+optics.js  846b2b8a5200c1d5cc326fad4899b998314c2b9f
+interior.js  70303034f019725010aa8b1d6923b1018ce2e373
+
+MIT License
+
+Copyright (c) 2026 yinweinidongle and VIZ / LAB contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

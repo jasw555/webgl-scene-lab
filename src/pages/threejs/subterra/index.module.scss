@@ -1,0 +1,130 @@
+@use '@/shared/styles/chrome' as chrome;
+
+.stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  container: pipes / size;
+  overflow: hidden;
+  background: #061420;
+  @include chrome.theme;
+  --active: #64dcff;
+  &[data-layer="1"] { --active: #ffad68; }
+  &[data-layer="2"] { --active: #63f3b1; }
+  [hidden] { display: none; }
+  canvas { cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  svg:not(.line) { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  button { @include chrome.button; }
+}
+.shade, .markers, .line { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; }
+.shade { background: linear-gradient(#04101daa, transparent 19%, transparent 79%, #02111aa8); }
+.header { @include chrome.header; }
+.heading { @include chrome.heading($responsive: true); }
+.tools, .layers, .slider, .zones { @include chrome.cluster; }
+.tools { margin-left: auto; }
+.markers button, .popup { @include chrome.panel; }
+.layers {
+  button { --tube: #29cbff; }
+  [data-pipe="1"] { --tube: #ff9448; }
+  [data-pipe="2"] { --tube: #55e9a5; }
+  i { width: 16px; height: 4px; border-radius: 2px; background: var(--tube); box-shadow: 0 0 7px var(--tube); }
+}
+.markers button {
+  --pin: #5de8ff;
+  --stem: 50px;
+  position: absolute;
+  visibility: hidden;
+  pointer-events: auto;
+  left: 0;
+  top: 0;
+  translate: -50% -100%;
+  font-size: 13px;
+  border-color: #66eafd91;
+  border-radius: 6px;
+  min-height: 31px;
+  padding: 4px 9px;
+  &:nth-child(2) { --pin: #81ffb2; }
+  &::before {
+    content: "";
+    width: 1px;
+    height: var(--stem);
+    background: var(--pin);
+    position: absolute;
+    top: 100%;
+    pointer-events: none;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + var(--stem) - 4px);
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--pin);
+    border: 1px solid white;
+    box-shadow: 0 0 10px var(--pin);
+    pointer-events: none;
+  }
+}
+.line { stroke: var(--active); stroke-width: 1.3; visibility: hidden; }
+.popup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: 225px;
+  padding: 13px;
+  border-color: var(--active);
+  h2 { font-size: 16px; font-weight: 650; }
+  span { display: block; color: var(--active); margin-top: 6px; }
+  p { margin: 4px 0 0; font-size: 12px; color: #b3cada; }
+  .close { position: absolute; right: 2px; top: 4px; min-height: 32px; padding: 0 7px; }
+  .link { margin-top: 11px; width: 100%; @include chrome.action; }
+}
+.dock {
+  @include chrome.dock;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.views {
+  @include chrome.views;
+}
+.slider {
+  font-size: 13px;
+  gap: 13px;
+  padding: 7px 14px;
+  input { @include chrome.range; margin: 0; width: min(180px, 37cqw); }
+  output { color: var(--scene-accent); min-width: 56px; text-align: right; }
+}
+.zones { button { font-size: 13px; min-height: 32px; } }
+@container pipes (width < 765px) {
+  .header { inset: 10px 12px auto; gap: 10px; }
+  .layers, .views { gap: 2px; button { font-size: 13px; padding: 0 6px; } }
+  .views button { flex-direction: column; min-width: 62px; padding: 4px; gap: 3px; font-size: 12px; }
+  .tools { gap: 0; }
+  .dock { bottom: 9px; gap: 6px; }
+}
+@container pipes (width < 640px) {
+  .header { inset: 7px 9px auto; }
+  .tools { padding: 2px; button { min-height: 32px; } }
+  .layers {
+    position: absolute;
+    top: 42px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px;
+    button { font-size: 12px; min-height: 30px; padding: 0 8px; }
+    i { width: 11px; height: 3px; }
+  }
+  .views { padding: 3px; gap: 0; }
+  .views button { min-width: 0; font-size: 11px; padding: 3px 4px; line-height: 1.25; }
+  .markers button { font-size: 11px; min-height: 26px; padding: 3px 5px; }
+  .slider { padding: 5px 10px; font-size: 12px; }
+  .zones { padding: 3px; gap: 1px; button { min-height: 29px; font-size: 12px; padding: 0 8px; } }
+  .popup { width: 205px; padding: 9px; h2 { font-size: 14px; } span { font-size: 13px; } .link { margin-top: 6px; min-height: 31px; } }
+}
+@container pipes (height < 520px) {
+  .popup { p { display: none; } .link { min-height: 27px; margin-top: 4px; } span { margin-top: 2px; } }
+}

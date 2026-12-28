@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Vector3 } from "three";
-import { createGalaxyData } from "../src/pages/three-examples/advanced/galaxyData.ts";
-import { advanceCurveProgress, createFlightCurve } from "../src/pages/three-examples/advanced/curveMath.ts";
-import { createMorphGeometry } from "../src/pages/three-examples/advanced/morphGeometry.ts";
+import { createGalaxyData } from "../src/pages/threejs/particles/galaxyData.ts";
+import { advanceCurveProgress, createFlightCurve } from "../src/pages/threejs/curves/curveMath.ts";
+import { createMorphGeometry } from "../src/pages/threejs/morph/morphGeometry.ts";
 
 test("星系粒子数量和缓冲区一致且同种子可复现", (): void => {
   const data = createGalaxyData(2000, 42);

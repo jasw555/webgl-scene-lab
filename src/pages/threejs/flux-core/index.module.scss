@@ -1,0 +1,114 @@
+@use '@/shared/styles/chrome' as chrome;
+
+.stage {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  container: flux / size;
+  overflow: hidden;
+  background: #08121e;
+  @include chrome.theme;
+  [hidden] { display: none; }
+  canvas { cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+  svg:not(.line) { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+  button { @include chrome.button; }
+  .action { @include chrome.action; }
+}
+.shade, .line { width: 100%; height: 100%; position: absolute; inset: 0; pointer-events: none; }
+.shade { background: linear-gradient(#070e19cc, transparent 21%, transparent 77%, #050c18c7); }
+.header { @include chrome.header; }
+.heading { @include chrome.heading($responsive: true); }
+.tools, .selection, .operation, .legend { @include chrome.cluster; }
+.tools { margin-left: auto; }
+.tools button, .selection button { padding: 0 7px; }
+.slider { display: flex; align-items: center; }
+.stage .pin, .popup { @include chrome.panel; }
+.selection {
+  .object { color: var(--scene-accent); }
+  small { font-size: 12px; color: #cddcea; font-weight: 500; }
+  i { margin-left: 8px; color: #95aaba; }
+}
+.stage .pin {
+  position: absolute;
+  visibility: hidden;
+  left: 0;
+  top: 0;
+  translate: -50% -100%;
+  font-size: 13px;
+  border-color: var(--scene-selected-border);
+  min-height: 31px;
+  padding: 4px 9px;
+  span { color: var(--scene-accent); }
+  span:empty { display: none; }
+  &::before, &::after { content: ""; position: absolute; left: calc(50% + var(--dx)); pointer-events: none; background: var(--scene-accent); }
+  &::before { width: 1px; height: var(--stem); top: 100%; }
+  &::after { top: calc(100% + var(--stem) - 4px); margin-left: -4px; width: 7px; height: 7px; border-radius: 50%; border: 1px solid white; box-shadow: 0 0 10px var(--scene-accent); }
+}
+.stage .pin[data-side="true"]::after { top: calc(50% - 4px); }
+.line { stroke: var(--scene-accent); stroke-width: 1.2; visibility: hidden; }
+.popup {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: 234px;
+  padding: 13px;
+  border-color: var(--scene-selected-border);
+  h2 { font-size: 16px; font-weight: 650; }
+  span { display: block; margin-top: 5px; font-size: 12px; color: #9fdefc; }
+  p { margin: 6px 0 0; font-size: 13px; color: #cbdbe7; }
+  .close { position: absolute; right: 2px; top: 4px; min-height: 32px; padding: 0 7px; }
+  .action { margin-top: 10px; width: 100%; justify-content: space-between; }
+}
+.dock {
+  @include chrome.dock;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+.views {
+  @include chrome.views;
+}
+.legend {
+  gap: 19px;
+  padding: 7px 13px;
+  font-size: 12px;
+  color: #cedce5;
+  span::before { content: ""; display: inline-block; vertical-align: middle; width: 13px; height: 3px; margin-right: 6px; background: #39b6ff; }
+  span:nth-child(2)::before { background: #ff8951; }
+  span:nth-child(3)::before { background: #7efddb; }
+}
+.slider {
+  font-size: 13px;
+  gap: 9px;
+  padding: 0 8px;
+  min-height: 32px;
+  input { @include chrome.range; margin: 0; width: min(155px, 21cqw); }
+  output { color: var(--scene-accent); min-width: 40px; text-align: right; }
+}
+@container flux (width < 800px) {
+  .header { inset: 10px 12px auto; gap: 10px; }
+  .views { gap: 2px; button { font-size: 13px; padding: 0 8px; } }
+  .tools, .selection { gap: 0; }
+  .dock { bottom: 9px; gap: 6px; }
+}
+@container flux (width < 660px) {
+  .header { inset: 7px 9px auto; }
+  .selection, .tools {
+    padding: 2px;
+    button { min-height: 32px; }
+  }
+  .selection { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); .object { font-size: 13px; } }
+  .views { padding: 3px; gap: 0; }
+  .views button { flex-direction: column; gap: 3px; min-width: 45px; font-size: 11px; padding: 4px 5px; line-height: 1.25; }
+  .stage .pin { font-size: 11px; min-height: 26px; padding: 3px 5px; }
+  .operation { padding: 2px; gap: 0; button { min-height: 31px; font-size: 12px; padding: 0 6px; } }
+  .slider { padding: 0 5px; gap: 5px; font-size: 12px; input { width: 27cqw; } output { min-width: 32px; } }
+  .slider:has(+ .slider), .slider + .slider { font-size: 11px; padding: 0 3px; input { width: 14cqw; } }
+  .legend { font-size: 11px; gap: 12px; }
+  .popup { width: 210px; padding: 9px; h2 { font-size: 14px; } p { font-size: 12px; } .action { margin-top: 6px; min-height: 30px; } }
+}
+@container flux (height < 510px) {
+  .popup { p { display: none; } .action { margin-top: 4px; min-height: 27px; } }
+}

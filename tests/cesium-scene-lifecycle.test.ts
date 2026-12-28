@@ -2,9 +2,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { mock, test } from "node:test";
 import { Clock, ClockStep, DataSourceCollection, EntityCollection, Event, GeoJsonDataSource, ImageryLayerCollection, JulianDate, OpenStreetMapImageryProvider, type Viewer } from "cesium";
-import { setupLayers } from "../src/cesium/scenes/layers.ts";
-import { setupModels } from "../src/cesium/scenes/models.ts";
-import { setupVisualization } from "../src/cesium/scenes/visualization.ts";
+import { setup as setupGeojson } from "../src/pages/cesium/geojson/index.ts";
+import { setup as setupImagery } from "../src/pages/cesium/imagery/index.ts";
+import { setup as setupModel } from "../src/pages/cesium/model/index.ts";
+import { setup as setupPulse } from "../src/pages/cesium/pulse/index.ts";
+import { setup as setupFlight } from "../src/pages/cesium/flight/index.ts";
 
 /** 只替换 Viewer 的宿主外壳，实体、时钟、事件与数据源仍运行真实 Cesium 实现。 */
 function createViewerHarness(): { viewer: Viewer; destroy: () => void; frames: Event; renders: () => number } {
@@ -29,7 +31,7 @@ test("GeoJSON 在加入数据源的微任务期间退出，不再访问已销毁
   const load = mock.method(GeoJsonDataSource, "load", async (): Promise<GeoJsonDataSource> => source);
   harness.viewer.dataSources.dataSourceAdded.addEventListener(harness.destroy);
   try {
-    const session = await setupLayers("geojson", harness.viewer, (): void => {});
+    const session = await setupGeojson(harness.viewer);
     assert.deepEqual(session, {});
     assert.equal(source.entities.values.length, 0);
   } finally { load.mock.restore(); harness.viewer.dataSources.destroy(); }
@@ -39,7 +41,7 @@ test("OSM 失败后的重试重建瓦片缓存，正常图层切换复用且保�
   const harness = createViewerHarness();
   const layers = harness.viewer.imageryLayers;
   layers.addImageryProvider(new OpenStreetMapImageryProvider({ url: "https://tile.openstreetmap.org/" }));
-  const session = await setupLayers("imagery", harness.viewer, (): void => {});
+  const session = await setupImagery(harness.viewer, (): void => {});
   try {
     const retry = session.actions?.find((action): boolean => action.label === "OpenStreetMap")?.run;
     assert.ok(retry);
@@ -67,7 +69,7 @@ test("切回本地底图后，OSM 迟到的错误只使旧缓存失效，不覆�
   const layers = harness.viewer.imageryLayers;
   layers.addImageryProvider(new OpenStreetMapImageryProvider());
   let status = "";
-  const session = await setupLayers("imagery", harness.viewer, (message: string): void => { status = message; });
+  const session = await setupImagery(harness.viewer, (message: string): void => { status = message; });
   try {
     const local = session.actions?.find((action): boolean => action.label === "本地自然地球")?.run;
     const online = session.actions?.find((action): boolean => action.label === "OpenStreetMap")?.run;
@@ -97,7 +99,7 @@ test("模型定位返回 false 时结束加载提示，重复定位和退出后�
     return request.promise;
   };
   try {
-    const session = await setupModels("model", harness.viewer, (message: string): void => { messages.push(message); });
+    const session = await setupModel(harness.viewer, (message: string): void => { messages.push(message); });
     try {
       const focus = session.actions?.[0].run;
       assert.ok(focus);
@@ -127,7 +129,7 @@ test("扩散调速保留当前半径，仅改变后续增量；释放监听且�
   const existing = harness.viewer.entities.add({ name: "external" });
   let now = 1000;
   const timer = mock.method(performance, "now", (): number => now);
-  const session = setupVisualization("pulse", harness.viewer, (): void => {});
+  const session = setupPulse(harness.viewer);
   try {
     const ellipse = harness.viewer.entities.values.find((entity): boolean => Boolean(entity.ellipse))?.ellipse;
     assert.ok(ellipse?.semiMajorAxis);
@@ -149,7 +151,7 @@ test("扩散调速保留当前半径，仅改变后续增量；释放监听且�
 
 test("扩散会话晚于 Viewer 销毁后清理仍幂等，且不会留下帧监听", (): void => {
   const harness = createViewerHarness();
-  const session = setupVisualization("pulse", harness.viewer, (): void => {});
+  const session = setupPulse(harness.viewer);
   harness.destroy();
   assert.doesNotThrow((): void => { session.dispose?.(); session.dispose?.(); });
   assert.equal(harness.frames.numberOfListeners, 0);
@@ -162,7 +164,7 @@ test("轨迹回放初始化倍率一致，暂停恢复按需渲染，退出还�
   harness.viewer.clock.clockStep = ClockStep.TICK_DEPENDENT;
   const start = JulianDate.clone(harness.viewer.clock.startTime);
   const current = JulianDate.clone(harness.viewer.clock.currentTime);
-  const session = setupVisualization("flight", harness.viewer, (): void => {});
+  const session = setupFlight(harness.viewer, (): void => {});
   assert.equal(harness.viewer.clock.multiplier, 1);
   assert.equal(harness.viewer.clock.clockStep, ClockStep.SYSTEM_CLOCK_MULTIPLIER);
   assert.equal(harness.viewer.scene.requestRenderMode, false);
@@ -181,7 +183,7 @@ test("轨迹回放初始化倍率一致，暂停恢复按需渲染，退出还�
 test("轨迹回放退出能够恢复系统时钟模式，重复清理不写已销毁 Viewer", (): void => {
   const harness = createViewerHarness();
   harness.viewer.clock.clockStep = ClockStep.SYSTEM_CLOCK;
-  const session = setupVisualization("flight", harness.viewer, (): void => {});
+  const session = setupFlight(harness.viewer, (): void => {});
   session.dispose?.();
   assert.equal(harness.viewer.clock.clockStep, ClockStep.SYSTEM_CLOCK);
   assert.equal(harness.viewer.clock.multiplier, 1);

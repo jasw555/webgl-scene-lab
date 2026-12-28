@@ -1,0 +1,112 @@
+@use '@/shared/styles/chrome' as chrome;
+
+.stage {
+  width: 100%; height: 100%; overflow: hidden; position: relative; container: engine / size;
+  background: #0b1824;
+  @include chrome.theme;
+  [hidden] { display: none; }
+  &:fullscreen { width: 100vw; height: 100dvh; }
+  button { @include chrome.button; }
+  small { display: block; font-size: 10px; letter-spacing: .12em; font-weight: 650; }
+  input { @include chrome.range; margin: 0; }
+  canvas { cursor: grab; touch-action: none; }
+  canvas:active { cursor: grabbing; }
+}
+.header {
+  @include chrome.header;
+  // 弹窗定位用整个页头高度计算避让范围。
+  top: 0; padding-top: 20px;
+  nav { @include chrome.views; margin-left: auto; }
+}
+.heading { @include chrome.heading($responsive: true); }
+.tools { @include chrome.cluster; button { padding: 0 8px; } }
+.dock {
+  @include chrome.dock;
+  display: grid; gap: 8px; justify-items: center;
+}
+.popup, .sample, .stage .labels button, .probe { @include chrome.panel; }
+.controls { @include chrome.cluster(7px, 14px); font-size: 13px; }
+.modes, .sliders, .flags, .actions { display: flex; align-items: center; }
+.modes {
+  gap: 3px;
+  button { min-width: 58px; }
+  button[aria-pressed="true"] { @include chrome.active; }
+}
+.sliders {
+  gap: 16px;
+  label { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+  b { min-width: 37px; color: var(--scene-accent); text-align: right; }
+  input { width: clamp(82px, 10.3cqw, 165px); }
+}
+.flags { padding-left: 6px; border-left: var(--scene-border); button { padding: 0 8px; } }
+.sample {
+  padding: 7px; width: min(418px, 95cqw);
+  input { width: 84%; display: block; margin: 0 auto; }
+  div { display: grid; grid-template-columns: repeat(6,1fr); }
+  button { padding: 0; font-size: 12px; min-height: 28px; }
+}
+.line, .labels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.line { stroke: var(--scene-accent); stroke-width: 1.25; }
+.stage .labels button {
+  padding-inline: 9px; font-size: 12px; color: #e1f6ff; min-height: 30px; position: absolute; left: 0; top: 0;
+  translate: -50% -50%; pointer-events: auto; border-color: var(--scene-selected-border);
+  &:hover { background: var(--scene-hover); }
+  &::before, &::after { content: ""; position: absolute; left: 50%; background: var(--scene-accent); pointer-events: none; z-index: -1; }
+  &::before { width: 1px; top: calc(50% + min(var(--stem), 15px)); height: calc(max(var(--stem), -1 * var(--stem)) - 15px); }
+  &::after { top: calc(50% + var(--stem) - 3px); width: 6px; height: 6px; margin-left: -2.5px; border-radius: 50%; box-shadow: 0 0 8px var(--scene-accent); }
+}
+.popup, .probe { position: absolute; top: 0; left: 0; visibility: hidden; }
+.probe { padding: 6px 12px; translate: -50% 0; font-size: 13px; b { color: var(--scene-accent); margin-left: 6px; } }
+.popup {
+  padding: 15px; width: 236px; border-color: var(--scene-selected-border);
+  h2 { font-weight: 600; font-size: 16px; }
+  small { display: inline; margin-left: 9px; color: var(--scene-accent); }
+  p { margin: 8px 0 13px; color: #c6d8e4; font-size: 13px; line-height: 1.66; }
+  .close { position: absolute; right: 4px; top: 6px; padding: 0 7px; }
+}
+.actions {
+  gap: 5px;
+  button { border: var(--scene-border); font-size: 20px; min-width: 34px; min-height: 33px; }
+  button:nth-child(2) { flex: 1; color: var(--scene-accent); font-size: 13px; }
+}
+@container engine (width < 940px) {
+  .header { inset: 0 12px auto; padding-top: 10px; gap: 10px; nav button { padding-inline: 6px; font-size: 13px; } }
+  .tools { gap: 4px; button { padding: 0 6px; } }
+  .controls, .sliders { gap: 8px; }
+  .controls { padding: 7px; font-size: 12px; }
+  .sliders label { gap: 4px; input { width: 9cqw; } }
+  .modes button { min-width: 46px; }
+  .flags button { padding: 0 4px; gap: 3px; }
+}
+@container engine (width < 740px) {
+  .header {
+    inset: 0 9px auto; padding-top: 7px; flex-wrap: wrap; row-gap: 4px;
+    nav { order: 3; width: 100%; padding: 2px; gap: 1px; }
+    nav button { min-height: 34px; padding: 0 3px; font-size: 12px; flex: 1; }
+  }
+  .tools { padding: 2px; gap: 0; margin-left: auto; }
+  .tools button { min-height: 32px; font-size: 12px; }
+  .dock { bottom: 8px; }
+  .controls { display: grid; grid-template-columns: 1fr 1.25fr; width: min(96cqw, 440px); gap: 4px; padding: 6px; }
+  .controls button { padding: 0 5px; min-height: 33px; }
+  .modes button { min-width: 39px; flex: 1; }
+  .sliders {
+    grid-column: span 2; order: 3; justify-content: space-around; gap: 6px; padding: 0 2px;
+    label { flex: 1; min-width: 0; input { min-width: 0; width: 0; flex: 1; } }
+    b { min-width: 31px; }
+  }
+  .flags { justify-content: space-between; padding-left: 3px; button { gap: 4px; } }
+  .popup { width: min(310px, 94cqw); padding: 10px; h2 { font-size: 14px; } p { font-size: 12px; margin: 4px 0 8px; line-height: 1.5; } }
+}
+@container engine (width < 385px) {
+  .tools button { padding: 0 5px; }
+  .flags button { padding: 0 4px; font-size: 12px; svg { width: 15px; } }
+  .controls button { padding: 0 4px; }
+  .sliders label:first-child { flex: .87; }
+}
+@container engine (height < 480px) {
+  .popup p { display: none; }
+  .popup { padding: 7px; }
+  .actions { margin-top: 4px; }
+  .popup .close { top: 0; min-height: 28px; }
+}

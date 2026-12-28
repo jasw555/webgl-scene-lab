@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Cartesian3, Cartographic, Clock, ClockRange, ClockStep, CzmlDataSource, JulianDate, Math as CesiumMath } from "cesium";
-import { classifySampleValue, createCzmlSample, createSamplePoints, createThematicCells, CZML_START, readSampleScore } from "../src/cesium/dataSamples.ts";
-import type { SamplePoint, ThematicCell } from "../src/cesium/dataSamples.ts";
-import { convertLocalOffset } from "../src/cesium/dataCoordinates.ts";
-import { convexPolygon, createGeoJsonDraft, exportGeoJsonDraft } from "../src/cesium/dataGeoJson.ts";
-import type { GeoCoordinate } from "../src/cesium/dataGeoJson.ts";
-import { preserveDataClock } from "../src/cesium/dataClock.ts";
-import { createDataRequestGuard } from "../src/cesium/dataRequests.ts";
+import { classifySampleValue, createCzmlSample, createSamplePoints, createThematicCells, CZML_START, readSampleScore } from "../src/shared/cesium/dataSamples.ts";
+import type { SamplePoint, ThematicCell } from "../src/shared/cesium/dataSamples.ts";
+import { convertLocalOffset } from "../src/pages/cesium/coordinates/dataCoordinates.ts";
+import { convexPolygon, createGeoJsonDraft, exportGeoJsonDraft } from "../src/pages/cesium/geojson-export/dataGeoJson.ts";
+import type { GeoCoordinate } from "../src/pages/cesium/geojson-export/dataGeoJson.ts";
+import { preserveDataClock } from "../src/pages/cesium/czml/dataClock.ts";
+import { createDataRequestGuard } from "../src/shared/cesium/dataRequests.ts";
 
 test("合成聚合点和批量点数量准确、确定且属性有效", (): void => {
   for (const clustered of [true, false]) {

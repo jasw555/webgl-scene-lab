@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Cartesian3, Cartographic } from "cesium";
-import { advanceFlylineTime, createFlylineRoute, FLYLINE_CYCLE, flylineProgress, interpolateFlyline } from "../src/cesium/flylineMath.ts";
+import { advanceFlylineTime, createFlylineRoute, FLYLINE_CYCLE, flylineProgress, interpolateFlyline } from "../src/shared/cesium/flylineMath.ts";
 
 const START = Cartographic.fromDegrees(114.305, 30.593);
 const END = Cartographic.fromDegrees(116.407, 39.904);

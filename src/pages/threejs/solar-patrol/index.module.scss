@@ -1,0 +1,135 @@
+@use '@/shared/styles/chrome' as chrome;
+
+.stage {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  container: patrol / size;
+  background: #182c36;
+  @include chrome.theme;
+  canvas { touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  [hidden] { display: none; }
+  button { @include chrome.button; }
+}
+.shade, .pins, .line { position: absolute; inset: 0; height: 100%; width: 100%; pointer-events: none; }
+.shade { background: linear-gradient(#061825b0, transparent 18%, transparent 79%, #0617288a); }
+.line { stroke: var(--scene-accent); stroke-width: 1.25; visibility: hidden; }
+.pins button {
+  padding: 0;
+  width: 32px;
+  min-height: 32px;
+  margin: -16px;
+  position: absolute;
+  visibility: hidden;
+  pointer-events: auto;
+  &::before {
+    content: "";
+    border: 2px solid #fffac6;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ff6f38;
+    box-shadow: 0 0 0 5px #ff652d55, 0 1px 9px #5e200f;
+  }
+}
+.header { @include chrome.header; }
+.heading { @include chrome.heading($responsive: true); }
+.views { @include chrome.views; margin-left: auto; }
+.picker { @include chrome.picker; }
+.options, .player { display: flex; align-items: center; gap: 4px; }
+.grid {
+  @include chrome.panel(8px);
+  width: 270px;
+  position: absolute;
+  top: calc(100% + 8px);
+  display: grid;
+  gap: 6px;
+  > div { display: grid; gap: 3px; grid-template-columns: repeat(6, 1fr); }
+  > div:last-child { grid-template-columns: repeat(4, 1fr); }
+  button { padding: 0 4px; background: #a4c6e20f; }
+}
+.popup {
+  @include chrome.panel(13px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 220px;
+  visibility: hidden;
+  border-color: var(--scene-selected-border);
+  h2 { font-size: 17px; font-weight: 650; }
+  span { display: block; color: var(--scene-accent); font-size: 13px; margin-top: 4px; }
+  canvas { border-radius: 5px; display: block; width: 100%; margin-top: 10px; cursor: auto; }
+  .close { position: absolute; top: 4px; right: 4px; }
+  .action { width: 100%; margin-top: 10px; @include chrome.action; }
+}
+.dock {
+  @include chrome.dock;
+  @include chrome.cluster(7px, 12px);
+  width: min(850px, 94%);
+  button { min-width: 34px; }
+}
+.player {
+  flex: 1;
+  gap: 8px;
+  padding-left: 12px;
+  border-left: var(--scene-border);
+  button { padding: 0 6px; }
+  button:first-child { @include chrome.active; }
+  time { color: #eff9fe; font-size: 12px; }
+}
+.timeline {
+  position: relative;
+  flex: 1;
+  height: 36px;
+  input {
+    appearance: none;
+    margin: 0;
+    cursor: pointer;
+    height: 24px;
+    width: 100%;
+    background: linear-gradient(to right, var(--scene-accent) var(--done, 0%), var(--scene-track) var(--done, 0%)) center / 100% 4px no-repeat;
+    &::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; background: var(--scene-accent); border: 2px solid var(--scene-ink); border-radius: 50%; }
+    &::-moz-range-thumb { width: 11px; height: 11px; background: var(--scene-accent); border: 2px solid var(--scene-ink); border-radius: 50%; }
+  }
+  button {
+    position: absolute;
+    top: 19px;
+    width: 18px;
+    min-width: 0;
+    min-height: 20px;
+    padding: 0;
+    transform: translateX(-50%);
+    &::after { content: ""; transform: rotate(45deg); width: 7px; height: 7px; background: #ffa468; border-radius: 1px; }
+    &:hover::after { background: #fffac6; }
+  }
+}
+@container patrol (width < 790px) {
+  .header { inset: 10px 12px auto; gap: 10px; }
+  .views, .dock { font-size: 13px; }
+  .picker > button span { display: none; }
+  .options button { padding-inline: 5px; }
+  .player { gap: 4px; padding-left: 6px; }
+  .dock { gap: 6px; width: 96%; bottom: 10px; }
+}
+@container patrol (width < 640px) {
+  .header { gap: 5px; inset: 7px 7px auto; }
+  .views button:not(:last-child) svg { display: none; }
+  .views { gap: 1px; padding: 2px; }
+  .views button, .picker > button { padding-inline: 5px; font-size: 12px; min-height: 34px; }
+  .grid { left: -62px; }
+  .dock { flex-direction: column; gap: 1px; padding: 4px 6px; bottom: 7px; }
+  .options button { font-size: 12px; min-height: 30px; }
+  .player { width: 100%; padding: 3px 0 1px; border: 0; gap: 4px; }
+  .player time { font-size: 10px; }
+  .player button { min-width: 28px; min-height: 32px; padding: 0 3px; }
+  .timeline button { min-width: 0; min-height: 20px; width: 12px; padding: 0; }
+  .popup { width: 186px; padding: 9px; h2 { font-size: 15px; } }
+}
+@container patrol (height < 550px) {
+  .popup { width: 220px; canvas { width: 80px; position: absolute; top: 33px; right: 8px; margin: 0; } }
+  .popup .action { min-height: 31px; margin-top: 22px; }
+  .popup span { font-size: 11px; }
+  .grid button { min-height: 29px; }
+}

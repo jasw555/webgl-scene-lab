@@ -1,0 +1,54 @@
+Solar patrol — adapted procedural aircraft, structures, flight, rendering and thermal imaging
+Source: https://github.com/yinweinidongle/screen-picture-demo/tree/master/src/screens/solar-patrol
+Original Git blob IDs
+scene.js  852d0adcdf096add944a85cec34792d71e3f3011
+mission.js  37e6f999c7c4c799ed527e724ec020b2816dad3a
+scan.js  54a130cad26e4902e18b4385fc82559014c0de63
+drone.js  ca89a34ccf822ae69da4d6c12531f8580f1bbb0f
+field.js  e5788239ad7a269946b2de4cbc266b7c2f71091e
+landscape.js  179f2be1ec0d271fb5297b9ad8aae4e37b5ded5a
+optics.js  13ddd541826d0e07ad8595475c5ec62b2e24892d
+reflection.js  167ddd7209bf8037909bac69540e0ba4b049596e
+thermal.js  272a966151c13f1c576cd6353ddc36b9b3835ffc
+finishes.js  e6c9713b7c6fe55b411ef68a7c8c7ae2f57362c4
+
+MIT License
+
+Copyright (c) 2026 yinweinidongle and VIZ / LAB contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Heliofield — solar inspection simulation
+
+The aircraft, photovoltaic modules, structures, shaders, flight path and
+simulated temperature fields are original procedural work under the project
+MIT license. Three.js and its addons are used under MIT.
+
+Kloofendal 48d Partly Cloudy, photographed by Greg Zaal.
+The original 2K HDR panorama supplies the sky, lighting and reflections.
+https://polyhaven.com/a/kloofendal_48d_partly_cloudy
+
+Gravelly Sand, authored by Dario Barresi. The 1K diffuse and OpenGL normal
+images are resized to 768 pixels and encoded as WebP for local delivery.
+https://polyhaven.com/a/gravelly_sand
+
+Both Poly Haven assets are distributed under CC0 1.0.
+https://polyhaven.com/license
+https://creativecommons.org/publicdomain/zero/1.0/

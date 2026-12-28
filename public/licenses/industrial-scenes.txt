@@ -1,0 +1,47 @@
+Three.js 场景、运动模拟、程序化几何与着色器改编自
+https://github.com/yinweinidongle/screen-picture-demo/tree/ee5bcac33c57bcbf4fc22c499f6b2f47b5b06638/src/screens
+hydro-works, tideport, strata, factory, heliostat, skyport, span, refinery, tomogram, drone-ballet
+和对应的共用效果。水利启闭机 hydro-hoist.glb、溅水缓存 hydro-splash.webp、
+hydro-splash-flood.webp、hydro-spray-atlas.png、hydro-spray-density.png 同样采用下列 MIT 许可。
+
+MIT License
+
+Copyright (c) 2026 yinweinidongle and VIZ / LAB contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The ground and dam surface materials use 1K diffuse photographs from Poly Haven,
+converted to WebP for the gallery. Poly Haven publishes both assets under CC0.
+License: https://polyhaven.com/license
+
+Concrete Wall 003, assets/art/hydro-concrete.webp
+Photography: Dimitrios Savva. Processing: Rico Cilliers.
+Source: https://polyhaven.com/a/concrete_wall_003
+File listing: https://api.polyhaven.com/files/concrete_wall_003
+Upstream JPEG MD5: 1277cc6bcfc8e4f074f9852fbf19b2d3
+
+Rock Face 03, assets/art/hydro-rock.webp
+Photography: Dario Barresi. Processing: Rico Cilliers.
+Source: https://polyhaven.com/a/rock_face_03
+File listing: https://api.polyhaven.com/files/rock_face_03
+Upstream JPEG MD5: e4c34abb1aad5befe12754fad507147a
+
+
+Gravelly Sand (solar-gravel-diff.webp), Dario Barresi, CC0.
+https://polyhaven.com/a/gravelly_sand

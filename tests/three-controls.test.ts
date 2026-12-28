@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { formatControlValue } from "../src/pages/three-examples/controlMath.ts";
-import { pickedInstance } from "../src/pages/three-examples/advanced/pickingMath.ts";
+import { formatControlValue } from "../src/shared/threejs/controlMath.ts";
+import { pickedInstance } from "../src/pages/threejs/instanced-picking/pickingMath.ts";
 
 test("滑块数值保留步长所需精度，微小粒子尺寸不会显示成相邻档位", (): void => {
   assert.equal(formatControlValue(0.035, 0.005), "0.035");

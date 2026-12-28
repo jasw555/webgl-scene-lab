@@ -1,0 +1,110 @@
+@use '@/shared/styles/chrome' as chrome;
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  container: warehouse / size;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 46% 42%, #0e3148, #061522 58%, #050e1a);
+  @include chrome.theme;
+  &[data-day="true"] { background: radial-gradient(ellipse at 45% 42%, #fff, #d2e1ed); }
+  canvas { touch-action: none; }
+  button { @include chrome.button; }
+}
+.loading { position: absolute; top: 49%; width: 100%; text-align: center; text-shadow: 0 1px 4px #071f39; }
+.header { @include chrome.header; z-index: 3; }
+.heading {
+  @include chrome.heading($responsive: true);
+  position: relative; isolation: isolate;
+  &::before {
+    position: absolute; inset: -44px -50px -74px -56px; z-index: -1; content: "";
+    background: radial-gradient(ellipse at 42% 41%, #061725f0, transparent 74%);
+  }
+  p { position: absolute; display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 12px; }
+  p::before { content: ""; width: 6px; height: 6px; background: #f9b15b; border-radius: 50%; }
+  p[data-active="true"]::before { background: var(--scene-accent); box-shadow: 0 0 8px color-mix(in srgb, var(--scene-accent) 44%, transparent); }
+}
+.picker { @include chrome.picker; }
+.views {
+  @include chrome.cluster;
+  margin-left: auto;
+  .camera[aria-pressed="true"] { @include chrome.active; }
+}
+.views, .dock {
+  i { width: 1px; height: 19px; margin: 0 6px; background: #caeafa47; }
+}
+.dock {
+  @include chrome.dock;
+  @include chrome.cluster(7px);
+  z-index: 2;
+  .primary { @include chrome.active; padding: 0 14px; }
+  .transfer { @include chrome.action; }
+  b { position: relative; width: 26px; height: 15px; border-radius: 12px; background: #718498; }
+  b::after { content: ""; position: absolute; top: 3px; left: 3px; width: 9px; height: 9px; border-radius: 50%; background: white; }
+  [aria-checked="true"] b { background: var(--scene-accent); }
+  [aria-checked="true"] b::after { transform: translateX(11px); background: var(--scene-ink); }
+}
+.devices {
+  @include chrome.panel(8px);
+  position: absolute; top: calc(100% + 8px); left: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+  button { font-size: 13px; }
+}
+.card { @include chrome.panel(18px); position: absolute; }
+.line, .pins { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.line line { stroke: var(--scene-accent); stroke-width: 1.3; opacity: .85; }
+.pins {
+  > div { position: absolute; left: 0; top: 0; visibility: hidden; }
+  > div::before { content: ""; position: absolute; bottom: 0; width: 1px; height: 34px; background: var(--scene-accent); }
+  > div::after {
+    content: ""; position: absolute; left: -3px; top: -3px; width: 7px; height: 7px;
+    border: 1px solid white; background: var(--scene-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--scene-accent) 27%, transparent); border-radius: 50%;
+  }
+  button {
+    position: absolute; bottom: 33px; transform: translateX(-50%); min-height: 30px;
+    border: 1px solid #579bbc9c; color: inherit; background: var(--scene-glass);
+    font-size: 12px; letter-spacing: .5px; pointer-events: auto;
+    &:hover { background: var(--scene-hover); }
+  }
+  [data-site="agv"] button { @include chrome.active; font-weight: 700; }
+}
+.card {
+  top: 0; left: 0; width: 242px; visibility: hidden;
+  h2 { color: var(--scene-accent); font-size: 17px; font-weight: 550; }
+  p { margin: 9px 0 12px; color: var(--scene-muted); font-size: 13px; line-height: 1.72; }
+  .close { position: absolute; top: 7px; right: 7px; }
+  button:not(.close) { border: var(--scene-border); color: inherit; font-size: 12px; }
+}
+@container warehouse (width < 790px) {
+  .header { inset: 10px 12px auto; gap: 10px; }
+  .views, .dock { font-size: 13px; gap: 2px; }
+  .views span, .picker > button span { display: none; }
+  .dock { bottom: 10px; }
+}
+@container warehouse (width < 560px) {
+  .header { inset: 7px 7px auto; gap: 5px; }
+  .dock span { display: none; }
+  .picker > button { min-height: 34px; padding: 0 6px; }
+  .views {
+    padding: 2px; gap: 0; button { min-height: 34px; padding: 0 6px; }
+    i { margin: 0 2px; }
+  }
+  .dock {
+    gap: 0; padding: 4px;
+    button { font-size: 12px; padding: 0 6px; gap: 4px; }
+    .transfer svg, i { display: none; }
+  }
+  .devices { top: calc(100% + 29px); left: -58px; button { padding: 0 4px; font-size: 12px; } }
+  .card { width: min(91cqw, 306px); padding: 12px 15px; h2 { font-size: 15px; } p { font-size: 12px; margin: 5px 0; } }
+  .pins button { font-size: 11px; padding: 0 7px; }
+}
+@container warehouse (height < 480px) {
+  .header { top: 5px; }
+  .dock { bottom: 5px; }
+  .card { padding: 10px; p { line-height: 1.4; margin: 4px 0; } }
+}
+@container warehouse (width < 355px) {
+  .views button { padding-inline: 4px; }
+  .dock .primary { padding-inline: 7px; }
+}

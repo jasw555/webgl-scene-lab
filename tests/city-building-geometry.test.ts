@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { ComponentDatatype, type Geometry } from "cesium";
-import { createCityBuildingGeometry } from "../src/cesium/cityBuildingGeometry.ts";
+import { createCityBuildingGeometry } from "../src/pages/cesium/digital-twin/cityBuildingGeometry.ts";
 
 function textureCoordinates(geometry: Geometry): Float32Array {
   const values: unknown = geometry.attributes.st?.values;

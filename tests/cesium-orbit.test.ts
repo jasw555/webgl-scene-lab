@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Cartesian3, Cartographic, Ellipsoid } from "cesium";
-import { demoOrbitState } from "../src/cesium/orbitMath.ts";
+import { demoOrbitState } from "../src/pages/cesium/satellite/orbitMath.ts";
 
 test("演示轨道保持地心半径，并满足圆轨道周期关系", (): void => {
   const state = demoOrbitState(2345, 700_000);

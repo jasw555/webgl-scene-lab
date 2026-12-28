@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   CITY_BUILDINGS, CITY_CENTER, CITY_LANDMARK, CITY_RIVER_POINTS, CITY_RIVER_WIDTH, CITY_ROADS, createDigitalCityData,
-} from "../src/cesium/digitalCityData.ts";
-import type { CityBuilding, CityRoad } from "../src/cesium/digitalCityData.ts";
+} from "../src/pages/cesium/digital-twin/digitalCityData.ts";
+import type { CityBuilding, CityRoad } from "../src/pages/cesium/digital-twin/digitalCityData.ts";
 
 interface Point { x: number; y: number }
 interface Footprint extends Point { width: number; depth: number }

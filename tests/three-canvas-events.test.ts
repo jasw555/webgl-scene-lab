@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { EventManager } from "@react-three/fiber";
-import { guardCanvasEvents } from "../src/three/createCanvasEvents.ts";
+import { guardCanvasEvents } from "../src/shared/threejs/createCanvasEvents.ts";
 
 class CanvasTarget extends EventTarget { isConnected = true }
 

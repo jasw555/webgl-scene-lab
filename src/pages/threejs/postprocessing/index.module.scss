@@ -1,0 +1,233 @@
+@use '@/shared/styles/chrome' as chrome;
+
+.container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: inline-size;
+  background: #050b18;
+  @include chrome.theme;
+
+  &:fullscreen {
+    width: 100vw;
+    height: 100vh;
+  }
+}
+
+.canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  background: #050b18;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px;
+  pointer-events: none;
+}
+
+.heroPanel {
+  @include chrome.panel(16px 18px);
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  pointer-events: auto;
+
+  h1 {
+    @include chrome.title;
+    order: -1;
+  }
+}
+
+.eyebrow,
+.panelKicker {
+  @include chrome.subtitle;
+}
+
+.description {
+  max-width: 350px;
+  margin: 9px 0 0;
+  color: var(--scene-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 15px;
+
+  span {
+    padding: 5px 8px;
+    border: var(--scene-border);
+    border-radius: 6px;
+    color: var(--scene-text);
+    background: var(--scene-tint);
+    font-size: 11px;
+    line-height: 1;
+  }
+}
+
+.controlPanel {
+  @include chrome.panel(16px);
+  pointer-events: auto;
+  width: min(320px, 100%);
+  max-height: calc(100% - 52px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.panelHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+  }
+
+  h2 {
+    order: -1;
+    margin: 0 0 3px;
+    color: var(--scene-text);
+    font-size: 17px;
+    font-weight: 600;
+  }
+}
+
+.resetButton {
+  @include chrome.button;
+  @include chrome.action;
+  font-size: 12px;
+}
+
+.settingRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px 10px;
+  padding: 12px 0;
+  border-top: var(--scene-border);
+
+  span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  b {
+    color: var(--scene-text);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  small {
+    color: var(--scene-muted);
+    font-size: 11px;
+    line-height: 1.45;
+  }
+
+  output {
+    align-self: center;
+    color: var(--scene-accent);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input {
+    @include chrome.range;
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+.footerHint {
+  @include chrome.panel(9px 12px);
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--scene-muted);
+  font-size: 12px;
+  pointer-events: auto;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--scene-accent);
+  box-shadow: 0 0 8px var(--scene-accent);
+}
+
+.canvasFallback {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  place-items: center;
+  color: rgba(240, 247, 255, 0.78);
+  background: #050b18;
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@container (max-width: 760px) {
+
+  .canvas {
+    position: absolute !important;
+    top: 122px;
+    height: calc(100% - 186px - min(200px, 30%)) !important;
+  }
+
+  .overlay {
+    display: block;
+    padding: 16px;
+  }
+
+  .heroPanel {
+    width: 100%;
+    padding: 10px 12px;
+  }
+
+  .controlPanel {
+    position: absolute;
+    bottom: 56px;
+    right: 16px;
+    left: 16px;
+    width: auto;
+    max-height: min(200px, 30%);
+    padding: 10px 12px;
+  }
+
+  .heroPanel h1 { font-size: 19px; }
+  .description { margin-top: 4px; font-size: 11px; line-height: 1.35; }
+  .tags { display: none; }
+  .panelHeading { margin-bottom: 5px; h2 { font-size: 15px; } }
+  .settingRow { padding-block: 8px; }
+
+  .footerHint {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    justify-content: center;
+    padding-block: 7px;
+    font-size: 11px;
+  }
+}

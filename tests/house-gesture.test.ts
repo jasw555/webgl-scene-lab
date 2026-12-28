@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createFloorClickGuard } from "../src/pages/house-tour/floorGesture.ts";
+import { createFloorClickGuard } from "../src/pages/threejs/house-tour/floorGesture.ts";
 
 const down = { pointerId: 1, clientX: 100, clientY: 80, button: 0, isPrimary: true };
 

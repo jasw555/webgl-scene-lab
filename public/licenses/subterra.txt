@@ -1,0 +1,36 @@
+Subterra — adapted procedural district, utility pipes, pumping station, reservoir, shaders and simulation
+Source: https://github.com/yinweinidongle/screen-picture-demo/tree/master/src
+Original Git blob IDs
+screens/subterra/district.js  5fed7f0dd9968808ca3024635c6c2fce8fa249ad
+screens/subterra/rain.js  c4328e67191e1aa54fbf1b902fd77373bd4af30c
+screens/subterra/pipes.js  dc3a7ee288065252d52c49fb30411971e1c6e6a1
+screens/subterra/scene.js  cd8c22bac12f81d52ef294200fb17588fe50c24e
+screens/subterra/network.js  da03bf4bb4d0c58427b39b1f5cb2cf8d3204588c
+shared/voyage/math.js  033936103f1f4b0933d07168deacd25b659085f0
+shared/voyage/fabric.js  4aa55c44fa62e26adf16bd7863ebe318099c35a0
+shared/voyage/atmosphere.js  6b5a3e0e63ec9f11202dbb7eeff179f138914d57
+shared/voyage/current.js  4c8fbdbd5aefd886bbf5d53522258e884e9a7a7f
+shared/voyage/lens.js  0b684b511f0bc70ff158152526ce4187bc6c3aa0
+shared/voyage/stage.js  58fb5a96a470343703760c5db2ba58cb22eaf2a3
+
+MIT License
+
+Copyright (c) 2026 yinweinidongle and VIZ / LAB contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

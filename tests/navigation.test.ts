@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getExampleEngine } from "../src/layout/NavigationBar/navigation.ts";
+import { getExampleEngine } from "../src/shared/components/Layout/NavigationBar/navigation.ts";
 
 test("导航依据完整引擎路径段判断，兼容编码和默认入口", (): void => {
   assert.equal(getExampleEngine("/cesium/globe"), "cesium");

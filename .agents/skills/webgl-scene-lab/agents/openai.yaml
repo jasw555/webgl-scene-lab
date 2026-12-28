@@ -1,0 +1,4 @@
+interface:
+  display_name: "三维场景开发与验收"
+  short_description: "在 WebGL Scene Lab 中接入三维案例、复用互动效果并完成浏览器验收"
+  default_prompt: "使用 $webgl-scene-lab 在本项目中实现并验收一个可独立访问的三维交互案例。"
