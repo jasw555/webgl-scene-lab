@@ -58,6 +58,7 @@
   @include chrome.panel(17px);
   position: absolute;
   pointer-events: auto;
+  left: var(--scene-tools-inset, 0px);
   width: 237px;
   box-sizing: border-box;
   .close { position: absolute; top: 6px; right: 5px; color: #c6dfeb; }
@@ -69,29 +70,56 @@
   .links a { @include chrome.active; }
   .links > *:hover { filter: brightness(1.12); }
 }
+@container (max-width: 900px) {
+  .views { bottom: max(36px, env(safe-area-inset-bottom)); }
+}
 @container (max-width: 700px) {
   .ui header { inset: 12px 12px auto; gap: 10px; }
   .title h1 { font-size: 18px; }
   .title small { font-size: 8px; letter-spacing: .08em; }
   .tools { gap: 0; padding: 2px; button { padding: 0 8px; } span { display: none; } }
-  .views { bottom: 23px; button { font-size: 12px; flex-direction: column; gap: 3px; padding: 4px 8px; } }
+  .views { button { font-size: 12px; flex-direction: column; gap: 3px; padding: 4px 8px; } }
 }
 @container (max-width: 475px) {
   .ui header { gap: 5px; inset: 10px 7px auto; }
   .title h1 { font-size: clamp(16px, 5cqw, 18px); letter-spacing: 0; }
   .title small { display: none; }
   .picker > button { font-size: 12px; padding: 0 6px; gap: 4px; }
-  .list { left: -56px; }
+  .picker { position: static; }
+  .list { left: var(--scene-tools-inset, 0px); }
   .tools button { min-height: 34px; padding: 0; width: clamp(30px, 9cqw, 37px); }
-  .views { bottom: 30px; gap: 0; button { font-size: 11px; width: min(69px, 18.8cqw); padding: 4px 0; } }
+  .views { gap: 0; button { font-size: 11px; width: min(69px, 18.8cqw); padding: 4px 0; } }
   .card { padding: 12px; h2 { font-size: 16px; } p { margin: 4px 0 9px; } }
 }
-@container (max-width: 340px) { .title { display: none; } .list { left: 0; } }
+@container (max-width: 340px) { .title { display: none; } }
 @container (max-height: 475px) {
   .card { padding: 10px; p { margin: 2px 0 8px; } .links > * { min-height: 32px; } }
 }
 @container (max-height: 360px) {
-  .views { bottom: 8px; button { min-height: 34px; } svg { display: none; } }
+  .views { button { min-height: 34px; } svg { display: none; } }
   .ui header { top: 7px; }
   .list button { min-height: 30px; }
+}
+// 横屏展开目录后，机组列表和详情都要为底部视角栏留出空间。
+@container (width > 475px) and (height < 300px) {
+  .views { inset: auto 12px 8px auto; transform: none; }
+  .list {
+    top: calc(100% + 6px);
+    left: -20px;
+    grid-template-columns: repeat(10, 34px);
+    padding: 3px;
+    gap: 2px;
+  }
+}
+@container (width > 475px) and (height < 225px) {
+  .card {
+    width: 422px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    padding: 7px 9px;
+    h2 { font-size: 16px; }
+    p { margin: 2px 0 0; }
+    .links { grid-column: 2; grid-row: 1 / 3; margin-right: 34px; }
+  }
 }

@@ -28,6 +28,7 @@ export function OffshoreOverlay({ viewer, session }: OffshoreOverlayProps): Reac
   const markers = useRef<HTMLDivElement>(null);
   const leader = useRef<SVGLineElement>(null);
   const card = useRef<HTMLDivElement>(null);
+  const viewBar = useRef<HTMLElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
@@ -70,12 +71,14 @@ export function OffshoreOverlay({ viewer, session }: OffshoreOverlayProps): Reac
       const ch = popup.offsetHeight;
       const offset = Math.min(w * .21, 215);
       const left = p.x + offset + cw < w - 12 ? p.x + offset : p.x - offset - cw;
-      const x = mobile ? (w - cw) / 2 : Math.min(w - cw - 12, Math.max(12, left));
+      // 弹窗相对工具栏安全边界平移，引线仍使用画布坐标。
+      const inset = popup.offsetLeft;
+      const x = Math.min(w - cw - 12, Math.max(12, inset, mobile ? (w - cw) / 2 : left));
       // 竖屏海缆集中在画面中下方，卡片上移给整段高亮让位。
       const y = mobile && view === "grid" ? 59 :
-        Math.max(58, Math.min(h - ch - (mobile ? 84 : 93), mobile ? p.y + 50 : p.y - ch * .47));
+        Math.max(58, Math.min((viewBar.current?.offsetTop ?? h) - ch - 8, mobile ? p.y + 50 : p.y - ch * .47));
       positionLeader(line, !mobile, p.x, p.y, x > p.x ? x : x + cw, y + ch * .47);
-      popup.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`;
+      popup.style.transform = `translate3d(${Math.round(x - inset)}px,${Math.round(y)}px,0)`;
     };
     place();
     return viewer.scene.postRender.addEventListener(place);
@@ -162,7 +165,7 @@ export function OffshoreOverlay({ viewer, session }: OffshoreOverlayProps): Reac
           <button onClick={(): void => changeView("grid")}>查看海缆</button>}
       </div>
     </div>}
-    <nav className={styles.views} aria-label="风场视角">
+    <nav ref={viewBar} className={styles.views} aria-label="风场视角">
       {views.map(([id, label, path]) => <button key={id} aria-pressed={view === id} onClick={(): void => changeView(id)}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d={path}/></svg>{label}
       </button>)}

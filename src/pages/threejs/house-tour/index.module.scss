@@ -8,7 +8,7 @@
   background: #101d2a;
   @include chrome.theme;
   // 断点依据页面真正可用的宽度，不能把左侧 268px 导航也算进看房画布。
-  container: house-tour / inline-size;
+  container: house-tour / size;
 }
 
 // 画布给导航面板留出真实空间，使户型的相机中心不会被浮层遮住。
@@ -77,7 +77,7 @@
   &:hover { border-color: var(--scene-accent); }
 }
 
-@container house-tour (min-width: 761px) {
+@container house-tour (min-width: 761px) and (height > 480px) {
   // 室内浅色墙面会经过文字背后，用局部底板维持提示的对比度。
   .container[data-mode="walk"] {
     .heading { @include chrome.panel(15px 18px); }
@@ -94,7 +94,7 @@
 }
 
 // 窄屏把导航移到底部，保留独立的可触控画布；附加设置可在面板内滚动查看。
-@container house-tour (max-width: 760px) {
+@container house-tour (max-width: 760px) or (height <= 480px) {
   .viewport { inset: 116px 0 231px; }
   .heading { top: 16px; left: 18px; p { font-size: 9px; letter-spacing: .08em; } h1 { font-size: 19px; } > span { font-size: 11px; margin-top: 4px; } > div { display: none; } }
   .viewSwitch { top: 84px; left: 18px; padding: 2px; button { min-height: 30px; padding: 0 8px; font-size: 11px; } }
@@ -111,8 +111,7 @@
 
 // 横屏手机/矮窗口不能继续上下堆叠，否则固定预留的标题和面板会吃掉全部画布高度。
 // 改为紧凑标题 + 右侧可滚动导航，保留可拖动的三维区域与始终可见的停止入口。
-@media (max-height: 650px) {
-  @container house-tour (max-width: 760px) {
+@container house-tour ((480px <= width <= 760px) and (height <= 650px)) or ((width > 760px) and (height <= 480px)) {
     .viewport { inset: 82px 190px 26px 0; }
     .heading { top: 14px; p, > span { display: none; } h1 { font-size: 20px; } }
     .viewSwitch { top: 45px; }
@@ -120,5 +119,25 @@
     .panel { top: 82px; right: 10px; bottom: 26px; left: auto; width: 170px; height: auto; max-height: none; padding: 10px; }
     .rooms { grid-template-columns: repeat(2, minmax(0, 1fr)); button { flex-direction: column; gap: 3px; } }
     .hint { font-size: 8px; bottom: 8px; }
-  }
+}
+
+// 矮屏按实际画布高度排布，同一行容纳视角切换和当前房间。
+@container house-tour (width >= 480px) and (height <= 480px) {
+  .viewSwitch { top: 10px; left: 132px; }
+  .viewport { top: 52px; }
+  .panel { top: 52px; }
+}
+@container house-tour (height < 250px) {
+  .viewport { bottom: 0; }
+  .hint { left: auto; right: 20px; transform: none; }
+}
+@container house-tour (width < 480px) and (height < 540px) {
+  .heading { top: 10px; p, > span { display: none; } }
+  .viewSwitch { top: 39px; }
+  .location { top: 10px; }
+  .viewport { inset: 76px 0 calc(32% + 32px); }
+  .panel { max-height: 32%; }
+}
+@container house-tour ((width < 480px) and (height < 740px)) or (height <= 480px) {
+  .roomMarker { padding: 1px; font-size: 9px; span { display: none; } }
 }

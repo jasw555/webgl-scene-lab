@@ -8,7 +8,7 @@
   min-height: 0;
   overflow: hidden;
   isolation: isolate;
-  container-type: inline-size;
+  container-type: size;
   background: #081321;
   @include chrome.theme;
 
@@ -152,4 +152,14 @@
     width: 100%;
     margin-top: 0;
   }
+}
+
+@container (height <= 620px) {
+  .tags { display: none; }
+  .introPanel { padding: 9px 12px; }
+}
+
+@container (height <= 380px) {
+  .description { display: none; }
+  .introPanel h1 { font-size: 18px; }
 }

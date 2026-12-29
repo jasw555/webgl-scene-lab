@@ -10,6 +10,9 @@
   background: #081321;
   font-family: Inter, "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
 
+  --tools-left: max(8px, env(safe-area-inset-left));
+  --tools-width: 40px;
+
   > nav {
     z-index: 2;
     flex: 0 0 268px;
@@ -21,12 +24,17 @@
   > nav[data-collapsed="true"] {
     position: absolute;
     top: 50%;
-    left: max(8px, env(safe-area-inset-left));
+    left: var(--tools-left);
     transform: translateY(-50%);
     max-height: none;
     border: 0;
     background: none;
     overflow: visible;
+  }
+
+  // 需要避让悬浮按钮的标注和控件，在按钮右侧再留出 8px。
+  > nav[data-collapsed="true"] + main {
+    --scene-tools-inset: calc(var(--tools-left) + var(--tools-width) + 8px);
   }
 
   > main {
@@ -50,6 +58,7 @@
 
 @media (max-width: 760px) {
   .container {
+    --tools-width: 43px;
     flex-direction: column;
 
     > nav {
@@ -60,6 +69,10 @@
       border-bottom: 1px solid #203247;
     }
   }
+}
+
+@media (width < 610px) and (height < 480px) {
+  .container { --tools-width: 80px; }
 }
 
 // 窄屏示例的交互面板位于底部，悬浮按钮避开面板标题。

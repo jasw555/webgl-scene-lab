@@ -112,7 +112,7 @@
   .panel { width: 236px; }
   .body { padding: 13px; }
 }
-@container (width < 610px) {
+@include chrome.bottom-controls {
   .overlay { inset: 12px 12px 46px; display: block; }
   .heading {
     max-width: 100%;
@@ -131,6 +131,13 @@
   .bar { padding: 3px 6px; h2 button { font-size: 14px; } }
   .body { padding: 11px 14px; }
   .status { margin-top: 11px; padding-top: 9px; }
+}
+@include chrome.compact-side-controls {
+  .overlay { inset: 8px 10px auto; gap: 8px; }
+  .heading { h1 { font-size: 16px; } small { font-size: 10px; } }
+  .panel { width: min(236px, 48cqw); max-height: calc(100cqh - 18px); }
+  .bar { padding: 2px; button { padding-inline: 4px; } h2 button { font-size: 13px; gap: 4px; } }
+  .body { padding: 8px; }
 }
 @container (height < 480px) {
   .heading p, .tags { display: none; }

@@ -8,9 +8,51 @@
   overflow: hidden;
   container-type: size;
   background: #050b14;
+  &:has(> .stacked) {
+    display: flex;
+    flex-direction: column;
+  }
 }
+
+// 概览跟随标题，控制面板靠底。中间留给场景的空间随内容和折叠状态变化。
+@include chrome.bottom-controls {
+  .container .stacked {
+    display: contents;
+    > header { position: relative; margin: 12px 12px 0; }
+    > aside {
+      order: 1;
+      position: relative;
+      align-self: flex-end;
+      width: min(360px, 100% - 24px);
+      max-height: min(38cqh, 280px);
+      margin: auto 12px 46px;
+    }
+  }
+  .stacked .actions {
+    gap: 5px;
+    button { min-height: 32px; padding-inline: 7px; }
+    &:not(:empty) + .field { margin-top: 9px; }
+  }
+  .stacked .field + .field { margin-top: 9px; }
+  .stacked + aside {
+    position: relative;
+    inset: auto;
+    align-self: flex-start;
+    margin: 8px 12px;
+  }
+}
+@container (width < 480px) and (height < 690px) {
+  .stacked + aside { margin-left: max(12px, var(--scene-tools-inset, 0px)); }
+}
+@container (width < 480px) and (height < 320px) {
+  .container .stacked > header small { display: none; }
+}
+
 .viewer { position: absolute; inset: 0; }
 .viewer :global(.cesium-viewer-bottom) { bottom: 8px; left: 12px; max-width: calc(100% - 24px); }
+@include chrome.compact-side-controls {
+  .viewer :global(.cesium-viewer-bottom) { max-width: calc(100% - 270px); }
+}
 .viewer :global(.cesium-credit-textContainer) { font-size: 10px; }
 .actions {
   display: flex;
@@ -38,7 +80,7 @@
 .footer {
   @include chrome.footnote;
   bottom: 36px;
-  @container (width < 610px) { display: none; }
+  @container (width < 610px) or (height < 260px) { display: none; }
 }
 .loading, .error {
   @include chrome.panel(20px 24px);

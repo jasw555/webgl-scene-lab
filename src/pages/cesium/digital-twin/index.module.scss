@@ -1,3 +1,5 @@
+@use "@/shared/styles/chrome" as chrome;
+
 .cityOverview { position: absolute; left: 24px; bottom: 92px; width: min(420px, calc(100% - 48px)); padding: 16px 20px 12px; background: linear-gradient(115deg, #092332eb, #07131dd9); border: 1px solid #38708266; border-top: 2px solid #55d4e5aa; border-radius: 6px; pointer-events: none; }
 .cityCaption { color: #c6e6ed; font-size: 12px; letter-spacing: 1px; }
 .cityOverview dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
@@ -11,12 +13,22 @@
 .cityOverview i:nth-child(2) { background: #ffb969; }
 .cityOverview i:nth-child(3) { background: #277c99; }
 
-@media (max-width: 760px) {
-  .cityOverview { bottom: 275px; left: 12px; width: 210px; padding: 12px; }
-  .cityOverview dl { gap: 6px; margin-top: 12px; }
-  .cityOverview dt { font-size: 8px; }
-  .cityOverview dd { font-size: 17px; }
-  .cityOverview dd small { display: none; }
+@container (width < 780px) or (height < 510px) {
+  .cityOverview {
+    left: max(12px, var(--scene-tools-inset, 0px));
+    bottom: 72px;
+    width: min(254px, 100% - 72px);
+    padding: 9px 12px;
+  }
+  .cityOverview dl { gap: 6px; margin-top: 7px; }
+  .cityOverview dd { margin-top: 2px; font-size: 17px; }
+  .cityOverview dd small { margin-left: 2px; }
   .cityOverview p { display: none; }
   .cityCaption { font-size: 10px; }
+}
+@include chrome.compact-side-controls {
+  .cityOverview { left: 12px; bottom: 38px; width: min(254px, 52cqw - 32px); }
+}
+@container (height < 260px) {
+  .cityOverview { bottom: 38px; }
 }

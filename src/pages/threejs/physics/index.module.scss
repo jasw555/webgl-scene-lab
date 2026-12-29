@@ -1,3 +1,4 @@
+@use '@/shared/threejs/compactPanels' as layout;
 @use '@/shared/styles/chrome' as chrome;
 
 .container {
@@ -8,7 +9,8 @@
   min-height: 0;
   overflow: hidden;
   isolation: isolate;
-  container-type: inline-size;
+  container-type: size;
+  --side-panel: clamp(220px, 42%, 320px);
   background: #091321;
   @include chrome.theme;
 
@@ -247,46 +249,5 @@
   text-align: center;
 }
 
-@container (max-width: 760px) {
-
-  .canvas {
-    position: absolute !important;
-    top: 122px;
-    height: calc(100% - 186px - min(200px, 30%)) !important;
-  }
-
-  .overlay {
-    display: block;
-    padding: 16px;
-  }
-
-  .heroPanel {
-    width: 100%;
-    padding: 10px 12px;
-  }
-
-  .controlPanel {
-    position: absolute;
-    bottom: 56px;
-    right: 16px;
-    left: 16px;
-    width: auto;
-    max-height: min(200px, 30%);
-    padding: 10px 12px;
-  }
-
-  .heroPanel h1 { font-size: 19px; }
-  .description { margin-top: 4px; font-size: 11px; line-height: 1.35; }
-  .tags { display: none; }
-  .panelHeading { margin-bottom: 5px; h2 { font-size: 15px; } }
-  .settingRow { padding-block: 8px; }
-
-  .footerHint {
-    right: 16px;
-    bottom: 16px;
-    left: 16px;
-    justify-content: center;
-    padding-block: 7px;
-    font-size: 11px;
-  }
-}
+@include layout.compact-panels;
+@include layout.compact-canvas;

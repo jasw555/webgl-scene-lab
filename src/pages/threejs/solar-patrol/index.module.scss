@@ -113,6 +113,10 @@
   .player { gap: 4px; padding-left: 6px; }
   .dock { gap: 6px; width: 96%; bottom: 10px; }
 }
+@container patrol (width < 790px) or (height < 480px) {
+  .timeline input { height: 19px; }
+  .timeline button { width: min(18px, 6.3%); }
+}
 @container patrol (width < 640px) {
   .header { gap: 5px; inset: 7px 7px auto; }
   .views button:not(:last-child) svg { display: none; }
@@ -124,8 +128,13 @@
   .player { width: 100%; padding: 3px 0 1px; border: 0; gap: 4px; }
   .player time { font-size: 10px; }
   .player button { min-width: 28px; min-height: 32px; padding: 0 3px; }
-  .timeline button { min-width: 0; min-height: 20px; width: 12px; padding: 0; }
+  .timeline button { min-width: 0; min-height: 20px; padding: 0; }
   .popup { width: 186px; padding: 9px; h2 { font-size: 15px; } }
+}
+@container patrol (width < 390px) {
+  .player time { position: absolute; top: 12px; }
+  .player time:first-of-type { left: 10px; }
+  .player time:last-of-type { right: 10px; }
 }
 @container patrol (height < 550px) {
   .popup { width: 220px; canvas { width: 80px; position: absolute; top: 33px; right: 8px; margin: 0; } }

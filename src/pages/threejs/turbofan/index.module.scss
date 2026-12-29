@@ -104,6 +104,16 @@
   .controls button { padding: 0 4px; }
   .sliders label:first-child { flex: .87; }
 }
+@container engine (480px <= width < 740px) and (height < 420px) {
+  .header {
+    flex-wrap: nowrap;
+    gap: 5px;
+    nav { flex: 1; order: initial; }
+    nav button { padding-inline: 2px; }
+  }
+  .heading h1 { font-size: 16px; }
+  .tools button { padding-inline: 4px; }
+}
 @container engine (height < 480px) {
   .popup p { display: none; }
   .popup { padding: 7px; }

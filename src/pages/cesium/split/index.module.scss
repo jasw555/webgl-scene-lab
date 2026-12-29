@@ -1,3 +1,5 @@
+@use "@/shared/styles/chrome" as chrome;
+
 .splitLine {
   position: absolute;
   inset: 0 auto 0 0;
@@ -8,6 +10,10 @@
   span {
     position: absolute;
     top: 60%;
+    // 窄屏下滑块面板靠底，卷帘指示符留在上方的地图区域。
+    @include chrome.bottom-controls {
+      top: clamp(27%, 100% - 270px, 50%);
+    }
     left: -15px;
     display: grid;
     place-items: center;

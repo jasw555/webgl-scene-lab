@@ -45,6 +45,14 @@ export function createOverlays(camera: Camera, ui: Overlays): (
         const collision = state.mode === "stack" && y - lastY < 29 && index !== active;
         const visible = p.visible && !collision && y > (narrow ? 49 : 59) && y < height - 75 && (!state.popup || active !== index);
         if (visible) lastY = y;
+        if (state.mode === "campus") {
+          // 贴近标题栏时缩短引线，锚点继续落在原楼栋上。
+          const top = height < 420 ? 58 : narrow ? 64 : 0;
+          const drop = Math.max(0, top + (narrow ? 30 : 34) - y);
+          y += drop;
+          button.style.setProperty("--drop", `${drop}px`);
+          button.style.setProperty("--marker-left", `${x - half}px`);
+        }
         button.style.visibility = visible ? "visible" : "hidden";
         button.style.transform = `translate3d(${Math.round(x)}px,${Math.round(y)}px,0) translate(-50%,-100%)`;
       }

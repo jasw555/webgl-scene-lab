@@ -41,7 +41,8 @@ export function connectOverlays(camera: Camera, ui: Elements): Update {
       for (const [px, py] of used) if (Math.abs(px - x) < 96 && Math.abs(py - y) < 34) y = py - 38;
       if (y < (narrow ? 84 : 68) || y > height - 118) continue;
       el.style.visibility = "visible";
-      el.style.transform = `translate3d(${x}px,${y}px,0)`;
+      el.style.setProperty("--anchor-x", `${x}px`);
+      el.style.transform = `translate3d(var(--anchor-x),${y}px,0)`;
       el.style.setProperty("--stem", `${point.y - y}px`);
       used.push([x, y]);
     }

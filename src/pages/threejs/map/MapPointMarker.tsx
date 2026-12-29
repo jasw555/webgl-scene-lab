@@ -54,7 +54,7 @@ export function MapPointMarker({ point, position, selected, onSelect }: MapPoint
       <sphereGeometry args={[selected ? 0.085 : 0.065, 12, 8]} />
       <meshBasicMaterial color={color} toneMapped={false} />
     </mesh>
-    <Html center position={[0, 0.36, 0]} zIndexRange={[20, 10]}>
+    <Html center wrapperClass={styles.anchor} position={[0, 0.36, 0]} zIndexRange={[20, 10]}>
       <button
         id={`map-point-${point.id}`}
         type="button"

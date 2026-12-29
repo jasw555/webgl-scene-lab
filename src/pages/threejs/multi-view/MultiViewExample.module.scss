@@ -33,10 +33,10 @@
   .canvasWrapper { top: 176px; right: 258px; }
 }
 
-@media (max-width: 878px) {
+@media (max-width: 878px), (max-height: 480px) {
   section.page {
     display: grid;
-    grid-template-rows: auto minmax(164px, 1fr) auto;
+    grid-template-rows: auto minmax(132px, 1fr) auto;
     gap: 8px;
     padding: 10px 12px;
     overflow-y: auto;
@@ -48,4 +48,19 @@
     .panel { position: static; grid-row: 3; width: 100%; max-height: none; }
     .controls { gap: 6px; }
   }
+}
+
+// 横屏使用侧栏，避免缩小后的三视图与控制面板被目录按钮挡住。
+@media (max-height: 480px) and (min-width: 480px) {
+  section.page {
+    grid-template-columns: minmax(0, 1fr) 222px;
+    grid-template-rows: auto minmax(0, 1fr);
+    padding-left: max(12px, var(--scene-tools-inset, 0px));
+    .canvasWrapper { grid-column: 1; }
+    .panel { grid-area: 1 / 2 / 3 / 3; }
+  }
+}
+
+@media (max-width: 610px) and (min-height: 481px) {
+  .top { left: max(10px, var(--scene-tools-inset, 0px)); }
 }

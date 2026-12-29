@@ -120,7 +120,13 @@
   }
   .views { padding: 3px; gap: 0; }
   .views button { min-width: 0; font-size: 11px; padding: 3px 4px; line-height: 1.25; }
-  .markers button { font-size: 11px; min-height: 26px; padding: 3px 5px; }
+  .markers button {
+    font-size: 11px; min-height: 26px; padding: 3px 5px;
+    // 文本避开目录按钮，引线和圆点保留在设备的投影位置。
+    --anchor-left: calc(var(--anchor-x) - var(--scene-tools-inset, 0px));
+    translate: max(-50%, -1 * var(--anchor-left)) -100%;
+    &::before, &::after { left: min(50%, var(--anchor-left)); translate: -50% 0; }
+  }
   .slider { padding: 5px 10px; font-size: 12px; }
   .zones { padding: 3px; gap: 1px; button { min-height: 29px; font-size: 12px; padding: 0 8px; } }
   .popup { width: 205px; padding: 9px; h2 { font-size: 14px; } span { font-size: 13px; } .link { margin-top: 6px; min-height: 31px; } }

@@ -136,6 +136,8 @@
 }
 @container lab (max-width: 830px) {
   .stage .fold { display: flex; }
+  .timeline div { width: min(40cqw, 164px); min-width: 0; }
+  .timeline button { width: min(22px, 13.5%); }
   .settings {
     @include chrome.panel(9px);
     position: absolute;
@@ -143,6 +145,8 @@
     left: 50%;
     transform: translateX(-50%);
     width: min(456px, 100cqw - 20px);
+    max-height: calc(100cqh - 192px);
+    overflow: auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
@@ -166,8 +170,38 @@
     nav button { font-size: 12px; padding: 0 2px; }
     > button { padding: 0 5px; }
   }
-  .timeline { font-size: 11px; gap: 5px; div { width: 32cqw; } }
+  .timeline { font-size: 11px; gap: 5px; div { width: min(49cqw, 164px); } }
   .stage footer > button { padding: 0 6px; font-size: 12px; }
   .stage .fold svg { display: none; }
   .card { padding: 12px; p { font-size: 12px; } }
+}
+
+// 横屏目录展开时，标题与视角共用一排，给弹层和时间轴留出可操作的空间。
+@container lab (width >= 480px) and (width <= 830px) and (height < 420px) {
+  .stage header { inset: 6px 8px auto; flex-wrap: nowrap; gap: 6px; }
+  .heading h1 { font-size: 16px; }
+  .heading small { display: none; }
+  .picker > button { font-size: 12px; min-height: 34px; padding-inline: 5px; }
+  .views {
+    width: auto; gap: 2px; padding: 2px;
+    nav { gap: 1px; }
+    nav button, > button { font-size: 12px; padding: 0 4px; min-height: 34px; }
+  }
+  .list { top: calc(100% + 8px); right: auto; left: 0; }
+  .stage footer { bottom: 6px; padding: 3px; }
+  .list, .settings { max-height: calc(100cqh - 112px); }
+  .card { padding: 9px; max-height: calc(100cqh - 112px); overflow: auto; }
+}
+@container lab (480px <= width < 540px) and (height < 420px) {
+  .picker > button { font-size: 0; gap: 0; }
+  .views nav button { padding-inline: 2px; }
+}
+@container lab (width >= 480px) and (width <= 830px) and (height < 260px) {
+  .settings {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 3px; padding: 3px;
+    .option { min-height: 30px; }
+    .range { gap: 0; line-height: 1; }
+    input { height: 18px; }
+  }
 }

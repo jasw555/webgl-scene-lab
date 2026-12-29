@@ -8,7 +8,7 @@
   min-height: 0;
   overflow: hidden;
   isolation: isolate;
-  container-type: inline-size;
+  container-type: size;
   background: #07111f;
   @include chrome.theme;
 
@@ -557,4 +557,44 @@
   }
 
   .hotspotButton { transition: none; }
+}
+
+// 设置面板展开时不和当前地点说明抢占同一块画面。
+@container (width <= 820px) or (height <= 600px) {
+  .canvasLayer { isolation: isolate; }
+  .settingsPanel ~ .infoPanel { visibility: hidden; }
+}
+@container (width <= 480px) {
+  .settingsPanel { left: max(16px, var(--scene-tools-inset, 0px)); padding: 10px; }
+}
+@container (width <= 480px) and (480px < height <= 640px) {
+  .infoPanel { padding: 9px 12px; .panelKicker { display: none; } h2 { font-size: 15px; } }
+  .headingReadout { position: absolute; top: 11px; right: 12px; margin: 0; padding: 0; border: 0; }
+}
+@container (height <= 480px) {
+  .header { inset: 10px 12px auto; }
+  .headingBlock h1 { font-size: 18px; }
+  .eyebrow, .subtitle, .infoPanel .panelKicker { display: none; }
+  .headerActions { gap: 6px; }
+  .status { padding: 7px 9px; }
+  .toolbar { inset: auto 12px 8px; transform: none; padding-block: 4px; justify-content: space-between; }
+  .infoPanel {
+    inset: auto 12px 62px auto;
+    width: min(360px, calc(100% - 24px));
+    padding: 7px 10px;
+    h2 { font-size: 15px; margin: 0; }
+    > p:not(.panelKicker) { margin: 3px 0 0; max-width: none; font-size: 11px; line-height: 1.4; }
+  }
+  .headingReadout { position: absolute; top: 10px; right: 10px; margin: 0; padding: 0; border: 0; }
+  .settingsPanel { top: 112px; max-height: calc(100% - 174px); }
+}
+@container (width >= 480px) and (height <= 480px) {
+  .headingBlock { max-width: calc(100% - 214px); }
+  .headerActions { flex-direction: row; align-items: flex-start; }
+  .status small { display: none; }
+  .settingsPanel { inset: 54px 12px auto auto; width: 320px; max-height: calc(100% - 116px); padding: 10px; }
+}
+@container (height < 270px) and (width >= 480px) {
+  .infoPanel { inset: auto calc(54% + 18px) 8px 10px; width: auto; }
+  .toolbar { inset: auto 10px 8px auto; width: 54%; }
 }

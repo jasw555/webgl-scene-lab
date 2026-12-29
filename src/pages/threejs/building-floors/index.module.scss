@@ -36,6 +36,14 @@
   button::before, button::after { content: ""; position: absolute; top: 100%; background: #7cffff; pointer-events: none; }
   button::before { width: 1px; height: 31px; }
   button::after { width: 7px; height: 7px; margin-top: 29px; border-radius: 50%; box-shadow: 0 0 0 4px #42e5ff30, 0 0 13px 4px #1beaef; }
+  &[data-mode="campus"] button {
+    --inset: 0px;
+    @container building (width < 660px) or (height < 420px) { --inset: var(--scene-tools-inset, 0px); }
+    translate: max(0px, var(--inset) - var(--marker-left, 100vw)) 0;
+    &::before, &::after { translate: min(0px, var(--marker-left, 100vw) - var(--inset)) 0; }
+    &::before { height: max(0px, 31px - var(--drop, 0px)); }
+    &::after { margin-top: max(0px, 29px - var(--drop, 0px)); }
+  }
   &[data-mode="floor"] button { min-height: 28px; font-size: 12px; &::before { height: 14px; } &::after { margin-top: 12px; } }
   &[data-mode="stack"] button {
     padding: 0 7px;

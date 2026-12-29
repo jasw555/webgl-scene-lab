@@ -8,7 +8,7 @@
   min-height: 0;
   overflow: hidden;
   isolation: isolate;
-  container-type: inline-size;
+  container-type: size;
   background: #061323;
   @include chrome.theme;
 
@@ -310,4 +310,67 @@
 
 @media (prefers-reduced-motion: reduce) {
   .statusDot { animation: none; }
+}
+
+// 矮屏由两行信息条代替高卡片，为点位、关闭按钮和底部复位留出独立区域。
+@container (height <= 480px) {
+  .header { inset: 10px 12px auto; }
+  .header h1 { font-size: 18px; }
+  .eyebrow, .subtitle, .infoPanel .panelKicker { display: none; }
+  .pointLegend { inset: 50px 12px auto auto; gap: 8px; font-size: 10px; }
+  .toolbar { inset: auto 12px 8px; padding-block: 4px; justify-content: space-between; }
+  .infoPanel, .pointPanel {
+    inset: auto 12px 62px auto;
+    width: min(360px, calc(100% - 24px));
+    padding: 7px 10px;
+  }
+  .pointPanel { max-height: calc(100% - 135px); }
+  .pointPanel ~ .infoPanel { visibility: hidden; }
+  .infoPanel {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 4px;
+    h2 { font-size: 15px; margin: 0; }
+    > p:not(.panelKicker) { grid-column: 1 / -1; margin: 0; }
+  }
+  .readouts { grid-area: 1 / 2; margin: 0; padding: 0; border: 0; gap: 8px; }
+}
+
+// 竖屏保留东西两侧点位，画布仍以场景中心为缩放原点。
+@container (width < 480px) and (aspect-ratio < 3/4) {
+  .canvas { max-height: 130cqw; top: 50%; translate: 0 -50%; }
+}
+
+// 让相邻城市的光点可以分别点选，透明外层不拦截下方的点击。
+@container (width < 610px) or (height <= 480px) {
+  .anchor { pointer-events: none; }
+  .markerButton {
+    pointer-events: auto;
+    width: 18px;
+    height: 18px;
+  }
+  // 相邻光晕可能相交，仅让各自的按钮响应点按。
+  .markerDot { pointer-events: none; }
+  .markerLabel { top: 18px; }
+  .markerButton[data-city="上海"] { translate: 6px -3px; }
+  .markerButton[data-city="上海"] .markerDot { position: relative; left: -6px; top: 3px; }
+  .markerButton[data-city="杭州"] { translate: -4px 4px; }
+  .markerButton[data-city="杭州"] .markerDot { position: relative; left: 4px; top: -4px; }
+}
+@container (height < 300px) {
+  .markerButton { width: 14px; height: 14px; }
+}
+@container (height <= 480px) or (width < 480px) {
+  .markerButton:not(:hover, :focus-visible, [aria-pressed="true"]) .markerLabel { visibility: hidden; }
+}
+@container (height < 270px) {
+  .pointLegend { top: 20px; right: 140px; }
+  .pointPanel { max-height: calc(100% - 112px); }
+  .pointPanelHeader { position: absolute; top: 5px; right: 5px; }
+  .pointPanelHeader .panelKicker { display: none; }
+  .pointPanel h2 { padding-right: 34px; }
+  .infoPanel { inset: auto 148px 8px 12px; width: auto; }
+  .toolbar { left: auto; }
+  .gestureHint { display: none; }
 }
