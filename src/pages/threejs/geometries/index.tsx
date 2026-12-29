@@ -3,9 +3,10 @@ import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { Floor } from "@/shared/threejs/ScenePrimitives";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
-export default function GeometryExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function GeometryExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [shape, setShape] = useState("torus");
   const [detail, setDetail] = useState(2);
   const [wireframe, setWireframe] = useState(false);
@@ -22,4 +23,8 @@ export default function GeometryExample({ onReset }: ExamplePageProps): React.JS
     {/* flatShading 属于 Shader 编译分支，切换时重建材质，而非只改变一个 JS 字段。 */}
     {normal ? <meshNormalMaterial key={String(flat)} wireframe={wireframe} flatShading={flat} /> : <meshStandardMaterial key={String(flat)} color="#69dccb" wireframe={wireframe} flatShading={flat} roughness={0.35} />}
   </mesh><Floor /></SceneCanvas></ExampleLayout>;
+}
+
+export default function GeometriesPage(): React.JSX.Element {
+  return <ResettableScene scene={GeometryExample} />;
 }

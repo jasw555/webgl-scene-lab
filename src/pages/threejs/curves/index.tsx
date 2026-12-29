@@ -5,6 +5,7 @@ import { Vector3, type CatmullRomCurve3, type Group } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { advanceCurveProgress, createFlightCurve } from "./curveMath";
 
@@ -37,7 +38,7 @@ function CurveScene({ curve, speed, paused, showPath }: CurveSceneProps): React.
   </>;
 }
 
-export default function CurvesExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function CurvesExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [shape, setShape] = useState("loop");
   const [speed, setSpeed] = useState(3);
   const [paused, setPaused] = useState(false);
@@ -49,4 +50,8 @@ export default function CurvesExample({ onReset }: ExamplePageProps): React.JSX.
     <ToggleControl label="显示路线与控制点" checked={showPath} onChange={setShowPath} />
     <ToggleControl label="暂停移动" checked={paused} onChange={setPaused} />
   </>}><SceneCanvas camera={[7, 6, 8]}><CurveScene curve={curve} speed={speed} paused={paused} showPath={showPath} /></SceneCanvas></ExampleLayout>;
+}
+
+export default function CurvesPage(): React.JSX.Element {
+  return <ResettableScene scene={CurvesExample} />;
 }

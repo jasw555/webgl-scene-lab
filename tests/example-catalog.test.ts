@@ -40,16 +40,57 @@ test("原有八个 Three.js 路径与二十六个 Cesium 示例保持可查", ()
 });
 
 test("三维示例目录与每个引擎的独立入口一一对应", (): void => {
-  for (const [engine, catalog, entry] of [
-    ["threejs", THREE_EXAMPLES, "index.tsx"],
-    ["cesium", CESIUM_EXAMPLES, "index.ts"],
+  for (const [engine, catalog] of [
+    ["threejs", THREE_EXAMPLES],
+    ["cesium", CESIUM_EXAMPLES],
   ] as const) {
     const root = new URL(`../src/pages/${engine}/`, import.meta.url);
     const folders = readdirSync(root, { withFileTypes: true }).filter((item) => item.isDirectory());
     assert.deepEqual(sorted(folders.map((item) => item.name)), sorted(catalog.map((example) => example.id)));
     for (const { id } of catalog) {
-      assert.ok(existsSync(new URL(`${id}/${entry}`, root)), `${engine}/${id}/${entry}`);
+      assert.ok(existsSync(new URL(`${id}/index.tsx`, root)), `${engine}/${id}/index.tsx`);
     }
+  }
+});
+
+// 只解析路由声明，避免在 Node 测试环境中初始化画布、触发懒加载。
+function readPageRoutes(engine: string): Map<string, string> {
+  const url = new URL(`../src/router/${engine}.tsx`, import.meta.url);
+  const source = ts.createSourceFile(url.pathname, readFileSync(url, "utf8"), ts.ScriptTarget.Latest, true);
+  const list = source.statements.filter(ts.isVariableStatement)
+    .flatMap((statement: ts.VariableStatement) => [...statement.declarationList.declarations])
+    .find((item: ts.VariableDeclaration) => item.name.getText() === `${engine}Routes`)?.initializer;
+  assert.ok(list && ts.isArrayLiteralExpression(list), `缺少显式路由表 ${engine}Routes`);
+
+  const routes = new Map<string, string>();
+  for (const route of list.elements) {
+    assert.ok(ts.isObjectLiteralExpression(route), route.getText());
+    const fields = route.properties.filter(ts.isPropertyAssignment);
+    const field = (key: string): ts.Expression | undefined =>
+      fields.find((item: ts.PropertyAssignment) => item.name.getText() === key)?.initializer;
+    const path = field("path");
+    const component = field("Component");
+    assert.ok(path && ts.isStringLiteral(path), route.getText());
+    assert.ok(component && ts.isCallExpression(component) && component.expression.getText() === "lazy", path.text);
+    const [loader] = component.arguments;
+    assert.ok(loader && ts.isArrowFunction(loader) && ts.isCallExpression(loader.body), path.text);
+    const [target] = loader.body.arguments;
+    assert.ok(loader.body.expression.kind === ts.SyntaxKind.ImportKeyword && target && ts.isStringLiteral(target), path.text);
+    assert.ok(!routes.has(path.text), `重复路由 ${path.text}`);
+    routes.set(path.text, target.text);
+  }
+  return routes;
+}
+
+test("两套显式路由与目录地址、独立懒加载页面一一对应", (): void => {
+  const three = readPageRoutes("threejs");
+  const cesium = readPageRoutes("cesium");
+  assert.equal(three.size + cesium.size, 100);
+  for (const { id, path } of THREE_EXAMPLES) {
+    assert.equal(three.get(path.slice(1)), `@/pages/threejs/${id}`, path);
+  }
+  for (const { id } of CESIUM_EXAMPLES) {
+    assert.equal(cesium.get(`cesium/${id}`), `@/pages/cesium/${id}`, id);
   }
 });
 

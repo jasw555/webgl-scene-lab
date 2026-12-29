@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { ActionButton, NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
 /** 此示例不缓存模型，每次退出都释放本次加载持有的几何、材质与纹理。 */
@@ -39,7 +40,7 @@ function ImportedModel({ object, scale, heading, wireframe }: ImportedModelProps
   return <group scale={scale} rotation={[0, heading * Math.PI / 180, 0]}><primitive object={object} dispose={null} /></group>;
 }
 
-export default function ModelLoaderExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function ModelLoaderExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [model, setModel] = useState<Group | null>(null);
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
@@ -91,4 +92,8 @@ export default function ModelLoaderExample({ onReset }: ExamplePageProps): React
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.1, 0]} receiveShadow><planeGeometry args={[16, 16]} /><meshStandardMaterial color="#162a3b" roughness={0.85} /></mesh>
     <gridHelper args={[16, 16, "#25465d", "#1a3347"]} position={[0, -2.08, 0]} />
   </SceneCanvas></ExampleLayout>;
+}
+
+export default function ModelLoaderPage(): React.JSX.Element {
+  return <ResettableScene scene={ModelLoaderExample} />;
 }

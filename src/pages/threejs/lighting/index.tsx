@@ -3,9 +3,10 @@ import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { Floor } from "@/shared/threejs/ScenePrimitives";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
-export default function LightingExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function LightingExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [kind, setKind] = useState("spot");
   const [intensity, setIntensity] = useState(4);
   const [angle, setAngle] = useState(40);
@@ -20,4 +21,8 @@ export default function LightingExample({ onReset }: ExamplePageProps): React.JS
     <mesh position={position}><sphereGeometry args={[0.1, 12, 8]} /><meshBasicMaterial color="#ffe4a3" /></mesh>
     <mesh position={[-1.7, -0.25, 0]} castShadow receiveShadow><boxGeometry args={[1.4, 2, 1.4]} /><meshStandardMaterial color="#6dcdd7" /></mesh><mesh position={[1.2, -0.1, 0]} castShadow receiveShadow><torusKnotGeometry args={[0.85, 0.28, 96, 16]} /><meshStandardMaterial color="#e0a47b" roughness={0.45} /></mesh><Floor />
   </SceneCanvas></ExampleLayout>;
+}
+
+export default function LightingPage(): React.JSX.Element {
+  return <ResettableScene scene={LightingExample} />;
 }

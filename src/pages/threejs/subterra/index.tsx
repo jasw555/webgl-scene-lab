@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { DEFAULT_CANVAS_GL } from "@/shared/threejs/canvas";
 import { createCanvasEvents } from "@/shared/threejs/createCanvasEvents";
 import { useSceneDisposal } from "@/shared/threejs/effects/useSceneDisposal";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { Icon } from "@/shared/components/Icon";
 import { PipeScene } from "./PipeScene";
@@ -27,7 +28,7 @@ const sliders: Partial<Record<View, Slider>> = {
 const linked = ["查看泵房", "查看街区", "查看调蓄池"];
 const related: View[] = [3, 1, 4];
 
-export function SubterraExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function SubterraExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const motion = useMemo((): MediaQueryList => window.matchMedia("(prefers-reduced-motion: reduce)"), []);
   const [reduced, setReduced] = useState(motion.matches);
   const [s, dispatch] = useReducer(change, reduced, initialState);
@@ -130,4 +131,8 @@ export function SubterraExample({ onReset }: ExamplePageProps): React.JSX.Elemen
       </nav>
     </div>
   </section>;
+}
+
+export default function SubterraPage(): React.JSX.Element {
+  return <ResettableScene scene={SubterraExample} />;
 }

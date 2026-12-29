@@ -4,9 +4,10 @@ import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { Floor, Label } from "@/shared/threejs/ScenePrimitives";
 import { NumberControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
-export default function MaterialsExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function MaterialsExample({ onReset }: ExamplePageProps): React.JSX.Element {
   // 粗糙度/金属度是材质 uniform；清漆、透射跨越 0 时由 Three.js 的物理材质 setter 更新编译版本。
   // Environment 的 children 生成一次本地立方环境贴图，Lightformer 作为灯板被采样，无外部 HDR。
   const [roughness, setRoughness] = useState(0.22);
@@ -23,4 +24,8 @@ export default function MaterialsExample({ onReset }: ExamplePageProps): React.J
     <mesh position={[2.5, 0, -1.4]}><torusKnotGeometry args={[0.55, 0.18, 72, 12]} /><meshStandardMaterial color="#f09167" /></mesh>
     <Label position={[-2.5, -0.9, 1.3]} text="塑料 · 参照" /><Label position={[0, -0.9, 1.3]} text="可调金属 / 清漆" /><Label position={[2.5, -0.9, 1.3]} text="透射玻璃" /><Floor />
   </SceneCanvas></ExampleLayout>;
+}
+
+export default function MaterialsPage(): React.JSX.Element {
+  return <ResettableScene scene={MaterialsExample} />;
 }

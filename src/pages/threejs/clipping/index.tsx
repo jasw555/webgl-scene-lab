@@ -4,6 +4,7 @@ import { DoubleSide, FrontSide, Plane, Vector3, type WebGLRenderer } from "three
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
 interface ClippedObjectsProps { position: number; axis: string; enabled: boolean; helper: boolean; doubleSided: boolean }
@@ -32,7 +33,7 @@ function ClippedObjects({ position, axis, enabled, helper, doubleSided }: Clippe
   </>;
 }
 
-export default function ClippingExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function ClippingExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [position, setPosition] = useState(0.4);
   const [axis, setAxis] = useState("x");
   const [enabled, setEnabled] = useState(true);
@@ -47,4 +48,8 @@ export default function ClippingExample({ onReset }: ExamplePageProps): React.JS
   </>}><SceneCanvas camera={[6, 4, 7]}>
     <ClippedObjects position={position} axis={axis} enabled={enabled} helper={helper} doubleSided={doubleSided} />
   </SceneCanvas></ExampleLayout>;
+}
+
+export default function ClippingPage(): React.JSX.Element {
+  return <ResettableScene scene={ClippingExample} />;
 }

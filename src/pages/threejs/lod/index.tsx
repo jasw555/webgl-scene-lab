@@ -5,6 +5,7 @@ import type { LOD } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
 interface LodSceneProps { distance: number; wireframe: boolean; onLevel: (level: number) => void }
@@ -30,7 +31,7 @@ function LodScene({ distance, wireframe, onLevel }: LodSceneProps): React.JSX.El
   </>;
 }
 
-export default function LodExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function LodExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [distance, setDistance] = useState(7);
   const [wireframe, setWireframe] = useState(true);
   const [level, setLevel] = useState(0);
@@ -39,4 +40,8 @@ export default function LodExample({ onReset }: ExamplePageProps): React.JSX.Ele
     <NumberControl label="设置相机距离" value={distance} min={3} max={28} step={0.5} onChange={setDistance} />
     <ToggleControl label="线框观察复杂度" checked={wireframe} onChange={setWireframe} />
   </>}><SceneCanvas camera={[4, 2, 5]}><LodScene distance={distance} wireframe={wireframe} onLevel={setLevel} /></SceneCanvas></ExampleLayout>;
+}
+
+export default function LodPage(): React.JSX.Element {
+  return <ResettableScene scene={LodExample} />;
 }

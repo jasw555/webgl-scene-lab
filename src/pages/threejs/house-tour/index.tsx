@@ -3,6 +3,7 @@ import { Html, Line } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { DoubleSide, type Mesh } from "three";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { HOUSE_ROOMS, HOUSE_START, type HousePoint } from "./houseData";
 import { findWalkPath, getRoomAt, isWalkable } from "./navigation";
@@ -32,7 +33,7 @@ function Destination({ point, moving }: DestinationProps): React.JSX.Element {
   </group>;
 }
 
-export function HouseTourExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function HouseTourExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [mode, setMode] = useState<HouseMode>("overview");
   // 与相机共用一个手势记录器：原生指针事件记录全过程，R3F 地板 click 决定是否导航。
   const [clickGuard] = useState(createFloorClickGuard);
@@ -125,4 +126,8 @@ export function HouseTourExample({ onReset }: ExamplePageProps): React.JSX.Eleme
     <div className={styles.location}><i /><div><small>{mode === "overview" ? "当前视角" : moving ? "正在步行" : "当前所在"}</small><strong>{mode === "overview" ? "全局户型" : activeRoom?.name ?? "室内"}</strong></div>{mode === "walk" && <span>X {pose.point[0].toFixed(1)} · Z {pose.point[1].toFixed(1)}</span>}</div>
     <footer className={styles.hint}>{mode === "overview" ? "拖动旋转 · 滚轮缩放 · 点击地面或房间进入" : "拖动观察 · 点击空地前往 · Esc 停止移动"}</footer>
   </section>;
+}
+
+export default function HouseTourPage(): React.JSX.Element {
+  return <ResettableScene scene={HouseTourExample} />;
 }

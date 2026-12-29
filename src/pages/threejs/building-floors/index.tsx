@@ -3,6 +3,7 @@ import { useSceneDisposal } from "@/shared/threejs/effects/useSceneDisposal";
 import { Canvas } from "@react-three/fiber";
 import { DEFAULT_CANVAS_DPR, DEFAULT_CANVAS_GL } from "@/shared/threejs/canvas";
 import { createCanvasEvents } from "@/shared/threejs/createCanvasEvents";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { Icon } from "@/shared/components/Icon";
 import { BuildingScene } from "./BuildingScene";
@@ -14,7 +15,7 @@ const views: [Mode, string, "shell" | "expand" | "isolate"][] = [
   ["campus", "园区总览", "shell"], ["stack", "楼层拆分", "expand"], ["floor", "单层聚焦", "isolate"],
 ];
 
-export function BuildingFloorsExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function BuildingFloorsExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const motion = useMemo((): MediaQueryList => window.matchMedia("(prefers-reduced-motion: reduce)"), []);
   const [reduced, setReduced] = useState(motion.matches);
   const [state, dispatch] = useReducer(change, reduced, initialState);
@@ -152,4 +153,8 @@ export function BuildingFloorsExample({ onReset }: ExamplePageProps): React.JSX.
         <Icon name={spread ? "collapse" : "expand"} />{spread ? "合拢" : "展开"}</button>}
     </nav>
   </section>;
+}
+
+export default function BuildingFloorsPage(): React.JSX.Element {
+  return <ResettableScene scene={BuildingFloorsExample} />;
 }

@@ -4,6 +4,7 @@ import { Color, Object3D, type InstancedMesh } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { ActionButton, NumberControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { pickedInstance } from "./pickingMath";
 
@@ -56,7 +57,7 @@ function PickableInstances({ count, selected, onSelect }: PickableInstancesProps
   </instancedMesh>;
 }
 
-export default function InstancedPickingExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function InstancedPickingExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [count, setCount] = useState(2000);
   const [selected, setSelected] = useState<number | null>(null);
   return <ExampleLayout id="instanced-picking" onReset={onReset} status={selected === null ? `共 ${count} 个柱体，点击查看实例编号。` : `已选中柱体 #${selected}。点击其他柱体可切换。`} controls={<>
@@ -64,4 +65,8 @@ export default function InstancedPickingExample({ onReset }: ExamplePageProps): 
     <NumberControl label="按编号选择实例" value={selected ?? 0} min={0} max={count - 1} step={1} onChange={setSelected} />
     <ActionButton onClick={(): void => setSelected(null)}>清除选择</ActionButton>
   </>}><SceneCanvas camera={[9, 8, 11]}><PickableInstances count={count} selected={selected} onSelect={setSelected} /><gridHelper args={[12, 24, "#3a5a70", "#193548"]} position={[0, -0.015, 0]} /></SceneCanvas></ExampleLayout>;
+}
+
+export default function InstancedPickingPage(): React.JSX.Element {
+  return <ResettableScene scene={InstancedPickingExample} />;
 }

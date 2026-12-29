@@ -4,10 +4,11 @@ import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { Floor } from "@/shared/threejs/ScenePrimitives";
 import { SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { TransformGizmo } from "./TransformGizmo";
 
-export default function TransformExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function TransformExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [mode, setMode] = useState<"translate" | "rotate" | "scale">("translate");
   const [local, setLocal] = useState(false);
   const [snap, setSnap] = useState(false);
@@ -23,4 +24,8 @@ export default function TransformExample({ onReset }: ExamplePageProps): React.J
   return <ExampleLayout id="transform" onReset={onReset} status={readout} controls={<>
     <SelectControl label="编辑模式" value={mode} options={[{ label: "平移", value: "translate" }, { label: "旋转", value: "rotate" }, { label: "缩放", value: "scale" }]} onChange={(value: string): void => { if (value === "translate" || value === "rotate" || value === "scale") setMode(value); }} /><ToggleControl label="使用局部坐标" checked={local} onChange={setLocal} /><ToggleControl label="吸附（0.5 / 15° / 0.25）" checked={snap} onChange={setSnap} />
   </>}><SceneCanvas shadows>{editableObject}<TransformGizmo object={object} mode={mode} local={local} snap={snap} onObjectChange={report} /><Floor /></SceneCanvas></ExampleLayout>;
+}
+
+export default function TransformPage(): React.JSX.Element {
+  return <ResettableScene scene={TransformExample} />;
 }

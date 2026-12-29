@@ -55,23 +55,3 @@
   p { color: #edbbbb; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; user-select: text; max-height: 160px; overflow-y: auto; }
   button { margin-top: 16px; }
 }
-.splitLine {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 2px;
-  background: var(--scene-accent);
-  pointer-events: none;
-  z-index: 1;
-  span {
-    position: absolute;
-    top: 60%;
-    left: -15px;
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--scene-hover);
-    border: 1px solid var(--scene-accent);
-  }
-}

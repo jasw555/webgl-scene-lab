@@ -5,6 +5,7 @@ import { decodeOffshore, unitName, type OffshoreSnapshot } from "@/shared/utils/
 import { DEFAULT_CANVAS_DPR, DEFAULT_CANVAS_GL } from "@/shared/threejs/canvas";
 import { createCanvasEvents } from "@/shared/threejs/createCanvasEvents";
 import { configureRenderer } from "@/shared/threejs/renderer";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { WindScene } from "./WindScene";
 import { markers, parts, partIds, type PartId } from "./parts";
@@ -16,7 +17,7 @@ const switches = [
   ["shell", "外壳"], ["wire", "线框"], ["flow", "能量流"], ["orbit", "环绕"], ["labels", "标注"],
 ] as const;
 
-export function WindTurbineExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function WindTurbineExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const location = useLocation();
   const navigate = useNavigate();
   const offshore = useMemo((): OffshoreSnapshot | null => decodeOffshore(location.search), [location.search]);
@@ -147,4 +148,8 @@ export function WindTurbineExample({ onReset }: ExamplePageProps): React.JSX.Ele
       <button title="复位" aria-label="复位" onClick={reset}><Icon name="reset" /><span>复位</span></button>
     </div>
   </section>;
+}
+
+export default function WindTurbinePage(): React.JSX.Element {
+  return <ResettableScene scene={WindTurbineExample} />;
 }

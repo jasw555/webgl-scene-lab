@@ -5,6 +5,7 @@ import { AdditiveBlending, type Points } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { createGalaxyData } from "./galaxyData";
 
@@ -27,7 +28,7 @@ function Galaxy({ count, size, speed, paused }: GalaxyProps): React.JSX.Element 
   </points>;
 }
 
-export default function ParticlesExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function ParticlesExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [count, setCount] = useState(12_000);
   const [size, setSize] = useState(0.035);
   const [speed, setSpeed] = useState(1);
@@ -40,4 +41,8 @@ export default function ParticlesExample({ onReset }: ExamplePageProps): React.J
   </>}><SceneCanvas camera={[7, 6, 8]} lighting={false}>
     <Galaxy count={count} size={size} speed={speed} paused={paused} />
   </SceneCanvas></ExampleLayout>;
+}
+
+export default function ParticlesPage(): React.JSX.Element {
+  return <ResettableScene scene={ParticlesExample} />;
 }

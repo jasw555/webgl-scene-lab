@@ -1,0 +1,20 @@
+.splitLine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: var(--scene-accent);
+  pointer-events: none;
+  z-index: 1;
+  span {
+    position: absolute;
+    top: 60%;
+    left: -15px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--scene-hover);
+    border: 1px solid var(--scene-accent);
+  }
+}

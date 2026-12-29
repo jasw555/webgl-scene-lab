@@ -5,6 +5,7 @@ import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { ActionButton, NumberControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
 interface Decal { id: number; point: Vector3; rotation: Euler; size: number }
@@ -43,7 +44,11 @@ function DecalScene({ size, angle, onCount }: { size: number; angle: number; onC
   return <><mesh ref={setTarget} onClick={add}><sphereGeometry args={[2, 64, 48]} /><meshStandardMaterial color="#367c98" roughness={0.5} /></mesh>{target && decals.map((decal) => <ProjectedDecal key={decal.id} decal={decal} target={target} texture={texture} />)}<gridHelper position={[0, -2.1, 0]} args={[10, 20, "#235264", "#173143"]} /></>;
 }
 
-export default function DecalsExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function DecalsExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [size, setSize] = useState(1.2), [angle, setAngle] = useState(0), [revision, setRevision] = useState(0), [count, setCount] = useState(0);
   return <ExampleLayout id="decals" onReset={onReset} status={`点击球体表面放置贴花，拖动只旋转视角。已放置 ${count} / 40 个；尺寸和角度作用于下一张贴花。`} controls={<><NumberControl label="贴花尺寸" value={size} min={0.3} max={2} onChange={setSize} /><NumberControl label="贴花旋转" value={angle} min={-180} max={180} step={5} unit="°" onChange={setAngle} /><ActionButton onClick={(): void => { setRevision((value) => value + 1); setCount(0); }}>清除贴花</ActionButton></>}><SceneCanvas camera={[0, 1, 8]}><DecalScene key={revision} size={size} angle={angle} onCount={setCount} /></SceneCanvas></ExampleLayout>;
+}
+
+export default function DecalsPage(): React.JSX.Element {
+  return <ResettableScene scene={DecalsExample} />;
 }

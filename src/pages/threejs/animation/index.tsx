@@ -4,6 +4,7 @@ import { AnimationClip, AnimationMixer, NumberKeyframeTrack, VectorKeyframeTrack
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { ActionButton, NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
 interface AnimationRigProps { action: string; paused: boolean; speed: number; revision: number }
@@ -58,7 +59,7 @@ function AnimationRig({ action, paused, speed, revision }: AnimationRigProps): R
   </group>;
 }
 
-export default function AnimationExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function AnimationExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [action, setAction] = useState("巡航");
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -73,4 +74,8 @@ export default function AnimationExample({ onReset }: ExamplePageProps): React.J
     <mesh position={[0, -1.45, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[16, 16]} /><meshStandardMaterial color="#183044" /></mesh>
     <gridHelper args={[16, 16, "#3c6075", "#284353"]} position={[0, -1.43, 0]} />
   </SceneCanvas></ExampleLayout>;
+}
+
+export default function AnimationPage(): React.JSX.Element {
+  return <ResettableScene scene={AnimationExample} />;
 }

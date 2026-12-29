@@ -4,6 +4,7 @@ import type { Mesh } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { createMorphGeometry } from "./morphGeometry";
 
@@ -26,7 +27,7 @@ function MorphObject({ cube, wave, automatic, wireframe }: MorphObjectProps): Re
   return <mesh ref={mesh} args={[geometry]}><meshStandardMaterial color="#77dce6" metalness={0.25} roughness={0.32} wireframe={wireframe} /></mesh>;
 }
 
-export default function MorphExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function MorphExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [cube, setCube] = useState(0.35);
   const [wave, setWave] = useState(0);
   const [automatic, setAutomatic] = useState(false);
@@ -37,4 +38,8 @@ export default function MorphExample({ onReset }: ExamplePageProps): React.JSX.E
     <ToggleControl label="自动混合变形" checked={automatic} onChange={setAutomatic} />
     <ToggleControl label="显示拓扑线框" checked={wireframe} onChange={setWireframe} />
   </>}><SceneCanvas camera={[5, 3, 6]}><MorphObject cube={cube} wave={wave} automatic={automatic} wireframe={wireframe} /><gridHelper args={[12, 18, "#31556e", "#1e3a4d"]} position={[0, -2.6, 0]} /></SceneCanvas></ExampleLayout>;
+}
+
+export default function MorphPage(): React.JSX.Element {
+  return <ResettableScene scene={MorphExample} />;
 }

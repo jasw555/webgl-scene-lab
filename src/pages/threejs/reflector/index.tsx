@@ -5,6 +5,7 @@ import { Mesh } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { advanceRotation } from "@/shared/threejs/interactionMath";
 
@@ -28,8 +29,12 @@ function ReflectionScene({ enabled, resolution, roughness, animate }: { enabled:
   return <><mesh ref={knot} position={[0, 1.7, 0]}><torusKnotGeometry args={[0.85, 0.26, 96, 16]} /><meshStandardMaterial color="#54dcc8" metalness={0.3} roughness={0.25} /></mesh><mesh position={[-2.5, 0.8, 0.3]}><boxGeometry args={[1.2, 1.6, 1.2]} /><meshStandardMaterial color="#b0a0fc" /></mesh><mesh position={[2.2, 0.85, -0.4]}><sphereGeometry args={[0.85, 32, 24]} /><meshStandardMaterial color="#ffb969" /></mesh><mesh rotation={[-Math.PI / 2, 0, 0]}>{/* 反射材质内部用镜像相机和离屏目标重新渲染当前场景。 */}<planeGeometry args={[12, 12]} />{enabled ? <MeshReflectorMaterial ref={reflector} key={resolution} resolution={resolution} color="#a6bfca" metalness={0.6} roughness={roughness} mirror={0.85} mixStrength={1.5} /> : <meshStandardMaterial color="#263f4d" roughness={roughness} />}</mesh></>;
 }
 
-export default function ReflectorExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function ReflectorExample({ onReset }: ExamplePageProps): React.JSX.Element {
   // 反射分辨率控制 FBO 像素成本；roughness 控制表面 BRDF，未开启模糊通道时不会模糊反射图像。
   const [enabled, setEnabled] = useState(true), [resolution, setResolution] = useState(512), [roughness, setRoughness] = useState(0.15), [animate, setAnimate] = useState(true);
   return <ExampleLayout id="reflector" onReset={onReset} status="平面反射每帧增加一次场景渲染。调低纹理分辨率可降低开销；镜面支持任意观察角度。" controls={<><ToggleControl label="开启镜面反射" checked={enabled} onChange={setEnabled} /><SelectControl label="反射分辨率" value={String(resolution)} onChange={(value): void => setResolution(Number(value))} options={[256, 512, 1024].map((value) => ({ value: String(value), label: `${value} × ${value}` }))} /><NumberControl label="地面粗糙度" value={roughness} min={0} max={1} step={0.05} onChange={setRoughness} /><ToggleControl label="物体旋转" checked={animate} onChange={setAnimate} /></>}><SceneCanvas camera={[7, 5, 9]}><ReflectionScene enabled={enabled} resolution={resolution} roughness={roughness} animate={animate} /></SceneCanvas></ExampleLayout>;
+}
+
+export default function ReflectorPage(): React.JSX.Element {
+  return <ResettableScene scene={ReflectorExample} />;
 }

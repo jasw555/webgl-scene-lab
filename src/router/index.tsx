@@ -1,40 +1,25 @@
-import { createHashRouter, Navigate, type RouteObject } from 'react-router-dom';
-import { basicRouteList, generateRoutes, type IRouterObject, otherRouteList } from './routes';
-import { Layout } from './lazy';
-import NotFound from '@/pages/errors/NotFound';
-import RouteError from '@/pages/errors/RouteError';
+import { lazy } from "react";
+import { createHashRouter, Navigate, type RouteObject } from "react-router-dom";
+import NotFound from "@/pages/errors/NotFound";
+import RouteError from "@/pages/errors/RouteError";
+import { threejsRoutes } from "./threejs";
+import { cesiumRoutes } from "./cesium";
 
-export function createAppRouteObjects(
-  navigationRoutes: IRouterObject[] = basicRouteList,
-  additionalRoutes: IRouterObject[] = otherRouteList
-): RouteObject[] {
-  // 禁用的导航项跳过首页选择，仍可按地址访问。
-  const defaultRoute = navigationRoutes.find((route) => !route.disabled);
-  const defaultPath = defaultRoute?.toPath ?? defaultRoute?.path;
-  const businessRoutes = [...generateRoutes(navigationRoutes), ...generateRoutes(additionalRoutes)];
-
-  return [
-    {
-      path: '/',
-      errorElement: <RouteError />,
-      children: [
-        {
-          index: true,
-          element: defaultPath ? <Navigate to={defaultPath} replace /> : <NotFound />,
-        },
-        {
-          element: <Layout />,
-          children: businessRoutes,
-        },
-        {
-          path: '*',
-          element: <NotFound />,
-        },
-      ],
-    },
-  ];
-}
-
-export const appRouteObjects = createAppRouteObjects();
+// 两个默认地址固定，调整示例展示顺序时不会改变已有书签的落点。
+export const appRouteObjects: RouteObject[] = [
+  {
+    path: "/",
+    errorElement: <RouteError />,
+    children: [
+      { index: true, element: <Navigate to="/orbit-controls" replace /> },
+      { path: "cesium", element: <Navigate to="/cesium/globe" replace /> },
+      {
+        Component: lazy(() => import("@/shared/components/Layout")),
+        children: [...threejsRoutes, ...cesiumRoutes],
+      },
+      { path: "*", Component: NotFound },
+    ],
+  },
+];
 
 export const router = createHashRouter(appRouteObjects);

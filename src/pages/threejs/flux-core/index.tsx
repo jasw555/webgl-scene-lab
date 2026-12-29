@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { DEFAULT_CANVAS_GL } from "@/shared/threejs/canvas";
 import { createCanvasEvents } from "@/shared/threejs/createCanvasEvents";
 import { useSceneDisposal } from "@/shared/threejs/effects/useSceneDisposal";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { Icon } from "@/shared/components/Icon";
 import { CoreScene } from "./CoreScene";
@@ -36,7 +37,7 @@ function description(s: State): string {
   return "10 台服务器 · 80 枚加速芯片";
 }
 
-export function FluxCoreExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function FluxCoreExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const motion = useMemo((): MediaQueryList => window.matchMedia("(prefers-reduced-motion: reduce)"), []);
   const [reduced, setReduced] = useState(motion.matches);
   const [s, send] = useReducer(change, reduced, initialState);
@@ -135,4 +136,8 @@ export function FluxCoreExample({ onReset }: ExamplePageProps): React.JSX.Elemen
       </nav>
     </div>
   </section>;
+}
+
+export default function FluxCorePage(): React.JSX.Element {
+  return <ResettableScene scene={FluxCoreExample} />;
 }

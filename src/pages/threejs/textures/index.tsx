@@ -4,6 +4,7 @@ import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, NearestFilter, R
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
 /** 两种采样共用同一份绘制规则，差异只来自纹理过滤器，便于公平比较。 */
@@ -54,7 +55,7 @@ function TextureComparison({ repeat, rotation, cubes }: TextureComparisonProps):
   </group>)}</>;
 }
 
-export default function TexturesExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function TexturesExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [repeat, setRepeat] = useState(2);
   const [rotation, setRotation] = useState(0);
   const [cubes, setCubes] = useState(false);
@@ -63,4 +64,8 @@ export default function TexturesExample({ onReset }: ExamplePageProps): React.JS
     <NumberControl label="纹理旋转" value={rotation} min={0} max={360} step={1} unit="°" onChange={setRotation} />
     <ToggleControl label="映射到立方体" checked={cubes} onChange={setCubes} />
   </>}><SceneCanvas camera={[0.5, 2, 8]}><TextureComparison repeat={repeat} rotation={rotation} cubes={cubes} /></SceneCanvas></ExampleLayout>;
+}
+
+export default function TexturesPage(): React.JSX.Element {
+  return <ResettableScene scene={TexturesExample} />;
 }

@@ -3,6 +3,7 @@ import { useSceneDisposal } from "@/shared/threejs/effects/useSceneDisposal";
 import { Canvas } from "@react-three/fiber";
 import { DEFAULT_CANVAS_GL } from "@/shared/threejs/canvas";
 import { createCanvasEvents } from "@/shared/threejs/createCanvasEvents";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { Icon } from "@/shared/components/Icon";
 import { anomalies, duration, panels, ROWS, timestamp, type Panel } from "./mission";
@@ -12,7 +13,7 @@ import styles from "./index.module.scss";
 
 const rows = Array.from({ length: ROWS }, (_: unknown, index: number): string => String.fromCharCode(65 + index));
 
-export default function SolarPatrolExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function SolarPatrolExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const motion = useMemo((): MediaQueryList => window.matchMedia("(prefers-reduced-motion: reduce)"), []);
   const [reduced, setReduced] = useState(motion.matches);
   const [state, dispatch] = useReducer(change, reduced, initialState);
@@ -137,4 +138,8 @@ export default function SolarPatrolExample({ onReset }: ExamplePageProps): React
       </div>
     </div>
   </section>;
+}
+
+export default function SolarPatrolPage(): React.JSX.Element {
+  return <ResettableScene scene={SolarPatrolExample} />;
 }

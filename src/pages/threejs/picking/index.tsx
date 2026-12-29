@@ -5,6 +5,7 @@ import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { Floor } from "@/shared/threejs/ScenePrimitives";
 import { ActionButton, SelectControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
 const PICK_OBJECTS = Array.from({ length: 9 }, (_, index: number) => ({ id: `object-${index + 1}`, name: `展品 ${String(index + 1).padStart(2, "0")}`, x: (index % 3 - 1) * 2.3, z: (Math.floor(index / 3) - 1) * 2.3, kind: index % 3, value: 12 + index * 7 }));
@@ -21,10 +22,14 @@ function PickObjects({ selected, onSelect }: { selected: string | null; onSelect
   </mesh>)}</>;
 }
 
-export default function PickingExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function PickingExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [selected, setSelected] = useState<string | null>(null);
   const item = PICK_OBJECTS.find((object): boolean => object.id === selected);
   return <ExampleLayout id="picking" onReset={onReset} status={item ? `${item.name}\n形状：${["盒体", "球体", "棱锥"][item.kind]}\n演示指标：${item.value}\n世界位置：(${item.x}, -0.45, ${item.z})` : "点击物体查看属性，也可以从下拉框选择。"} controls={<>
     <SelectControl label="选择对象" value={selected ?? ""} options={[{ label: "未选择", value: "" }, ...PICK_OBJECTS.map((object) => ({ label: object.name, value: object.id }))]} onChange={(value: string): void => setSelected(value || null)} /><ActionButton onClick={(): void => setSelected(null)}>清空选择</ActionButton>
   </>}><SceneCanvas shadows><PickObjects selected={selected} onSelect={setSelected} /><Floor /></SceneCanvas></ExampleLayout>;
+}
+
+export default function PickingPage(): React.JSX.Element {
+  return <ResettableScene scene={PickingExample} />;
 }

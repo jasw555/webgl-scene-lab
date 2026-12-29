@@ -60,9 +60,6 @@ export const THREE_EXAMPLES = [
   { id: "instanced-picking", name: "实例拾取", category: "性能与物理", description: "点击柱体查看实例编号，也可以按编号选中并高亮。", tags: ["InstancedMesh","instanceId"], path: "/three/instanced-picking" },
 ] as const satisfies readonly ThreeExample[];
 
-// 历史示例保留根路径，只有 /three/:exampleId 的目录项交给通用入口。
-export type ThreePageId = Extract<(typeof THREE_EXAMPLES)[number], { path: `/three/${string}` }>["id"];
-
 export function getThreeExample(id: string | undefined): ThreeExample | undefined {
   return THREE_EXAMPLES.find((example: ThreeExample): boolean => example.id === id);
 }

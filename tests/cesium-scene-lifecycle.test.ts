@@ -2,11 +2,11 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { mock, test } from "node:test";
 import { Clock, ClockStep, DataSourceCollection, EntityCollection, Event, GeoJsonDataSource, ImageryLayerCollection, JulianDate, OpenStreetMapImageryProvider, type Viewer } from "cesium";
-import { setup as setupGeojson } from "../src/pages/cesium/geojson/index.ts";
-import { setup as setupImagery } from "../src/pages/cesium/imagery/index.ts";
-import { setup as setupModel } from "../src/pages/cesium/model/index.ts";
-import { setup as setupPulse } from "../src/pages/cesium/pulse/index.ts";
-import { setup as setupFlight } from "../src/pages/cesium/flight/index.ts";
+import { setup as setupGeojson } from "../src/pages/cesium/geojson/setup.ts";
+import { setup as setupImagery } from "../src/pages/cesium/imagery/setup.ts";
+import { setup as setupModel } from "../src/pages/cesium/model/setup.ts";
+import { setup as setupPulse } from "../src/pages/cesium/pulse/setup.ts";
+import { setup as setupFlight } from "../src/pages/cesium/flight/setup.ts";
 
 /** 只替换 Viewer 的宿主外壳，实体、时钟、事件与数据源仍运行真实 Cesium 实现。 */
 function createViewerHarness(): { viewer: Viewer; destroy: () => void; frames: Event; renders: () => number } {

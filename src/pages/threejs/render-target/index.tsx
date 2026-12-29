@@ -5,6 +5,7 @@ import { PerspectiveCamera, Scene, type Mesh } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
 interface SourceSceneProps { speed: number; paused: boolean; shape: string }
@@ -62,7 +63,7 @@ function Monitor({ resolution, speed, paused, shape }: MonitorProps): React.JSX.
   </>;
 }
 
-export default function RenderTargetExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function RenderTargetExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [resolution, setResolution] = useState("512");
   const [shape, setShape] = useState("knot");
   const [speed, setSpeed] = useState(1);
@@ -74,4 +75,8 @@ export default function RenderTargetExample({ onReset }: ExamplePageProps): Reac
     <NumberControl label="物体旋转速度" value={speed} min={0.1} max={3} step={0.1} unit="×" onChange={setSpeed} />
     <ToggleControl label="暂停离屏动画" checked={paused} onChange={setPaused} />
   </>}><SceneCanvas camera={[5.5, 3.6, 7.5]} shadows><Monitor resolution={pixels} shape={shape} speed={speed} paused={paused} /></SceneCanvas></ExampleLayout>;
+}
+
+export default function RenderTargetPage(): React.JSX.Element {
+  return <ResettableScene scene={RenderTargetExample} />;
 }

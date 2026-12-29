@@ -1,7 +1,7 @@
 import type { CesiumExample } from "./types";
 
 /** 导航只读这个目录，进入地球页面时才加载 Cesium。 */
-export const CESIUM_EXAMPLES: CesiumExample[] = [
+export const CESIUM_EXAMPLES = [
   { id: "offshore-wind", name: "海上风场", category: "实战场景", description: "点选风机，沿海缆追踪到升压站，或进入机舱查看内部结构。", tags: ["风机", "海缆", "升压站", "查看机舱", "风场流线"] },
   { id: "globe", name: "地球初始化", category: "图层", description: "从太空观察地球，探索经纬度、相机与离线自然地球底图。", tags: ["Viewer", "Globe", "离线底图"] },
   { id: "imagery", name: "影像图层", category: "图层", description: "切换本地底图与 OpenStreetMap，实时调整影像亮度和透明度。", tags: ["ImageryLayer", "OpenStreetMap"] },
@@ -53,7 +53,9 @@ export const CESIUM_EXAMPLES: CesiumExample[] = [
   { id: "coordinates", name: "坐标转换", category: "场景", description: "比较经纬度、地心地固坐标与局部东-北-天坐标系，查看不同位置的空间轴线。", tags: ["WGS84","ECEF","ENU"] },
   { id: "underground", name: "地下管网", category: "行业场景", description: "显示合成地下管线与节点，通过地球透明度观察埋设深度和空间关系。", tags: ["PolylineVolume","地球透明","合成数据"] },
   { id: "geojson-export", name: "GeoJSON 绘制与导出", category: "编辑", description: "在地球上编辑点、线和面，将当前图形下载为 GeoJSON。", tags: ["GeoJSON","本地导出"] },
-];
+] as const satisfies readonly CesiumExample[];
+
+export type CesiumExampleId = (typeof CESIUM_EXAMPLES)[number]["id"];
 
 export function getCesiumExample(id: string | undefined): CesiumExample | undefined {
   return CESIUM_EXAMPLES.find((example: CesiumExample): boolean => example.id === id);

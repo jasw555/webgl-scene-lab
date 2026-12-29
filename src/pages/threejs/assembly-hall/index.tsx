@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { DEFAULT_CANVAS_GL } from "@/shared/threejs/canvas";
 import { createCanvasEvents } from "@/shared/threejs/createCanvasEvents";
 import { useSceneDisposal } from "@/shared/threejs/effects/useSceneDisposal";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { Icon } from "@/shared/components/Icon";
 import { WorkshopScene } from "./WorkshopScene";
@@ -18,7 +19,7 @@ function nameOf(id: string): string {
 
 const steps: [string, number][] = [["抓取", 2.6], ["搬运", 6], ["放置", 12.9], ["释放", 14.7], ["移送", 20.5]];
 
-export function AssemblyHallExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function AssemblyHallExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const motion = useMemo((): MediaQueryList => window.matchMedia("(prefers-reduced-motion: reduce)"), []);
   const [reduced, setReduced] = useState(motion.matches);
   const [s, send] = useReducer(change, reduced, initialState);
@@ -112,4 +113,8 @@ export function AssemblyHallExample({ onReset }: ExamplePageProps): React.JSX.El
       </nav>
     </div>
   </section>;
+}
+
+export default function AssemblyHallPage(): React.JSX.Element {
+  return <ResettableScene scene={AssemblyHallExample} />;
 }

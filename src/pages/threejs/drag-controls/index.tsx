@@ -5,6 +5,7 @@ import { Plane, Vector3 } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { groundCoordinate } from "@/shared/threejs/interactionMath";
 
@@ -56,9 +57,13 @@ function DragScene({ positions, selected, snap, onSelect, onMove }: DragScenePro
   return <><mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[10, 10]} /><meshStandardMaterial color="#102637" /></mesh><gridHelper position={[0, 0.01, 0]} args={[10, 20, "#327386", "#224554"]} />{positions.map((position, index) => <mesh key={index} position={[position.x, 0.5, position.z]} castShadow onPointerDown={(event): void => begin(event, index)} onPointerMove={move} onPointerUp={(event): void => { if (event.pointerId === active.current?.pointerId) stop(); }} onPointerCancel={stop} onLostPointerCapture={stop}><boxGeometry args={[0.9, 1, 0.9]} /><meshStandardMaterial color={["#4ad6c5", "#f4ba68", "#8c95fa"][index]} />{selected === index && <Edges color="white" scale={1.01} />}</mesh>)}</>;
 }
 
-export default function DragExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function DragExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [positions, setPositions] = useState<Position[]>([{ x: -2, z: 0 }, { x: 0, z: 0 }, { x: 2, z: 0 }]);
   const [selected, setSelected] = useState(0), [snap, setSnap] = useState(true);
   const move = (index: number, value: Position): void => setPositions((previous) => previous.map((position, at) => at === index ? value : position));
   return <ExampleLayout id="drag-controls" onReset={onReset} status={`物体 ${selected + 1} · X ${positions[selected].x.toFixed(2)} / Z ${positions[selected].z.toFixed(2)}。左键拖动物体，空白处旋转视角。`} controls={<><SelectControl label="选中物体" value={String(selected)} onChange={(value): void => setSelected(Number(value))} options={[0, 1, 2].map((value) => ({ value: String(value), label: `物体 ${value + 1}` }))} /><ToggleControl label="吸附到 0.5 米网格" checked={snap} onChange={setSnap} />{(["x", "z"] as const).map((axis) => <NumberControl key={axis} label={`${axis.toUpperCase()} 坐标`} value={positions[selected][axis]} min={-4} max={4} step={snap ? 0.5 : 0.1} onChange={(value): void => move(selected, { ...positions[selected], [axis]: value })} />)}</>}><SceneCanvas camera={[6, 7, 9]} shadows><DragScene positions={positions} selected={selected} snap={snap} onSelect={setSelected} onMove={move} /></SceneCanvas></ExampleLayout>;
+}
+
+export default function DragControlsPage(): React.JSX.Element {
+  return <ResettableScene scene={DragExample} />;
 }

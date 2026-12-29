@@ -4,6 +4,7 @@ import { Group, OrthographicCamera, PerspectiveCamera, Vector4 } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import styles from "./MultiViewExample.module.scss";
 import { advanceRotation } from "@/shared/threejs/interactionMath";
@@ -47,7 +48,11 @@ function MultipleViews({ angle, animate }: { angle: number; animate: boolean }):
   return <><group ref={object}><mesh position={[-1.2, 0, 0]}><boxGeometry args={[1.2, 3, 1.5]} /><meshStandardMaterial color="#56d9c9" /></mesh><mesh position={[0.8, -0.3, 0.6]}><sphereGeometry args={[1, 32, 20]} /><meshStandardMaterial color="#ffbb75" /></mesh><mesh position={[0.8, 0.3, -1.5]}><coneGeometry args={[0.8, 2, 24]} /><meshStandardMaterial color="#a899fc" /></mesh></group><axesHelper args={[4]} /><gridHelper position={[0, -1.55, 0]} args={[10, 10, "#2b5668", "#173547"]} /></>;
 }
 
-export default function MultiViewExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function MultiViewExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [angle, setAngle] = useState(0), [animate, setAnimate] = useState(false);
   return <ExampleLayout id="multi-view" onReset={onReset} status="按标签查看透视、俯视和侧视。三个相机共享同一场景与画布，使用 viewport / scissor 分区渲染；窄画布自动切为上下分区。" controls={<><NumberControl label="共享模型旋转" value={angle} min={-180} max={180} step={1} unit="°" onChange={setAngle} /><ToggleControl label="自动旋转" checked={animate} onChange={setAnimate} /></>}><div className={styles.canvasWrapper}><SceneCanvas orbit={false}><MultipleViews angle={angle} animate={animate} /></SceneCanvas><span className={`${styles.viewLabel} ${styles.perspective}`}>透视</span><span className={`${styles.viewLabel} ${styles.top}`}>俯视</span><span className={`${styles.viewLabel} ${styles.side}`}>侧视</span></div></ExampleLayout>;
+}
+
+export default function MultiViewPage(): React.JSX.Element {
+  return <ResettableScene scene={MultiViewExample} />;
 }

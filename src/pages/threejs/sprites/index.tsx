@@ -3,6 +3,7 @@ import { CanvasTexture, SRGBColorSpace } from "three";
 import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
 function createLabelTexture(label: string): CanvasTexture {
@@ -37,7 +38,7 @@ function WorldLabel({ name, position, attenuation, occlusion, size }: WorldLabel
   </group>;
 }
 
-export default function SpritesExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function SpritesExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [attenuation, setAttenuation] = useState(true);
   const [occlusion, setOcclusion] = useState(true);
   const [blocker, setBlocker] = useState(true);
@@ -55,4 +56,8 @@ export default function SpritesExample({ onReset }: ExamplePageProps): React.JSX
     {blocker && <mesh position={[0, 0.85, 0]}><boxGeometry args={[2.4, 2.7, 1.2]} /><meshStandardMaterial color="#4c7089" roughness={0.5} /></mesh>}
     <gridHelper args={[12, 20, "#315770", "#1c394c"]} position={[0, -0.5, 0]} />
   </SceneCanvas></ExampleLayout>;
+}
+
+export default function SpritesPage(): React.JSX.Element {
+  return <ResettableScene scene={SpritesExample} />;
 }

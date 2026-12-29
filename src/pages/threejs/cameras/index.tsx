@@ -4,9 +4,10 @@ import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { Floor, Label } from "@/shared/threejs/ScenePrimitives";
 import { NumberControl, SelectControl } from "@/shared/threejs/ExampleControls";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 
-export default function CamerasExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function CamerasExample({ onReset }: ExamplePageProps): React.JSX.Element {
   // makeDefault 在挂载时替换 R3F 当前相机、卸载时还原；OrbitControls 自动使用最新相机。
   // 正交相机的 zoom 控制单位场景长度对应的像素比例，fov 只影响透视相机。
   const [kind, setKind] = useState("perspective");
@@ -18,4 +19,8 @@ export default function CamerasExample({ onReset }: ExamplePageProps): React.JSX
     {kind === "perspective" ? <PerspectiveCamera makeDefault position={[7, 5, 9]} fov={fov} near={0.1} far={100} /> : <OrthographicCamera makeDefault position={[7, 5, 9]} zoom={zoom} near={0.1} far={100} />}
     {[-1, 0, 1].map((index: number) => <group key={index} position={[index * 2, -0.5, index * 2.5]}><mesh castShadow><boxGeometry args={[1.5, 1.5, 1.5]} /><meshStandardMaterial color={index === -1 ? "#5bcbbf" : index === 0 ? "#619ad8" : "#e5aa74"} /></mesh><Label text="边长 1.5" position={[0, 1.1, 0]} /></group>)}<Floor />
   </SceneCanvas></ExampleLayout>;
+}
+
+export default function CamerasPage(): React.JSX.Element {
+  return <ResettableScene scene={CamerasExample} />;
 }

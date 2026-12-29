@@ -15,12 +15,12 @@ description: 在 webgl-scene-lab 项目中新增、改造或验收 Three.js 与 
 
 ## 接入与复用
 
-- 按引擎和示例 ID 建目录。Three.js 使用 src/pages/threejs/<id>/index.tsx，Cesium 使用 src/pages/cesium/<id>/index.ts。入口、设备逻辑、专用样式与资源放在示例内，保留既有地址，避免示例互相导入。
+- 按引擎和示例 ID 建目录。Three.js 使用 src/pages/threejs/<id>/index.tsx，Cesium 使用 src/pages/cesium/<id>/index.tsx。入口、设备逻辑、专用样式与资源放在示例内，保留既有地址，避免示例互相导入。
 - 页面内容放在 src/pages/。公共组件、样式规则和工具集中在同级 src/shared/ 下的 components、styles、utils。单引擎复用能力按 threejs、cesium 分组。共享代码不导入页面，专用实现留在示例中。
 - 同类标题、对象选择、机位与播放控件沿用 src/shared/styles/_chrome.scss。主操作与当前机位用冰蓝实色，选中的开关按钮用冰蓝描边，普通参数面板沿用 src/shared/components/ExampleOverlay.tsx。能使用现成效果就直接使用，操作流程由各示例管理，不强制套用通用播放器。
 
-- Three.js 在 `src/shared/threejs/examples.ts` 注册唯一 ID、分类、标签和路径，核对懒加载映射。复杂案例按 `src/pages/threejs/index.tsx` 的独立懒加载模式接入。页面自管场景、局部样式和业务状态，保留原有入口与默认路由。
-- CesiumJS 查 `src/shared/cesium/examples.ts`、`src/pages/cesium/setupExample.ts` 和相邻场景的装载、销毁约定。按实际变更同步 `tests/example-catalog.test.ts` 和 README，数量从目录核对。
+- 每个示例默认导出独立页面组件。在 `src/router/threejs.tsx` 或 `src/router/cesium.tsx` 写明具体路径，用 React.lazy 直接导入对应页面。由 `src/router/index.tsx` 统一组合路由并处理默认跳转和错误地址。保留历史根路径与联动参数。
+- 在 `src/shared/threejs/examples.ts` 或 `src/shared/cesium/examples.ts` 维护导航元数据。Three.js 需要整页重建场景时使用 ResettableScene。Cesium 页面从同目录的 setup.ts 引入场景，交由 `src/shared/cesium/CesiumScene.tsx` 管理 Viewer。同步核对 `tests/example-catalog.test.ts` 和 README。
 - 优先查看 `src/shared/threejs/effects/` 与使用处。用 `createPartHighlight` 管理共享材质，`createCameraFocus` 插值位置和注视点，`createAnchorProjector` 将对象映射到画布 CSS 像素。需要时再用 `createExplodedView` 或 `createFlowPath`。设备拆解参考 `src/pages/threejs/wind-turbine/`，路径行驶和镜头接管参考 `src/pages/threejs/warehouse-agv/`。稳定效果独立导出，业务指令留在场景。
 - 将连续运动放进引擎帧循环，React 只同步离散状态。按秒推进，页面恢复时限制异常时间步长。运动、镜头、选择分别管理，手动操作能打断镜头。透明装饰与已隐藏对象不拦截拾取，区分点击、拖动和多指操作。
 - 镜头更新后再投影。弹窗按画布实际边界避让，检查背面、离屏和回到视野。为点选提供键盘入口，支持关闭、复位、窄屏和减少动态效果。按需渲染时记得让异步变化、控件和过渡触发下一帧。

@@ -3,6 +3,7 @@ import { Canvas } from "@react-three/fiber";
 import { DEFAULT_CANVAS_DPR, DEFAULT_CANVAS_GL } from "@/shared/threejs/canvas";
 import { createCanvasEvents } from "@/shared/threejs/createCanvasEvents";
 import { configureRenderer } from "@/shared/threejs/renderer";
+import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { WarehouseScene } from "./WarehouseScene";
 import { Icon } from "./Icon";
@@ -13,7 +14,7 @@ import styles from "./index.module.scss";
 
 const views = [["overview", "全景"], ["top", "俯视"], ["follow", "跟拍"]] as const;
 
-export function WarehouseAgvExample({ onReset }: ExamplePageProps): React.JSX.Element {
+function WarehouseAgvExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const media = useMemo((): MediaQueryList => window.matchMedia("(prefers-reduced-motion: reduce)"), []);
   const [reduced, setReduced] = useState(media.matches);
   const [state, setState] = useState((): ViewerState => initialState(reduced));
@@ -148,4 +149,8 @@ export function WarehouseAgvExample({ onReset }: ExamplePageProps): React.JSX.El
       <button title="复位" aria-label="复位" onClick={reset}><Icon name="reset" /><span>复位</span></button>
     </div>
   </section>;
+}
+
+export default function WarehouseAgvPage(): React.JSX.Element {
+  return <ResettableScene scene={WarehouseAgvExample} />;
 }
