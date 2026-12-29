@@ -5,6 +5,7 @@ import { createCanvasEvents } from "@/shared/threejs/createCanvasEvents";
 import { useSceneDisposal } from "@/shared/threejs/effects/useSceneDisposal";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
+import { FullscreenButton } from "@/shared/components/Layout/FullscreenButton";
 import { Icon } from "@/shared/components/Icon";
 import { EngineScene } from "./EngineScene";
 import { change, initialState, shots, layouts, banks, parts } from "./state";
@@ -16,9 +17,6 @@ function TurbofanExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [reduced, setReduced] = useState(motion.matches);
   const [s, send] = useReducer(change, reduced, initialState);
   const register = useSceneDisposal();
-  const stage = useRef<HTMLElement>(null);
-  const [full, setFull] = useState(false);
-  const [canExpand, setCanExpand] = useState(document.fullscreenEnabled);
   const popup = useRef<HTMLDivElement>(null), leader = useRef<SVGLineElement>(null);
   const labels = useRef<HTMLDivElement>(null), probe = useRef<HTMLOutputElement>(null);
   const dock = useRef<HTMLDivElement>(null), header = useRef<HTMLElement>(null);
@@ -33,19 +31,7 @@ function TurbofanExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const move = (key: "spread" | "throttle"): ((e: ChangeEvent<HTMLInputElement>) => void) => (event: ChangeEvent<HTMLInputElement>): void =>
     send({ type: key, value: event.currentTarget.valueAsNumber });
 
-  async function toggleScreen(): Promise<void> {
-    try {
-      if (document.fullscreenElement === stage.current) await document.exitFullscreen();
-      else await stage.current?.requestFullscreen();
-    } catch {
-      // 嵌入容器可能限制全屏权限，保留原有画布和全部场景操作。
-      setCanExpand(false);
-    }
-  }
-
   useEffect((): (() => void) => {
-    function screen(): void { setFull(document.fullscreenElement === stage.current); }
-    document.addEventListener("fullscreenchange", screen);
     function media(): void {
       setReduced(motion.matches);
       if (motion.matches) send({ type: "reduce" });
@@ -64,13 +50,12 @@ function TurbofanExample({ onReset }: ExamplePageProps): React.JSX.Element {
     motion.addEventListener("change", media);
     window.addEventListener("keydown", key);
     return (): void => {
-      document.removeEventListener("fullscreenchange", screen);
       motion.removeEventListener("change", media);
       window.removeEventListener("keydown", key);
     };
   }, [motion]);
 
-  return <section ref={stage} className={styles.stage} aria-label="涡扇发动机">
+  return <section className={styles.stage} aria-label="涡扇发动机">
     <Canvas frameloop="demand" camera={{ near: .05, far: 95, fov: 31.5, position: [11, 3, 9] }}
       gl={DEFAULT_CANVAS_GL} dpr={[1, 1.5]} events={createCanvasEvents}
       onDoubleClick={reset}
@@ -89,11 +74,7 @@ function TurbofanExample({ onReset }: ExamplePageProps): React.JSX.Element {
         <button title="巡航" aria-label="巡航" aria-pressed={s.tour} onClick={(): void => send({ type: "tour" })}><Icon name="orbit" />巡航</button>
         <button title={s.running ? "暂停" : "播放"} aria-label={s.running ? "暂停" : "播放"} onClick={(): void => send({ type: "pause" })}><Icon name={s.running ? "pause" : "play"} /></button>
         <button title="复位 · R" aria-label="复位" onClick={reset}><Icon name="reset" /></button>
-        {canExpand && <button title={full ? "退出全屏" : "全屏"} aria-label={full ? "退出全屏" : "全屏"}
-          onClick={toggleScreen}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-            strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d={full ? "M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6" : "M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"} />
-          </svg></button>}
+        <FullscreenButton />
       </div>
     </header>
 

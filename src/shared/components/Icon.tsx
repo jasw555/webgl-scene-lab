@@ -1,4 +1,8 @@
 const paths = {
+  fullscreen: "M3 9V4a1 1 0 0 1 1-1h5m6 0h5a1 1 0 0 1 1 1v5M3 15v5a1 1 0 0 0 1 1h5m6 0h5a1 1 0 0 0 1-1v-5",
+  exitFullscreen: "M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6",
+  panelClose: "M4 3.5h16a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Zm5 0v17M17 9l-3 3 3 3",
+  panelOpen: "M4 3.5h16a1 1 0 0 1 1 1v15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1Zm5 0v17M14 9l3 3-3 3",
   adjust: "M4 7h3m5 0h8M4 17h8m5 0h3M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm5 10a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z",
   chevron: "m6 9 6 6 6-6",
   check: "m5 12 4 4 10-10",

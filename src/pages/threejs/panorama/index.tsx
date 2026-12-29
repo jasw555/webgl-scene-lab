@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Canvas } from "@react-three/fiber";
+import { FullscreenButton } from "@/shared/components/Layout/FullscreenButton";
 import { Billboard, Html, OrbitControls } from "@react-three/drei";
 import { BackSide, TextureLoader, type Texture, type WebGLRenderer } from "three";
 import { DEFAULT_CANVAS_DPR, DEFAULT_CANVAS_GL } from "@/shared/threejs/canvas";
@@ -130,7 +131,6 @@ const TEXTURE_STATE_LABELS: Record<
 };
 
 function Panorama(): React.JSX.Element {
-  const viewerRef = useRef<HTMLElement | null>(null);
 
   const controlsRef = useRef<IPanoramaControlsApi | null>(null);
 
@@ -179,7 +179,6 @@ function Panorama(): React.JSX.Element {
 
   const [heading, setHeading] = useState(0);
 
-  const [isFullscreen, setIsFullscreen] = useState(false);
 
   const [isSwitching, setIsSwitching] = useState(false);
 
@@ -299,17 +298,6 @@ function Panorama(): React.JSX.Element {
       cancelled = true;
     };
   }, [loadPanoramaTexture]);
-
-  useEffect(() => {
-    const syncFullscreenState = (): void => {
-      setIsFullscreen(document.fullscreenElement === viewerRef.current);
-    };
-
-    document.addEventListener("fullscreenchange", syncFullscreenState);
-    return () => {
-      document.removeEventListener("fullscreenchange", syncFullscreenState);
-    };
-  }, []);
 
   const handleReset = useCallback((): void => {
     resetControls(controlsRef.current);
@@ -441,23 +429,6 @@ function Panorama(): React.JSX.Element {
     ],
   );
 
-  const toggleFullscreen = useCallback(async (): Promise<void> => {
-    const viewer = viewerRef.current;
-    if (!viewer || !document.fullscreenEnabled) return;
-
-    try {
-      if (document.fullscreenElement) {
-        await document.exitFullscreen();
-        return;
-      }
-
-      await viewer.requestFullscreen();
-    } catch {
-      // 浏览器拒绝全屏时保留普通视图。
-      setIsFullscreen(false);
-    }
-  }, []);
-
   const selectedHotspot = PANORAMA_HOTSPOTS.find(
     (hotspot) => hotspot.id === selectedHotspotId,
   );
@@ -468,7 +439,6 @@ function Panorama(): React.JSX.Element {
 
   return (
     <section
-      ref={viewerRef}
       className={styles.container}
       aria-label="城市全景浏览器"
     >
@@ -811,15 +781,7 @@ function Panorama(): React.JSX.Element {
           <span aria-hidden="true">⟳</span>
           <span>{autoRotate ? "停止旋转" : "自动旋转"}</span>
         </button>
-        <button
-          type="button"
-          className={styles.controlButton}
-          onClick={() => void toggleFullscreen()}
-          aria-label={isFullscreen ? "退出全屏" : "进入全屏"}
-        >
-          <span aria-hidden="true">{isFullscreen ? "⤢" : "⛶"}</span>
-          <span>{isFullscreen ? "退出全屏" : "全屏浏览"}</span>
-        </button>
+        <FullscreenButton className={styles.controlButton} showLabel />
       </div>
     </section>
   );

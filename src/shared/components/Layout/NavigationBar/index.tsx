@@ -3,6 +3,8 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { CESIUM_EXAMPLES } from "@/shared/cesium/examples";
 import { THREE_EXAMPLES } from "@/shared/threejs/examples";
 import { getExampleEngine, type ExampleEngine } from "./navigation";
+import { Icon } from "../../Icon";
+import { FullscreenButton } from "../FullscreenButton";
 import styles from "./index.module.scss";
 
 interface NavigationExample {
@@ -19,7 +21,12 @@ const CESIUM_NAVIGATION: NavigationExample[] = CESIUM_EXAMPLES.map(
 );
 
 /** 目录保持纯元数据，搜索和引擎切换不会提前下载对应的 3D 引擎。 */
-function NavigationBar(): React.JSX.Element {
+export interface NavigationBarProps {
+  collapsed: boolean;
+  onToggle: () => void;
+}
+
+function NavigationBar({ collapsed, onToggle }: NavigationBarProps): React.JSX.Element {
   const location = useLocation();
   const engine = getExampleEngine(location.pathname);
   // 两个引擎分别保存查询，切换后可继续先前的检索，不把 Three.js 的关键词带入 Cesium。
@@ -43,48 +50,60 @@ function NavigationBar(): React.JSX.Element {
     return result;
   }, [filtered]);
 
+  const toggleLabel = collapsed ? "展开目录" : "收起目录";
   return (
-    <div className={styles.container}>
-      <Link className={styles.brand} to="/" aria-label="WebGL 场景与特效库首页">
-        <span className={styles.brandIcon} aria-hidden="true">W</span>
-        <strong>WebGL <span>场景与特效库</span></strong>
-      </Link>
-
-      <div className={styles.engines} role="group" aria-label="切换示例引擎">
-        <Link to="/orbit-controls" className={engine === "three" ? styles.engineActive : ""} aria-current={engine === "three" ? "true" : undefined}>
-          Three.js <span>{THREE_EXAMPLES.length}</span>
+    <div className={styles.container} data-collapsed={collapsed}>
+      <div className={styles.heading}>
+        <Link className={styles.brand} to="/" aria-label="WebGL 场景与特效库首页">
+          <span className={styles.brandIcon} aria-hidden="true">W</span>
+          <strong>WebGL <span>场景与特效库</span></strong>
         </Link>
-        <Link to="/cesium/globe" className={engine === "cesium" ? styles.engineActive : ""} aria-current={engine === "cesium" ? "true" : undefined}>
-          Cesium <span>{CESIUM_EXAMPLES.length}</span>
-        </Link>
+        <div className={styles.tools} role="group" aria-label="视图控制">
+          <button type="button" title={toggleLabel} aria-label={toggleLabel} aria-expanded={!collapsed}
+            aria-controls="example-directory" onClick={onToggle}>
+            <Icon name={collapsed ? "panelOpen" : "panelClose"} />
+          </button>
+          <FullscreenButton />
+        </div>
       </div>
 
-      <label className={styles.search}>
-        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
-        <input type="search" aria-label={`搜索 ${engine === "cesium" ? "Cesium" : "Three.js"} 示例`} placeholder="搜索示例、分类…" value={query} onChange={(event): void => setQueries({ ...queries, [engine]: event.target.value })} />
-      </label>
+      <div id="example-directory" className={styles.directory} hidden={collapsed}>
+        <div className={styles.engines} role="group" aria-label="切换示例引擎">
+          <Link to="/orbit-controls" className={engine === "three" ? styles.engineActive : ""} aria-current={engine === "three" ? "true" : undefined}>
+            Three.js <span>{THREE_EXAMPLES.length}</span>
+          </Link>
+          <Link to="/cesium/globe" className={engine === "cesium" ? styles.engineActive : ""} aria-current={engine === "cesium" ? "true" : undefined}>
+            Cesium <span>{CESIUM_EXAMPLES.length}</span>
+          </Link>
+        </div>
 
-      <div className={styles.menus}>
-        {Array.from(groups, ([category, items]): React.JSX.Element => (
-          <section className={styles.group} key={category} aria-label={category}>
-            <h2>{category}<span>{items.length}</span></h2>
-            <ul>
-              {items.map((item): React.JSX.Element => (
-                <li key={item.id}>
-                  <NavLink end to={item.path} title={item.description || item.name} className={({ isActive }): string => `${styles.menu} ${isActive ? styles.menuActive : ""}`}>
-                    <span className={styles.menuDot} aria-hidden="true" />
-                    <span>{item.name}</span>
-                    <span className={styles.menuArrow} aria-hidden="true">›</span>
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
-        {filtered.length === 0 && <p className={styles.empty} role="status">未找到匹配的示例<br /><span>试试其他名称或分类</span></p>}
+        <label className={styles.search}>
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="m13 13 4 4" /></svg>
+          <input type="search" aria-label={`搜索 ${engine === "cesium" ? "Cesium" : "Three.js"} 示例`} placeholder="搜索示例、分类…" value={query} onChange={(event): void => setQueries({ ...queries, [engine]: event.target.value })} />
+        </label>
+
+        <div className={styles.menus}>
+          {Array.from(groups, ([category, items]): React.JSX.Element => (
+            <section className={styles.group} key={category} aria-label={category}>
+              <h2>{category}<span>{items.length}</span></h2>
+              <ul>
+                {items.map((item): React.JSX.Element => (
+                  <li key={item.id}>
+                    <NavLink end to={item.path} title={item.description || item.name} className={({ isActive }): string => `${styles.menu} ${isActive ? styles.menuActive : ""}`}>
+                      <span className={styles.menuDot} aria-hidden="true" />
+                      <span>{item.name}</span>
+                      <span className={styles.menuArrow} aria-hidden="true">›</span>
+                    </NavLink>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+          {filtered.length === 0 && <p className={styles.empty} role="status">未找到匹配的示例<br /><span>试试其他名称或分类</span></p>}
+        </div>
+
+        <div className={styles.footer}><span className={styles.statusDot} />{examples.length} 个示例</div>
       </div>
-
-      <div className={styles.footer}><span className={styles.statusDot} />{examples.length} 个示例</div>
     </div>
   );
 }
