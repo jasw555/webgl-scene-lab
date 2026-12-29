@@ -9,8 +9,8 @@ export interface Overlay {
   card: HTMLElement;
   marker: HTMLElement;
   line: SVGLineElement;
-  top: HTMLElement;
-  bottom: HTMLElement;
+  top: HTMLElement | null;
+  bottom: HTMLElement | null;
 }
 interface Selection {
   update(id: number | null): void;
@@ -25,8 +25,8 @@ export function locationOf(target: Target): Point {
 function place({ card, marker, line, top, bottom }: Overlay, x: number, y: number, width: number): void {
   const left = x > width * .55 ? x - card.offsetWidth - 74 : x + 74;
   const px = T.MathUtils.clamp(left, 10, width - card.offsetWidth - 10);
-  const high = top.offsetTop + top.offsetHeight + 8;
-  const low = bottom.offsetTop - card.offsetHeight - 8;
+  const high = top ? top.offsetTop + top.offsetHeight + 8 : 8;
+  const low = (bottom?.offsetTop ?? card.parentElement!.clientHeight) - card.offsetHeight - 8;
   const py = T.MathUtils.clamp(y - (width < 600 ? card.offsetHeight + 28 : card.offsetHeight * .8), high, low);
   card.style.transform = "translate(" + px + "px," + py + "px)";
   marker.style.transform = "translate(" + x + "px," + y + "px)";
@@ -34,7 +34,7 @@ function place({ card, marker, line, top, bottom }: Overlay, x: number, y: numbe
 }
 
 export function bindSelection(
-  model: Model, canvas: HTMLCanvasElement, cam: T.Camera, overlay: Overlay,
+  model: Model, canvas: HTMLCanvasElement, cam: T.Camera, overlay: Overlay | null,
   choose: (id: number | null) => void, invalidate: () => void,
 ): Selection {
   const highlighter = createPartHighlight(), project = createAnchorProjector();
@@ -93,6 +93,7 @@ export function bindSelection(
       tint();
     },
     update(id: number | null): void {
+      if (!overlay) return;
       const target = id === null ? undefined : model.targets[id];
       if (target) anchor.position.fromArray(locationOf(target));
       const point = project(anchor, cam, canvas.clientWidth, canvas.clientHeight);

@@ -1,13 +1,15 @@
 import { useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Group, OrthographicCamera, PerspectiveCamera, Vector4 } from "three";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import styles from "./MultiViewExample.module.scss";
 import { advanceRotation } from "@/shared/threejs/interactionMath";
+import { example } from "./meta";
 
 function MultipleViews({ angle, animate }: { angle: number; animate: boolean }): React.JSX.Element {
   const object = useRef<Group>(null);
@@ -50,7 +52,27 @@ function MultipleViews({ angle, animate }: { angle: number; animate: boolean }):
 
 function MultiViewExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [angle, setAngle] = useState(0), [animate, setAnimate] = useState(false);
-  return <ExampleLayout id="multi-view" onReset={onReset} status="按标签查看透视、俯视和侧视。三个相机共享同一场景与画布，使用 viewport / scissor 分区渲染；窄画布自动切为上下分区。" controls={<><NumberControl label="共享模型旋转" value={angle} min={-180} max={180} step={1} unit="°" onChange={setAngle} /><ToggleControl label="自动旋转" checked={animate} onChange={setAnimate} /></>}><div className={styles.canvasWrapper}><SceneCanvas orbit={false}><MultipleViews angle={angle} animate={animate} /></SceneCanvas><span className={`${styles.viewLabel} ${styles.perspective}`}>透视</span><span className={`${styles.viewLabel} ${styles.top}`}>俯视</span><span className={`${styles.viewLabel} ${styles.side}`}>侧视</span></div></ExampleLayout>;
+  return (
+    <section className={`${layout.container} ${styles.page}`} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <div className={styles.canvasWrapper}>
+        <SceneCanvas orbit={false}>
+          <MultipleViews angle={angle} animate={animate} />
+        </SceneCanvas>
+        <span className={`${styles.viewLabel} ${styles.perspective}`}>透视</span>
+        <span className={`${styles.viewLabel} ${styles.top}`}>俯视</span>
+        <span className={`${styles.viewLabel} ${styles.side}`}>侧视</span>
+      </div>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        classNames={{ overlay: styles.overlay, heading: styles.heading, tags: styles.tags, panel: styles.panel, status: styles.status }}
+        status="按标签查看透视、俯视和侧视。三个相机共享同一场景与画布，使用 viewport / scissor 分区渲染；窄画布自动切为上下分区。">
+        <div className={`${layout.controls} ${styles.controls}`}>
+          <NumberControl label="共享模型旋转" value={angle} min={-180} max={180} step={1} unit="°" onChange={setAngle} />
+          <ToggleControl label="自动旋转" checked={animate} onChange={setAnimate} />
+        </div>
+      </ExampleOverlay>
+      <footer className={`${layout.footer} ${styles.footer}`}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function MultiViewPage(): React.JSX.Element {

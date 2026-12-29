@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { skinInfluence, groundCoordinate, advanceRotation } from "../src/shared/threejs/interactionMath.ts";
+import { skinInfluence } from "../src/pages/threejs/skinning/skinInfluence.ts";
+import { groundCoordinate } from "../src/pages/threejs/drag-controls/groundCoordinate.ts";
+import { advanceRotation } from "../src/shared/threejs/interactionMath.ts";
 
 test("蒙皮在端点和骨骼接缝处保持连续、合法且归一", (): void => {
   for (const height of [-1, 0, 0.3, 0.99999, 1, 1.00001, 3.8, 4, 6]) {

@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Bone, CylinderGeometry, Float32BufferAttribute, MeshStandardMaterial, Skeleton, SkeletonHelper, SkinnedMesh, Uint16BufferAttribute } from "three";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
-import { skinInfluence } from "@/shared/threejs/interactionMath";
+import { skinInfluence } from "./skinInfluence";
+import { example } from "./meta";
 
 function Skin({ bend, animate, helper }: { bend: number; animate: boolean; helper: boolean }): React.JSX.Element {
   const rig = useMemo(() => {
@@ -47,7 +49,22 @@ function Skin({ bend, animate, helper }: { bend: number; animate: boolean; helpe
 
 function SkinningExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [bend, setBend] = useState(28), [animate, setAnimate] = useState(true), [helper, setHelper] = useState(true);
-  return <ExampleLayout id="skinning" onReset={onReset} status="5 根骨骼 · 每个顶点混合相邻 2 根骨骼的权重。关闭动画可观察静态弯曲。" controls={<><NumberControl label="关节弯曲" value={bend} min={-50} max={50} step={1} unit="°" onChange={setBend} /><ToggleControl label="播放骨骼动画" checked={animate} onChange={setAnimate} /><ToggleControl label="显示骨骼" checked={helper} onChange={setHelper} /></>}><SceneCanvas camera={[6, 3, 8]}><Skin bend={bend} animate={animate} helper={helper} /></SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[6, 3, 8]}>
+        <Skin bend={bend} animate={animate} helper={helper} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status="5 根骨骼 · 每个顶点混合相邻 2 根骨骼的权重。关闭动画可观察静态弯曲。">
+        <div className={layout.controls}>
+          <NumberControl label="关节弯曲" value={bend} min={-50} max={50} step={1} unit="°" onChange={setBend} />
+          <ToggleControl label="播放骨骼动画" checked={animate} onChange={setAnimate} />
+          <ToggleControl label="显示骨骼" checked={helper} onChange={setHelper} />
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function SkinningPage(): React.JSX.Element {

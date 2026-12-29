@@ -4,7 +4,7 @@ import * as T from "three";
 import { disposeScene } from "../src/shared/threejs/effects/disposeScene.ts";
 import { createPartHighlight } from "../src/shared/threejs/effects/partHighlight.ts";
 import { buildPlant } from "../src/pages/threejs/factory/plant.ts";
-import { plantTargets } from "../src/pages/threejs/factory/spec.ts";
+import { plantTargets } from "../src/pages/threejs/factory/model.ts";
 import { createBuildingSweep } from "../src/pages/threejs/factory/sweep.ts";
 
 test("智慧工厂 · 塔壳、厂房和设备独立合批，点选一栋建筑不影响另一栋", (): void => {

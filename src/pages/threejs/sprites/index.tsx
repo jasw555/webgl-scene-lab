@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
 import { CanvasTexture, SRGBColorSpace } from "three";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
+import { example } from "./meta";
 
 function createLabelTexture(label: string): CanvasTexture {
   // 本地 Canvas 只提供像素内容；Sprite 在 GPU 中把四边形转向相机，文字不会随楼体旋转。
@@ -43,19 +45,28 @@ function SpritesExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [occlusion, setOcclusion] = useState(true);
   const [blocker, setBlocker] = useState(true);
   const [size, setSize] = useState(1);
-  return <ExampleLayout id="sprites" onReset={onReset} status="标注始终朝向相机。旋转镜头查看遮挡，缩放比较标注大小。" controls={<>
-    <ToggleControl label="尺寸随距离衰减" checked={attenuation} onChange={setAttenuation} />
-    <ToggleControl label="接受场景遮挡" checked={occlusion} onChange={setOcclusion} />
-    <ToggleControl label="显示遮挡物" checked={blocker} onChange={setBlocker} />
-    <NumberControl label="标注大小" value={size} min={0.6} max={1.6} step={0.1} unit="×" onChange={setSize} />
-  </>}><SceneCanvas camera={[4, 3, 7]}>
-    <WorldLabel name="监测点 A" position={[-2.5, 0.5, 1.6]} attenuation={attenuation} occlusion={occlusion} size={size} />
-    <WorldLabel name="设备点 B" position={[2.4, 0.5, 1.5]} attenuation={attenuation} occlusion={occlusion} size={size} />
-    <WorldLabel name="仓储点 C" position={[-0.6, 0.5, -2.4]} attenuation={attenuation} occlusion={occlusion} size={size} />
-    <WorldLabel name="服务点 D" position={[1.6, 0.5, -3]} attenuation={attenuation} occlusion={occlusion} size={size} />
-    {blocker && <mesh position={[0, 0.85, 0]}><boxGeometry args={[2.4, 2.7, 1.2]} /><meshStandardMaterial color="#4c7089" roughness={0.5} /></mesh>}
-    <gridHelper args={[12, 20, "#315770", "#1c394c"]} position={[0, -0.5, 0]} />
-  </SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[4, 3, 7]}>
+        <WorldLabel name="监测点 A" position={[-2.5, 0.5, 1.6]} attenuation={attenuation} occlusion={occlusion} size={size} />
+        <WorldLabel name="设备点 B" position={[2.4, 0.5, 1.5]} attenuation={attenuation} occlusion={occlusion} size={size} />
+        <WorldLabel name="仓储点 C" position={[-0.6, 0.5, -2.4]} attenuation={attenuation} occlusion={occlusion} size={size} />
+        <WorldLabel name="服务点 D" position={[1.6, 0.5, -3]} attenuation={attenuation} occlusion={occlusion} size={size} />
+        {blocker && <mesh position={[0, 0.85, 0]}><boxGeometry args={[2.4, 2.7, 1.2]} /><meshStandardMaterial color="#4c7089" roughness={0.5} /></mesh>}
+        <gridHelper args={[12, 20, "#315770", "#1c394c"]} position={[0, -0.5, 0]} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status="标注始终朝向相机。旋转镜头查看遮挡，缩放比较标注大小。">
+        <div className={layout.controls}>
+          <ToggleControl label="尺寸随距离衰减" checked={attenuation} onChange={setAttenuation} />
+          <ToggleControl label="接受场景遮挡" checked={occlusion} onChange={setOcclusion} />
+          <ToggleControl label="显示遮挡物" checked={blocker} onChange={setBlocker} />
+          <NumberControl label="标注大小" value={size} min={0.6} max={1.6} step={0.1} unit="×" onChange={setSize} />
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function SpritesPage(): React.JSX.Element {

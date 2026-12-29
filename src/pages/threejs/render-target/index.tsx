@@ -2,11 +2,13 @@ import { useMemo, useRef, useState } from "react";
 import { createPortal, useFrame } from "@react-three/fiber";
 import { useFBO } from "@react-three/drei";
 import { PerspectiveCamera, Scene, type Mesh } from "three";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
+import { example } from "./meta";
 
 interface SourceSceneProps { speed: number; paused: boolean; shape: string }
 
@@ -69,12 +71,23 @@ function RenderTargetExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [speed, setSpeed] = useState(1);
   const [paused, setPaused] = useState(false);
   const pixels = Number(resolution);
-  return <ExampleLayout id="render-target" onReset={onReset} status={`独立场景 → ${pixels} × ${Math.round(pixels / 1.6)} WebGLRenderTarget → 屏幕材质贴图`} controls={<>
-    <SelectControl label="离屏分辨率" value={resolution} options={[{ label: "256 px", value: "256" }, { label: "512 px", value: "512" }, { label: "1024 px", value: "1024" }]} onChange={setResolution} />
-    <SelectControl label="离屏场景物体" value={shape} options={[{ label: "环面纽结", value: "knot" }, { label: "二十面体", value: "icosahedron" }]} onChange={setShape} />
-    <NumberControl label="物体旋转速度" value={speed} min={0.1} max={3} step={0.1} unit="×" onChange={setSpeed} />
-    <ToggleControl label="暂停离屏动画" checked={paused} onChange={setPaused} />
-  </>}><SceneCanvas camera={[5.5, 3.6, 7.5]} shadows><Monitor resolution={pixels} shape={shape} speed={speed} paused={paused} /></SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[5.5, 3.6, 7.5]} shadows>
+        <Monitor resolution={pixels} shape={shape} speed={speed} paused={paused} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status={`独立场景 → ${pixels} × ${Math.round(pixels / 1.6)} WebGLRenderTarget → 屏幕材质贴图`}>
+        <div className={layout.controls}>
+          <SelectControl label="离屏分辨率" value={resolution} options={[{ label: "256 px", value: "256" }, { label: "512 px", value: "512" }, { label: "1024 px", value: "1024" }]} onChange={setResolution} />
+          <SelectControl label="离屏场景物体" value={shape} options={[{ label: "环面纽结", value: "knot" }, { label: "二十面体", value: "icosahedron" }]} onChange={setShape} />
+          <NumberControl label="物体旋转速度" value={speed} min={0.1} max={3} step={0.1} unit="×" onChange={setSpeed} />
+          <ToggleControl label="暂停离屏动画" checked={paused} onChange={setPaused} />
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function RenderTargetPage(): React.JSX.Element {

@@ -4,9 +4,11 @@ import { join, posix } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
-import { THREE_EXAMPLES, getThreeExample } from "../src/shared/threejs/examples.ts";
-import { CESIUM_EXAMPLES, getCesiumExample } from "../src/shared/cesium/examples.ts";
-import { ANALYSIS_EXAMPLE_IDS, DATA_EXAMPLE_IDS } from "../src/shared/cesium/sceneGroups.ts";
+import { THREE_EXAMPLES } from "../src/router/threejsCatalog.ts";
+import { CESIUM_EXAMPLES } from "../src/router/cesiumCatalog.ts";
+
+const DATA_EXAMPLE_IDS = ["wms", "wmts", "czml", "kml", "clustering", "thematic", "primitives", "wfs", "geojson-export", "image-overlay", "coordinates", "camera-tour"];
+const ANALYSIS_EXAMPLE_IDS = ["terrain-profile", "terrain-clamp", "sightline", "buffer", "shadows", "weather", "tiles-clipping", "satellite", "sensors", "water", "underground", "atmosphere"];
 
 const LEGACY_THREE_IDS = ["orbit-controls", "map", "panorama", "vr-house", "postprocessing", "instancing", "physics", "shader"];
 const LEGACY_CESIUM_IDS = [
@@ -31,12 +33,8 @@ test("双引擎目录数量正确且标识、最终路径唯一", (): void => {
 });
 
 test("原有八个 Three.js 路径与二十六个 Cesium 示例保持可查", (): void => {
-  for (const id of LEGACY_THREE_IDS) assert.equal(getThreeExample(id)?.path, `/${id}`);
-  for (const id of LEGACY_CESIUM_IDS) assert.equal(getCesiumExample(id)?.id, id);
-  assert.equal(getThreeExample(undefined), undefined);
-  assert.equal(getCesiumExample(undefined), undefined);
-  assert.equal(getThreeExample("missing-example"), undefined);
-  assert.equal(getCesiumExample("missing-example"), undefined);
+  for (const id of LEGACY_THREE_IDS) assert.equal(THREE_EXAMPLES.find((item) => item.id === id)?.path, `/${id}`);
+  for (const id of LEGACY_CESIUM_IDS) assert.equal(CESIUM_EXAMPLES.find((item) => item.id === id)?.id, id);
 });
 
 test("三维示例目录与每个引擎的独立入口一一对应", (): void => {
@@ -113,7 +111,7 @@ function dependencies(file: string, source: string): string[] {
   return result;
 }
 
-test("示例之间不能直接导入，共享代码不能反向依赖页面", (): void => {
+test("示例彼此独立，公共模块和页面不依赖应用路由表", (): void => {
   const src = fileURLToPath(new URL("../src/", import.meta.url));
   const violations: string[] = [];
   for (const name of readdirSync(src, { recursive: true, encoding: "utf8" })) {
@@ -122,7 +120,10 @@ test("示例之间不能直接导入，共享代码不能反向依赖页面", ()
     const owner = exampleFolder(file);
     const shared = file.startsWith("shared/");
     if (!owner && !shared) continue;
-    for (const target of dependencies(file, readFileSync(join(src, file), "utf8"))) {
+    const source = readFileSync(join(src, file), "utf8");
+    if (shared && file.endsWith(".scss")) assert.doesNotMatch(source, /\[data-(?:example|lab)\s*=/, file);
+    for (const target of dependencies(file, source)) {
+      assert.doesNotMatch(target, /^router(?:\/|$)/, `${file} → ${target}`);
       const other = exampleFolder(target);
       if ((owner && other && other !== owner) || (shared && (target === "pages" || target.startsWith("pages/")))) {
         violations.push(`${file} → ${target}`);
@@ -145,7 +146,7 @@ test("Three.js 保留八个根路径，其余示例按标识访问，实战场�
   assert.deepEqual(THREE_EXAMPLES.filter((example) => example.category === "实战场景").map((example) => example.id), cases);
 });
 
-test("两个 Cesium 分派组和独立加载的海上风场完整覆盖二十五个新示例", (): void => {
+test("Cesium 数据、分析和海上风场示例均保留独立入口", (): void => {
   assert.equal(DATA_EXAMPLE_IDS.length, 12);
   assert.equal(ANALYSIS_EXAMPLE_IDS.length, 12);
   const assigned = [...DATA_EXAMPLE_IDS, ...ANALYSIS_EXAMPLE_IDS];
@@ -157,8 +158,24 @@ test("两个 Cesium 分派组和独立加载的海上风场完整覆盖二十五
 });
 
 test("海上风场位于 Cesium 实战场景首位", (): void => {
-  const example = getCesiumExample("offshore-wind");
+  const example = CESIUM_EXAMPLES.find((item) => item.id === "offshore-wind");
   assert.equal(example?.name, "海上风场");
   assert.equal(example?.category, "实战场景");
   assert.equal(CESIUM_EXAMPLES[0].id, "offshore-wind");
+});
+
+test("导航只汇总各页面的元数据，导入目录不会加载场景", async (): Promise<void> => {
+  for (const [engine, catalog] of [["threejs", THREE_EXAMPLES], ["cesium", CESIUM_EXAMPLES]] as const) {
+    const entry = `router/${engine}Catalog.ts`;
+    const source = readFileSync(new URL("../src/" + entry, import.meta.url), "utf8");
+    const paths = dependencies(entry, source);
+    assert.deepEqual(sorted(paths), sorted(catalog.map(({ id }) => `pages/${engine}/${id}/meta.ts`)));
+    for (const item of catalog) {
+      const path = `pages/${engine}/${item.id}/meta.ts`;
+      const metadata = readFileSync(new URL("../src/" + path, import.meta.url), "utf8");
+      assert.equal(ts.preProcessFile(metadata, true, true).importedFiles.length, 0, path);
+      const local: { example: unknown } = await import(new URL("../src/" + path, import.meta.url).href);
+      assert.equal(item, local.example, path);
+    }
+  }
 });

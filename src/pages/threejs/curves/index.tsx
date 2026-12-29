@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 import { Vector3, type CatmullRomCurve3, type Group } from "three";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
 import { advanceCurveProgress, createFlightCurve } from "./curveMath";
+import { example } from "./meta";
 
 interface CurveSceneProps { curve: CatmullRomCurve3; speed: number; paused: boolean; showPath: boolean }
 
@@ -44,12 +46,23 @@ function CurvesExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [paused, setPaused] = useState(false);
   const [showPath, setShowPath] = useState(true);
   const curve = useMemo(() => createFlightCurve(shape), [shape]);
-  return <ExampleLayout id="curves" onReset={onReset} status={`CatmullRomCurve3 · 路径长 ${curve.getLength().toFixed(1)} · 物体朝向实时跟随切线。`} controls={<>
-    <SelectControl label="路径形状" value={shape} options={[{ label: "起伏环线", value: "loop" }, { label: "空间 8 字", value: "eight" }]} onChange={setShape} />
-    <NumberControl label="移动速度" value={speed} min={0.5} max={8} step={0.5} unit="单位/秒" onChange={setSpeed} />
-    <ToggleControl label="显示路线与控制点" checked={showPath} onChange={setShowPath} />
-    <ToggleControl label="暂停移动" checked={paused} onChange={setPaused} />
-  </>}><SceneCanvas camera={[7, 6, 8]}><CurveScene curve={curve} speed={speed} paused={paused} showPath={showPath} /></SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[7, 6, 8]}>
+        <CurveScene curve={curve} speed={speed} paused={paused} showPath={showPath} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status={`CatmullRomCurve3 · 路径长 ${curve.getLength().toFixed(1)} · 物体朝向实时跟随切线。`}>
+        <div className={layout.controls}>
+          <SelectControl label="路径形状" value={shape} options={[{ label: "起伏环线", value: "loop" }, { label: "空间 8 字", value: "eight" }]} onChange={setShape} />
+          <NumberControl label="移动速度" value={speed} min={0.5} max={8} step={0.5} unit="单位/秒" onChange={setSpeed} />
+          <ToggleControl label="显示路线与控制点" checked={showPath} onChange={setShowPath} />
+          <ToggleControl label="暂停移动" checked={paused} onChange={setPaused} />
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function CurvesPage(): React.JSX.Element {

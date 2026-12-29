@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { type ThreeEvent } from "@react-three/fiber";
 import { CanvasTexture, Euler, Mesh, Object3D, SRGBColorSpace, Vector3 } from "three";
 import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { ActionButton, NumberControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
+import { example } from "./meta";
 
 interface Decal { id: number; point: Vector3; rotation: Euler; size: number }
 function createStamp(): CanvasTexture {
@@ -46,7 +48,22 @@ function DecalScene({ size, angle, onCount }: { size: number; angle: number; onC
 
 function DecalsExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [size, setSize] = useState(1.2), [angle, setAngle] = useState(0), [revision, setRevision] = useState(0), [count, setCount] = useState(0);
-  return <ExampleLayout id="decals" onReset={onReset} status={`点击球体表面放置贴花，拖动只旋转视角。已放置 ${count} / 40 个；尺寸和角度作用于下一张贴花。`} controls={<><NumberControl label="贴花尺寸" value={size} min={0.3} max={2} onChange={setSize} /><NumberControl label="贴花旋转" value={angle} min={-180} max={180} step={5} unit="°" onChange={setAngle} /><ActionButton onClick={(): void => { setRevision((value) => value + 1); setCount(0); }}>清除贴花</ActionButton></>}><SceneCanvas camera={[0, 1, 8]}><DecalScene key={revision} size={size} angle={angle} onCount={setCount} /></SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[0, 1, 8]}>
+        <DecalScene key={revision} size={size} angle={angle} onCount={setCount} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status={`点击球体表面放置贴花，拖动只旋转视角。已放置 ${count} / 40 个；尺寸和角度作用于下一张贴花。`}>
+        <div className={layout.controls}>
+          <NumberControl label="贴花尺寸" value={size} min={0.3} max={2} onChange={setSize} />
+          <NumberControl label="贴花旋转" value={angle} min={-180} max={180} step={5} unit="°" onChange={setAngle} />
+          <ActionButton onClick={(): void => { setRevision((value) => value + 1); setCount(0); }}>清除贴花</ActionButton>
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function DecalsPage(): React.JSX.Element {

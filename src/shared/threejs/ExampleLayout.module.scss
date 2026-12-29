@@ -10,7 +10,6 @@
   container-type: size;
   background: #07111e;
 }
-.scene { position: absolute; inset: 0; z-index: 0; }
 .controls { display: grid; gap: 15px; }
 .field { @include chrome.field; min-width: 0; }
 .toggle {
@@ -87,16 +86,4 @@
   .controls > :not(.toggle) { grid-column: 1 / -1; }
   .toggle { gap: 5px; }
   .toggle + .toggle { margin-top: 0; }
-}
-@media (max-width: 878px) {
-  .container[data-example="multi-view"] {
-    display: grid;
-    grid-template-rows: auto minmax(164px, 1fr) auto;
-    gap: 8px;
-    padding: 10px 12px;
-    overflow-y: auto;
-    .scene { position: relative; grid-row: 2; }
-    .controls { gap: 6px; }
-    .footer { display: none; }
-  }
 }

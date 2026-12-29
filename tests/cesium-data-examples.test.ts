@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Cartesian3, Cartographic, Clock, ClockRange, ClockStep, CzmlDataSource, JulianDate, Math as CesiumMath } from "cesium";
-import { classifySampleValue, createCzmlSample, createSamplePoints, createThematicCells, CZML_START, readSampleScore } from "../src/shared/cesium/dataSamples.ts";
-import type { SamplePoint, ThematicCell } from "../src/shared/cesium/dataSamples.ts";
+import { createSamplePoints, type SamplePoint } from "../src/shared/cesium/dataSamples.ts";
+import { createCzmlSample, CZML_START } from "../src/pages/cesium/czml/vehicle.ts";
+import { classifySampleValue, createThematicCells, readSampleScore, type ThematicCell } from "../src/pages/cesium/thematic/regions.ts";
 import { convertLocalOffset } from "../src/pages/cesium/coordinates/dataCoordinates.ts";
 import { convexPolygon, createGeoJsonDraft, exportGeoJsonDraft } from "../src/pages/cesium/geojson-export/dataGeoJson.ts";
 import type { GeoCoordinate } from "../src/pages/cesium/geojson-export/dataGeoJson.ts";

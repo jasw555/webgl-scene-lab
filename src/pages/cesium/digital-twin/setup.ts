@@ -1,5 +1,3 @@
-import { createElement } from "react";
-import { DigitalCityOverview } from "./DigitalCityOverview";
 import {
   BoxOutlineGeometry, Cartesian2, Cartesian3, CircleGeometry, Color, ColorGeometryInstanceAttribute,
   GeometryInstance, HeadingPitchRange, LabelCollection, LabelStyle, Material, MaterialAppearance, Matrix4,
@@ -197,7 +195,7 @@ export function setup(viewer: Viewer, report: (message: string) => void): Exampl
   canvas.addEventListener("pointerdown", stopOrbit);
   canvas.addEventListener("wheel", stopOrbit, { passive: true });
   report(`${CITY_BUILDINGS.length} 栋建筑 · ${vehicles.length} 辆车 · ${alerts.length} 处告警\n点击楼宇查看入驻率和用电量。`);
-  return { overlay: createElement(DigitalCityOverview), actions: [
+  return { actions: [
     { label: "暂停 / 继续", run: (): void => { if (disposed || viewer.isDestroyed()) return; running = !running; scene.requestRenderMode = running ? false : original.render; scene.requestRender(); report(running ? "城区动态效果已继续。" : "交通、水面、扫描与镜头动画已暂停。"); } },
     { label: "镜头环绕", run: (): void => { orbiting = !orbiting; heading = viewer.camera.heading; report(orbiting ? "正在环绕城区；拖动或缩放会停止环绕。" : "镜头环绕已停止。"); } },
     { label: "雷达开关", run: (): void => { radarPrimitive.show = !radarPrimitive.show; material.uniforms.scan = radarPrimitive.show ? 1 : 0; report(radarPrimitive.show ? "雷达扩散与建筑扫描已开启。" : "雷达扩散与建筑扫描已关闭。"); } },

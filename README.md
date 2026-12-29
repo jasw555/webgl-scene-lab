@@ -43,18 +43,18 @@ pnpm dev
 
 ## 源码目录
 
-[路由入口](src/router/index.tsx) 组合 [Three.js 路由表](src/router/threejs.tsx) 和 [Cesium 路由表](src/router/cesium.tsx)。每个示例都有一条确定的路径，直接按需加载该目录的 `index.tsx`。新增示例时同步维护引擎路由表和导航目录，运行 `pnpm test` 核对路径与页面。首页进入 `#/orbit-controls`，`#/cesium` 进入 `#/cesium/globe`。
+[路由入口](src/router/index.tsx) 组合 [Three.js 路由表](src/router/threejs.tsx) 和 [Cesium 路由表](src/router/cesium.tsx)。每个示例都有一条确定的路径，直接按需加载该目录的 `index.tsx`。每个示例的标题、说明和标签写在本地的 `meta.ts`。新增示例时在对应的引擎路由表登记入口，并把元数据加入 [Three.js 目录](src/router/threejsCatalog.ts) 或 [Cesium 目录](src/router/cesiumCatalog.ts)，运行 `pnpm test` 核对路径与页面。首页进入 `#/orbit-controls`，`#/cesium` 进入 `#/cesium/globe`。
 
 - 页面放在 `src/pages/<引擎>/<示例 ID>/`。每个示例独立维护入口、场景、状态和专用样式。公共组件、样式规则和工具分别放在 `src/shared/components/`、`src/shared/styles/` 和 `src/shared/utils/`。共享代码不引用页面，示例之间通过路由联动。
-- Three.js 示例在 `src/pages/threejs/`，画布事件与纹理工具在 `src/shared/threejs/`。[示例名称与访问路径](src/shared/threejs/examples.ts)
+- Three.js 示例在 `src/pages/threejs/`，画布事件与纹理工具在 `src/shared/threejs/`。
 - [风机拆解](src/pages/threejs/wind-turbine/)和[仓储小车](src/pages/threejs/warehouse-agv/)共用拾取、高亮、相机聚焦和弹窗定位，参见[交互效果示例](src/shared/threejs/effects/README.md)。拆解进度取 0 到 1，镜头时长按秒传入。相机聚焦支持 `cancel()`，部件高亮和流光在卸载时调用 `dispose()`。
 - [光伏巡检源码](src/pages/threejs/solar-patrol/) · [许可声明](public/licenses/solar-patrol.txt)
 - [地下管网源码](src/pages/threejs/subterra/) · [许可声明](public/licenses/subterra.txt)
 - [机房到芯片源码](src/pages/threejs/flux-core/) · [许可声明](public/licenses/flux-core.txt)
 - [机械臂工位源码](src/pages/threejs/assembly-hall/)
 - [涡扇发动机源码](src/pages/threejs/turbofan/) · [许可声明](public/licenses/turbofan.txt)
-- [三维场景控件样式](src/shared/styles/_chrome.scss) 统一标题、对象选择、视角和播放控件。墨蓝底上用冰蓝实色标识主操作和当前机位，用冰蓝描边标识已开启的选项。参数较多的页面使用[可折叠面板](src/shared/components/ExampleOverlay.tsx)。[场景播放器](src/shared/threejs/lab/ScenePlayer.tsx) 负责交互与渲染生命周期，各例的设备、状态、资源与机位由示例自身管理。[场景与素材许可](public/licenses/industrial-scenes.txt)
-- Cesium 页面在 `src/pages/cesium/`。页面直接引入本例的 `setup.ts`，由 [CesiumScene](src/shared/cesium/CesiumScene.tsx) 管理 Viewer 的初始化、重置和销毁。[示例目录](src/shared/cesium/examples.ts) · [海上风场入口](src/pages/cesium/offshore-wind/index.tsx)
+- [三维场景控件样式](src/shared/styles/_chrome.scss) 统一标题、对象选择、视角和播放控件。墨蓝底上用冰蓝实色标识主操作和当前机位，用冰蓝描边标识已开启的选项。参数较多的页面使用[可折叠面板](src/shared/components/ExampleOverlay.tsx)。例如[国际机场](src/pages/threejs/skyport/index.tsx)在页面内处理航班、机位和时间轴联动，通过 [useScene](src/shared/threejs/lab/useScene.ts) 管理渲染循环和资源释放，通过 [model.ts](src/pages/threejs/skyport/model.ts) 创建可选对象。[场景与素材许可](public/licenses/industrial-scenes.txt)
+- Cesium 页面在 `src/pages/cesium/`。页面直接引入本例的 `setup.ts`，用 [useCesiumViewer](src/shared/cesium/useCesiumViewer.ts) 管理 Viewer 的初始化、重置和销毁。每个页面自行组合画布、按钮、滑块和专用弹窗。[Cesium 效果用法](src/shared/cesium/effects/README.md) · [海上风场入口](src/pages/cesium/offshore-wind/index.tsx)
 - `public/` 保存地图、全景照片和建筑模型。重新生成示例 GLB 和 3D Tiles 入口可运行 `node scripts/generateCesiumAssets.mjs`。
 - `tests/` 包含示例目录、几何计算、交互和资源释放的测试。
 

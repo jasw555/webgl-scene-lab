@@ -1,6 +1,7 @@
 // 留出标题与右侧控件的真实空间，多视口不把关键画面藏在透明面板后方。
 .canvasWrapper {
   position: absolute;
+  z-index: 0;
   inset: 176px 308px 62px 16px;
   container: multi-view / inline-size;
   border: 1px solid var(--scene-stroke);
@@ -33,5 +34,18 @@
 }
 
 @media (max-width: 878px) {
-  .canvasWrapper { inset: 0; }
+  section.page {
+    display: grid;
+    grid-template-rows: auto minmax(164px, 1fr) auto;
+    gap: 8px;
+    padding: 10px 12px;
+    overflow-y: auto;
+
+    .canvasWrapper { position: relative; inset: 0; grid-row: 2; }
+    .overlay { display: contents; }
+    .heading { grid-row: 1; }
+    .heading p, .heading small, .tags, .status, .footer { display: none; }
+    .panel { position: static; grid-row: 3; width: 100%; max-height: none; }
+    .controls { gap: 6px; }
+  }
 }

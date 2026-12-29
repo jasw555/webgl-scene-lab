@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
 import { Box3, Group, Mesh, MeshStandardMaterial, Texture, Vector3, type Material } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { ActionButton, NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
+import { example } from "./meta";
 
 /** 此示例不缓存模型，每次退出都释放本次加载持有的几何、材质与纹理。 */
 function disposeModel(root: Group): void {
@@ -80,18 +82,27 @@ function ModelLoaderExample({ onReset }: ExamplePageProps): React.JSX.Element {
     void load();
     return (): void => { active = false; controller.abort(); if (loaded) disposeModel(loaded); };
   }, [revision]);
-  return <ExampleLayout id="model-loader" onReset={onReset} status={error ? "资源加载失败" : model ? "建筑模型已加载。" : "正在加载建筑模型…"} controls={<>
-    {error && <p role="alert">{error}</p>}
-    {!model && !error && <p role="status">模型加载中…</p>}
-    <NumberControl label="模型比例" value={scale} min={0.5} max={1.6} step={0.1} onChange={setScale} />
-    <NumberControl label="模型朝向" value={heading} min={0} max={360} step={1} unit="°" onChange={setHeading} />
-    <ToggleControl label="线框显示" checked={wireframe} onChange={setWireframe} />
-    <ActionButton onClick={(): void => { setModel(null); setError(""); setRevision((value: number): number => value + 1); }}>重新加载模型</ActionButton>
-  </>}><SceneCanvas camera={[7, 5, 8]} shadows>
-    {model && <ImportedModel object={model} scale={scale} heading={heading} wireframe={wireframe} />}
-    <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.1, 0]} receiveShadow><planeGeometry args={[16, 16]} /><meshStandardMaterial color="#162a3b" roughness={0.85} /></mesh>
-    <gridHelper args={[16, 16, "#25465d", "#1a3347"]} position={[0, -2.08, 0]} />
-  </SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[7, 5, 8]} shadows>
+        {model && <ImportedModel object={model} scale={scale} heading={heading} wireframe={wireframe} />}
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -2.1, 0]} receiveShadow><planeGeometry args={[16, 16]} /><meshStandardMaterial color="#162a3b" roughness={0.85} /></mesh>
+        <gridHelper args={[16, 16, "#25465d", "#1a3347"]} position={[0, -2.08, 0]} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status={error ? "资源加载失败" : model ? "建筑模型已加载。" : "正在加载建筑模型…"}>
+        <div className={layout.controls}>
+          {error && <p role="alert">{error}</p>}
+          {!model && !error && <p role="status">模型加载中…</p>}
+          <NumberControl label="模型比例" value={scale} min={0.5} max={1.6} step={0.1} onChange={setScale} />
+          <NumberControl label="模型朝向" value={heading} min={0} max={360} step={1} unit="°" onChange={setHeading} />
+          <ToggleControl label="线框显示" checked={wireframe} onChange={setWireframe} />
+          <ActionButton onClick={(): void => { setModel(null); setError(""); setRevision((value: number): number => value + 1); }}>重新加载模型</ActionButton>
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function ModelLoaderPage(): React.JSX.Element {

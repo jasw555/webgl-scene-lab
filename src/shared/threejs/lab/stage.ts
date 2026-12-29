@@ -19,7 +19,7 @@ export interface Stage {
   resize?(w: number, h: number): void;
   dispose?(): void;
   point?(sample: unknown): Point;
-  pickLamp?(ray: T.Raycaster, sample: unknown, click: boolean): boolean;
+  pick?(ray: T.Raycaster, sample: unknown, click: boolean): number | null;
 }
 interface StageContext extends Context {
   display: T.WebGLRenderer;
@@ -79,7 +79,7 @@ export function buildStage(ctx: Context, source: Source, options: StageOptions):
     },
     frame(_state: State, dt: number): void { stage.frame(s, data, dt, pose); },
     pick(ray: T.Raycaster, click: boolean): number | null {
-      return stage.pickLamp?.(ray, data, click) ? 0 : null;
+      return stage.pick?.(ray, data, click) ?? null;
     },
     resize(): void {
       pixels.value = ctx.canvas.height;

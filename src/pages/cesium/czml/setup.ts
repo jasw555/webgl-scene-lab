@@ -1,7 +1,7 @@
 import { ClockRange, CzmlDataSource, JulianDate } from "cesium";
 import type { Viewer } from "cesium";
 import { preserveDataClock } from "./dataClock";
-import { createCzmlSample, CZML_START, CZML_STOP } from "@/shared/cesium/dataSamples";
+import { createCzmlSample, CZML_START, CZML_STOP } from "./vehicle";
 import type { ExampleSession } from "@/shared/cesium/types";
 import { focusArea } from "@/shared/cesium/effects/camera";
 

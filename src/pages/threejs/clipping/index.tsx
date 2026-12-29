@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useThree } from "@react-three/fiber";
 import { DoubleSide, FrontSide, Plane, Vector3, type WebGLRenderer } from "three";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
+import { example } from "./meta";
 
 interface ClippedObjectsProps { position: number; axis: string; enabled: boolean; helper: boolean; doubleSided: boolean }
 
@@ -39,15 +41,24 @@ function ClippingExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [enabled, setEnabled] = useState(true);
   const [helper, setHelper] = useState(true);
   const [doubleSided, setDoubleSided] = useState(true);
-  return <ExampleLayout id="clipping" onReset={onReset} status="材质使用局部裁剪平面；切口开放，双面模式可观察内部表面。" controls={<>
-    <SelectControl label="裁剪方向" value={axis} options={[{ label: "X 轴", value: "x" }, { label: "Y 轴", value: "y" }, { label: "Z 轴", value: "z" }]} onChange={setAxis} />
-    <NumberControl label="平面位置" value={position} min={-3} max={3} step={0.05} onChange={setPosition} />
-    <ToggleControl label="启用剖切" checked={enabled} onChange={setEnabled} />
-    <ToggleControl label="显示平面辅助线" checked={helper} onChange={setHelper} />
-    <ToggleControl label="双面材质" checked={doubleSided} onChange={setDoubleSided} />
-  </>}><SceneCanvas camera={[6, 4, 7]}>
-    <ClippedObjects position={position} axis={axis} enabled={enabled} helper={helper} doubleSided={doubleSided} />
-  </SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[6, 4, 7]}>
+        <ClippedObjects position={position} axis={axis} enabled={enabled} helper={helper} doubleSided={doubleSided} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status="材质使用局部裁剪平面；切口开放，双面模式可观察内部表面。">
+        <div className={layout.controls}>
+          <SelectControl label="裁剪方向" value={axis} options={[{ label: "X 轴", value: "x" }, { label: "Y 轴", value: "y" }, { label: "Z 轴", value: "z" }]} onChange={setAxis} />
+          <NumberControl label="平面位置" value={position} min={-3} max={3} step={0.05} onChange={setPosition} />
+          <ToggleControl label="启用剖切" checked={enabled} onChange={setEnabled} />
+          <ToggleControl label="显示平面辅助线" checked={helper} onChange={setHelper} />
+          <ToggleControl label="双面材质" checked={doubleSided} onChange={setDoubleSided} />
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function ClippingPage(): React.JSX.Element {

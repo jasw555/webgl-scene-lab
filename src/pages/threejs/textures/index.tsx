@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { Html } from "@react-three/drei";
 import { CanvasTexture, LinearFilter, LinearMipmapLinearFilter, NearestFilter, RepeatWrapping, SRGBColorSpace } from "three";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
+import { example } from "./meta";
 
 /** 两种采样共用同一份绘制规则，差异只来自纹理过滤器，便于公平比较。 */
 function checkerTexture(nearest: boolean): CanvasTexture {
@@ -59,11 +61,22 @@ function TexturesExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [repeat, setRepeat] = useState(2);
   const [rotation, setRotation] = useState(0);
   const [cubes, setCubes] = useState(false);
-  return <ExampleLayout id="textures" onReset={onReset} status="本地 64 × 64 CanvasTexture；放大观察两种采样，橙边表示 UV 原点边界。" controls={<>
-    <NumberControl label="UV 重复次数" value={repeat} min={1} max={8} step={0.25} unit="×" onChange={setRepeat} />
-    <NumberControl label="纹理旋转" value={rotation} min={0} max={360} step={1} unit="°" onChange={setRotation} />
-    <ToggleControl label="映射到立方体" checked={cubes} onChange={setCubes} />
-  </>}><SceneCanvas camera={[0.5, 2, 8]}><TextureComparison repeat={repeat} rotation={rotation} cubes={cubes} /></SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[0.5, 2, 8]}>
+        <TextureComparison repeat={repeat} rotation={rotation} cubes={cubes} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status="本地 64 × 64 CanvasTexture；放大观察两种采样，橙边表示 UV 原点边界。">
+        <div className={layout.controls}>
+          <NumberControl label="UV 重复次数" value={repeat} min={1} max={8} step={0.25} unit="×" onChange={setRepeat} />
+          <NumberControl label="纹理旋转" value={rotation} min={0} max={360} step={1} unit="°" onChange={setRotation} />
+          <ToggleControl label="映射到立方体" checked={cubes} onChange={setCubes} />
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function TexturesPage(): React.JSX.Element {

@@ -1,7 +1,6 @@
 import { Color, ColorMaterialProperty, ConstantProperty, GeoJsonDataSource, Rectangle } from "cesium";
 import type { Viewer } from "cesium";
-import { classifySampleValue, createThematicCells, readSampleScore } from "@/shared/cesium/dataSamples";
-import type { ThematicCell } from "@/shared/cesium/dataSamples";
+import { classifySampleValue, createThematicCells, readSampleScore, type ThematicCell } from "./regions";
 import type { ExampleSession } from "@/shared/cesium/types";
 
 /**

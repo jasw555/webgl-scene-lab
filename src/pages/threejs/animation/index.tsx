@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame } from "@react-three/fiber";
 import { AnimationClip, AnimationMixer, NumberKeyframeTrack, VectorKeyframeTrack, type AnimationAction, type Group } from "three";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { ActionButton, NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
+import { example } from "./meta";
 
 interface AnimationRigProps { action: string; paused: boolean; speed: number; revision: number }
 
@@ -64,16 +66,25 @@ function AnimationExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState(1);
   const [revision, setRevision] = useState(0);
-  return <ExampleLayout id="animation" onReset={onReset} status={`AnimationMixer · ${action}关键帧 · ${paused ? "已暂停" : "播放中"}`} controls={<>
-    <SelectControl label="关键帧动作" value={action} options={["巡航", "挥手", "弹跳"].map((value: string) => ({ value, label: value }))} onChange={setAction} />
-    <NumberControl label="播放速度" value={speed} min={0.2} max={3} step={0.1} unit="×" onChange={setSpeed} />
-    <ToggleControl label="暂停动画" checked={paused} onChange={setPaused} />
-    <ActionButton onClick={(): void => { setRevision((value: number): number => value + 1); setPaused(false); }}>从头播放</ActionButton>
-  </>}><SceneCanvas camera={[6, 4, 7]} shadows>
-    <AnimationRig action={action} speed={speed} paused={paused} revision={revision} />
-    <mesh position={[0, -1.45, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[16, 16]} /><meshStandardMaterial color="#183044" /></mesh>
-    <gridHelper args={[16, 16, "#3c6075", "#284353"]} position={[0, -1.43, 0]} />
-  </SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[6, 4, 7]} shadows>
+        <AnimationRig action={action} speed={speed} paused={paused} revision={revision} />
+        <mesh position={[0, -1.45, 0]} rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[16, 16]} /><meshStandardMaterial color="#183044" /></mesh>
+        <gridHelper args={[16, 16, "#3c6075", "#284353"]} position={[0, -1.43, 0]} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status={`AnimationMixer · ${action}关键帧 · ${paused ? "已暂停" : "播放中"}`}>
+        <div className={layout.controls}>
+          <SelectControl label="关键帧动作" value={action} options={["巡航", "挥手", "弹跳"].map((value: string) => ({ value, label: value }))} onChange={setAction} />
+          <NumberControl label="播放速度" value={speed} min={0.2} max={3} step={0.1} unit="×" onChange={setSpeed} />
+          <ToggleControl label="暂停动画" checked={paused} onChange={setPaused} />
+          <ActionButton onClick={(): void => { setRevision((value: number): number => value + 1); setPaused(false); }}>从头播放</ActionButton>
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function AnimationPage(): React.JSX.Element {

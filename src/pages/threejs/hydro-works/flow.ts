@@ -7,7 +7,7 @@ export const profiles = [
   { label: "枯水", level: 139.1, gates: [8, 20, 8] },
   { label: "闭闸", level: 142.4, gates: [0, 0, 0] },
 ];
-export const keys = ["gate1", "gate2", "gate3"];
+export const keys = ["gate1", "gate2", "gate3"] as const;
 
 export function applyProfile(index: number, values: Record<string, number>): void {
   const profile = profiles[index];

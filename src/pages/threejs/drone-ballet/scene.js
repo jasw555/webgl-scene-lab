@@ -112,7 +112,7 @@ export function create(ctx) {
   ribbon.frustumCulled = false;
   return {
     point: at,
-    pickLamp(ray, m, commit) {
+    pick(ray, m, commit) {
       const v = new T.Vector3();
       let best = Infinity, index = -1;
       for (let i = 0; i < n; i++) {
@@ -124,9 +124,10 @@ export function create(ctx) {
         const d = ray.ray.distanceSqToPoint(v) / Math.max(.01, depth);
         if (d < best) { best = d; index = i; }
       }
-      if (best > (ctx.compact ? .00048 : .00012)) return false;
+      if (best > (ctx.compact ? .00048 : .00012)) return null;
       if (commit) lamp = index;
-      return true;
+      // 所有单灯共用一个追踪目标，灯号由当前场景维护。
+      return 0;
     },
     camera(s, m) {
       return orbit(

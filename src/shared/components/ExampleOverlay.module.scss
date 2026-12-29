@@ -135,11 +135,3 @@
 @container (height < 480px) {
   .heading p, .tags { display: none; }
 }
-@media (max-width: 878px) {
-  [data-example="multi-view"] {
-    .overlay { display: contents; }
-    .heading { grid-row: 1; }
-    .heading p, .heading small, .tags, .status { display: none; }
-    .panel { position: static; grid-row: 3; width: 100%; max-height: none; }
-  }
-}

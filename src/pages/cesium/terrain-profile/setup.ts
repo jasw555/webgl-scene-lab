@@ -1,14 +1,17 @@
-import { createElement } from "react";
 import { ArcType, Cartesian3, Cartographic, Color, EllipsoidGeodesic, type Entity, type Viewer } from "cesium";
 import { PROFILE_END, PROFILE_START, sampleDemoTerrain, terrainTransect, TERRAIN_SAMPLE_LEVEL } from "@/shared/cesium/terrainData";
 import type { ExampleSession, Reporter } from "@/shared/cesium/types";
 import { focusTerrain, configureTerrain, clear, marker } from "@/shared/cesium/effects/terrain";
-import { ProfileChart } from "./ProfileChart";
+import type { ExampleChart } from "./ProfileChart";
+
+interface ProfileSession extends ExampleSession {
+  chart?: ExampleChart;
+}
 
 const PROFILE_DISPLAY_OFFSET = 80;
 
 /** L12 固定级别采样可重现；图表保留原值，线条的显示抬高与深度失败样式不参与计算。 */
-export async function setup(viewer: Viewer, report: Reporter): Promise<ExampleSession> {
+export async function setup(viewer: Viewer, report: Reporter): Promise<ProfileSession> {
   const terrain = configureTerrain(viewer);
   let samples: Cartographic[];
   try { samples = await sampleDemoTerrain(terrain.provider, terrainTransect()); }
@@ -26,10 +29,10 @@ export async function setup(viewer: Viewer, report: Reporter): Promise<ExampleSe
   const heights = samples.map((sample: Cartographic): number => sample.height);
   report(`剖线长 ${(distance / 1000).toFixed(2)} km，高程 ${Math.min(...heights).toFixed(0)}–${Math.max(...heights).toFixed(0)} m。地图上的线抬高了 ${PROFILE_DISPLAY_OFFSET} m，图表显示 L${TERRAIN_SAMPLE_LEVEL} 采样高程。`);
   return {
-    overlay: createElement(ProfileChart, { chart: {
+    chart: {
       title: "地形高程剖面", xLabel: "距离 / km", yLabel: "高程 / m",
       points: samples.map((sample: Cartographic, index: number) => ({ x: distance * index / (samples.length - 1) / 1000, y: sample.height })),
-    } }),
+    },
     actions: [
       { label: "显示 / 隐藏采样点", run: (): void => { if (viewer.isDestroyed()) return; samplePoints.forEach((point: Entity): void => { point.show = !point.show; }); viewer.scene.requestRender(); } },
       { label: "重置视角", run: (): void => focusTerrain(viewer) },

@@ -1,6 +1,21 @@
-import { CesiumScene } from "@/shared/cesium/CesiumScene";
+import { CesiumCanvas } from "@/shared/cesium/CesiumCanvas";
+import { ActionButtons, CesiumReference, CesiumStatus } from "@/shared/cesium/CesiumControls";
+import { useCesiumViewer } from "@/shared/cesium/useCesiumViewer";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import { example } from "./meta";
 import { setup } from "./setup";
+import { ProfileChart } from "./ProfileChart";
 
 export default function TerrainProfilePage(): React.JSX.Element {
-  return <CesiumScene id="terrain-profile" setup={setup} />;
+  const viewer = useCesiumViewer(setup);
+  return (
+    <CesiumCanvas key={viewer.revision} name={example.name} viewer={viewer} onReset={viewer.reset}>
+      <ExampleOverlay engine="Cesium" {...example} status={viewer.message} onReset={viewer.reset}
+        reference={<CesiumReference />}>
+        <ActionButtons viewer={viewer} actions={viewer.session?.actions} />
+      </ExampleOverlay>
+      {viewer.session?.chart && !viewer.error && <ProfileChart chart={viewer.session.chart} />}
+      <CesiumStatus loading={viewer.loading} error={viewer.error} />
+    </CesiumCanvas>
+  );
 }

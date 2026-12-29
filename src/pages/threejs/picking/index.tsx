@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Edges, useCursor } from "@react-three/drei";
 import type { ThreeEvent } from "@react-three/fiber";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { Floor } from "@/shared/threejs/ScenePrimitives";
 import { ActionButton, SelectControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
+import { example } from "./meta";
 
 const PICK_OBJECTS = Array.from({ length: 9 }, (_, index: number) => ({ id: `object-${index + 1}`, name: `展品 ${String(index + 1).padStart(2, "0")}`, x: (index % 3 - 1) * 2.3, z: (Math.floor(index / 3) - 1) * 2.3, kind: index % 3, value: 12 + index * 7 }));
 
@@ -25,9 +27,22 @@ function PickObjects({ selected, onSelect }: { selected: string | null; onSelect
 function PickingExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [selected, setSelected] = useState<string | null>(null);
   const item = PICK_OBJECTS.find((object): boolean => object.id === selected);
-  return <ExampleLayout id="picking" onReset={onReset} status={item ? `${item.name}\n形状：${["盒体", "球体", "棱锥"][item.kind]}\n演示指标：${item.value}\n世界位置：(${item.x}, -0.45, ${item.z})` : "点击物体查看属性，也可以从下拉框选择。"} controls={<>
-    <SelectControl label="选择对象" value={selected ?? ""} options={[{ label: "未选择", value: "" }, ...PICK_OBJECTS.map((object) => ({ label: object.name, value: object.id }))]} onChange={(value: string): void => setSelected(value || null)} /><ActionButton onClick={(): void => setSelected(null)}>清空选择</ActionButton>
-  </>}><SceneCanvas shadows><PickObjects selected={selected} onSelect={setSelected} /><Floor /></SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas shadows>
+        <PickObjects selected={selected} onSelect={setSelected} />
+        <Floor />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status={item ? `${item.name}\n形状：${["盒体", "球体", "棱锥"][item.kind]}\n演示指标：${item.value}\n世界位置：(${item.x}, -0.45, ${item.z})` : "点击物体查看属性，也可以从下拉框选择。"}>
+        <div className={layout.controls}>
+          <SelectControl label="选择对象" value={selected ?? ""} options={[{ label: "未选择", value: "" }, ...PICK_OBJECTS.map((object) => ({ label: object.name, value: object.id }))]} onChange={(value: string): void => setSelected(value || null)} />
+          <ActionButton onClick={(): void => setSelected(null)}>清空选择</ActionButton>
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function PickingPage(): React.JSX.Element {

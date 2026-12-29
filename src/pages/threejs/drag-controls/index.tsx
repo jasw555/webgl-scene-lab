@@ -2,12 +2,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { type ThreeEvent, useThree } from "@react-three/fiber";
 import { Edges } from "@react-three/drei";
 import { Plane, Vector3 } from "three";
-import { ExampleLayout } from "@/shared/threejs/ExampleLayout";
+import { ExampleOverlay } from "@/shared/components/ExampleOverlay";
+import layout from "@/shared/threejs/ExampleLayout.module.scss";
 import { SceneCanvas } from "@/shared/threejs/SceneCanvas";
 import { NumberControl, SelectControl, ToggleControl } from "@/shared/threejs/ExampleControls";
 import { ResettableScene } from "@/shared/threejs/ResettableScene";
 import type { ExamplePageProps } from "@/shared/threejs/types";
-import { groundCoordinate } from "@/shared/threejs/interactionMath";
+import { groundCoordinate } from "./groundCoordinate";
+import { example } from "./meta";
 
 interface Position { x: number; z: number }
 interface ActiveDrag { index: number; pointerId: number; offset: Vector3; release: () => void; restoreControls: () => void }
@@ -61,7 +63,22 @@ function DragExample({ onReset }: ExamplePageProps): React.JSX.Element {
   const [positions, setPositions] = useState<Position[]>([{ x: -2, z: 0 }, { x: 0, z: 0 }, { x: 2, z: 0 }]);
   const [selected, setSelected] = useState(0), [snap, setSnap] = useState(true);
   const move = (index: number, value: Position): void => setPositions((previous) => previous.map((position, at) => at === index ? value : position));
-  return <ExampleLayout id="drag-controls" onReset={onReset} status={`物体 ${selected + 1} · X ${positions[selected].x.toFixed(2)} / Z ${positions[selected].z.toFixed(2)}。左键拖动物体，空白处旋转视角。`} controls={<><SelectControl label="选中物体" value={String(selected)} onChange={(value): void => setSelected(Number(value))} options={[0, 1, 2].map((value) => ({ value: String(value), label: `物体 ${value + 1}` }))} /><ToggleControl label="吸附到 0.5 米网格" checked={snap} onChange={setSnap} />{(["x", "z"] as const).map((axis) => <NumberControl key={axis} label={`${axis.toUpperCase()} 坐标`} value={positions[selected][axis]} min={-4} max={4} step={snap ? 0.5 : 0.1} onChange={(value): void => move(selected, { ...positions[selected], [axis]: value })} />)}</>}><SceneCanvas camera={[6, 7, 9]} shadows><DragScene positions={positions} selected={selected} snap={snap} onSelect={setSelected} onMove={move} /></SceneCanvas></ExampleLayout>;
+  return (
+    <section className={layout.container} data-example={example.id} aria-label={`Three.js ${example.name}示例`}>
+      <SceneCanvas camera={[6, 7, 9]} shadows>
+        <DragScene positions={positions} selected={selected} snap={snap} onSelect={setSelected} onMove={move} />
+      </SceneCanvas>
+      <ExampleOverlay engine="Three.js" {...example} onReset={onReset}
+        status={`物体 ${selected + 1} · X ${positions[selected].x.toFixed(2)} / Z ${positions[selected].z.toFixed(2)}。左键拖动物体，空白处旋转视角。`}>
+        <div className={layout.controls}>
+          <SelectControl label="选中物体" value={String(selected)} onChange={(value): void => setSelected(Number(value))} options={[0, 1, 2].map((value) => ({ value: String(value), label: `物体 ${value + 1}` }))} />
+          <ToggleControl label="吸附到 0.5 米网格" checked={snap} onChange={setSnap} />
+          {(["x", "z"] as const).map((axis) => <NumberControl key={axis} label={`${axis.toUpperCase()} 坐标`} value={positions[selected][axis]} min={-4} max={4} step={snap ? 0.5 : 0.1} onChange={(value): void => move(selected, { ...positions[selected], [axis]: value })} />)}
+        </div>
+      </ExampleOverlay>
+      <footer className={layout.footer}><i /> Three.js <span>·</span> 实时交互 <span>·</span> {example.name}</footer>
+    </section>
+  );
 }
 
 export default function DragControlsPage(): React.JSX.Element {

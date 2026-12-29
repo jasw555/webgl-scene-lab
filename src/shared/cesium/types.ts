@@ -1,5 +1,3 @@
-import type { ReactNode } from "react";
-
 export interface ExampleAction {
   label: string;
   run: () => void;
@@ -21,7 +19,6 @@ export interface ExampleSlider {
 export interface ExampleSession {
   actions?: ExampleAction[];
   sliders?: ExampleSlider[];
-  overlay?: ReactNode;
   dispose?: () => void;
 }
 

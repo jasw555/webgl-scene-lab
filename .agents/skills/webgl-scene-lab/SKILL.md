@@ -20,7 +20,9 @@ description: 在 webgl-scene-lab 项目中新增、改造或验收 Three.js 与 
 - 同类标题、对象选择、机位与播放控件沿用 src/shared/styles/_chrome.scss。主操作与当前机位用冰蓝实色，选中的开关按钮用冰蓝描边，普通参数面板沿用 src/shared/components/ExampleOverlay.tsx。能使用现成效果就直接使用，操作流程由各示例管理，不强制套用通用播放器。
 
 - 每个示例默认导出独立页面组件。在 `src/router/threejs.tsx` 或 `src/router/cesium.tsx` 写明具体路径，用 React.lazy 直接导入对应页面。由 `src/router/index.tsx` 统一组合路由并处理默认跳转和错误地址。保留历史根路径与联动参数。
-- 在 `src/shared/threejs/examples.ts` 或 `src/shared/cesium/examples.ts` 维护导航元数据。Three.js 需要整页重建场景时使用 ResettableScene。Cesium 页面从同目录的 setup.ts 引入场景，交由 `src/shared/cesium/CesiumScene.tsx` 管理 Viewer。同步核对 `tests/example-catalog.test.ts` 和 README。
+- 标题、分类、说明和标签就近维护在各示例的 `meta.ts`，只导出纯数据。在 `src/router/threejsCatalog.ts` 或 `src/router/cesiumCatalog.ts` 调整导航顺序。页面和共享代码均不读取导航目录。同步核对 `tests/example-catalog.test.ts` 和 README。
+- 页面自主组合画布、弹窗、对象列表、机位和播放控件。参数默认值和联动、时序、选中状态与专用样式留在本例。不要向公共组件传入整页配置，不在共享样式和通用工具中为单个示例设置分支。仅按稳定职责复用工具和组件。
+- Three.js 需要彻底重建场景时使用 ResettableScene。程序化场景可参考 `src/pages/threejs/skyport/`，用 useScene 驱动本例模型，连续状态保留在帧循环中。Cesium 页面使用同目录 setup.ts 配合 useCesiumViewer，按需组合 CesiumCanvas 和面板，重置时一并还原本页状态。
 - 优先查看 `src/shared/threejs/effects/` 与使用处。用 `createPartHighlight` 管理共享材质，`createCameraFocus` 插值位置和注视点，`createAnchorProjector` 将对象映射到画布 CSS 像素。需要时再用 `createExplodedView` 或 `createFlowPath`。设备拆解参考 `src/pages/threejs/wind-turbine/`，路径行驶和镜头接管参考 `src/pages/threejs/warehouse-agv/`。稳定效果独立导出，业务指令留在场景。
 - 将连续运动放进引擎帧循环，React 只同步离散状态。按秒推进，页面恢复时限制异常时间步长。运动、镜头、选择分别管理，手动操作能打断镜头。透明装饰与已隐藏对象不拦截拾取，区分点击、拖动和多指操作。
 - 镜头更新后再投影。弹窗按画布实际边界避让，检查背面、离屏和回到视野。为点选提供键盘入口，支持关闭、复位、窄屏和减少动态效果。按需渲染时记得让异步变化、控件和过渡触发下一帧。

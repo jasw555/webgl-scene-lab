@@ -1,7 +1,5 @@
 import { useMemo, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { CESIUM_EXAMPLES } from "@/shared/cesium/examples";
-import { THREE_EXAMPLES } from "@/shared/threejs/examples";
 import { getExampleEngine, type ExampleEngine } from "./navigation";
 import { Icon } from "../../Icon";
 import { FullscreenButton } from "../FullscreenButton";
@@ -16,22 +14,21 @@ interface NavigationExample {
   path: string;
 }
 
-const CESIUM_NAVIGATION: NavigationExample[] = CESIUM_EXAMPLES.map(
-  (example): NavigationExample => ({ ...example, path: `/cesium/${example.id}` }),
-);
+export type ExampleCatalog = Record<ExampleEngine, NavigationExample[]>;
 
 /** 目录保持纯元数据，搜索和引擎切换不会提前下载对应的 3D 引擎。 */
 export interface NavigationBarProps {
+  catalog: ExampleCatalog;
   collapsed: boolean;
   onToggle: () => void;
 }
 
-function NavigationBar({ collapsed, onToggle }: NavigationBarProps): React.JSX.Element {
+function NavigationBar({ catalog, collapsed, onToggle }: NavigationBarProps): React.JSX.Element {
   const location = useLocation();
   const engine = getExampleEngine(location.pathname);
   // 两个引擎分别保存查询，切换后可继续先前的检索，不把 Three.js 的关键词带入 Cesium。
   const [queries, setQueries] = useState<Record<ExampleEngine, string>>({ three: "", cesium: "" });
-  const examples = engine === "cesium" ? CESIUM_NAVIGATION : THREE_EXAMPLES;
+  const examples = catalog[engine];
   const query = queries[engine];
   const filtered = useMemo((): NavigationExample[] => {
     const search = query.trim().toLocaleLowerCase();
@@ -70,10 +67,10 @@ function NavigationBar({ collapsed, onToggle }: NavigationBarProps): React.JSX.E
       <div id="example-directory" className={styles.directory} hidden={collapsed}>
         <div className={styles.engines} role="group" aria-label="切换示例引擎">
           <Link to="/orbit-controls" className={engine === "three" ? styles.engineActive : ""} aria-current={engine === "three" ? "true" : undefined}>
-            Three.js <span>{THREE_EXAMPLES.length}</span>
+            Three.js <span>{catalog.three.length}</span>
           </Link>
           <Link to="/cesium/globe" className={engine === "cesium" ? styles.engineActive : ""} aria-current={engine === "cesium" ? "true" : undefined}>
-            Cesium <span>{CESIUM_EXAMPLES.length}</span>
+            Cesium <span>{catalog.cesium.length}</span>
           </Link>
         </div>
 
