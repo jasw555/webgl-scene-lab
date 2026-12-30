@@ -26,8 +26,8 @@ export function setup(viewer: Viewer, report: (message: string) => void): Exampl
   const labels = addCityLabels(viewer);
   viewChina(viewer);
   return { actions: [
-    { label: "暂停 / 继续", run: (): void => { if (disposed || viewer.isDestroyed()) return; clock.shouldAnimate = !clock.shouldAnimate; viewer.scene.requestRenderMode = clock.shouldAnimate ? false : original.render; viewer.scene.requestRender(); report(clock.shouldAnimate ? "演示航线正在回放。" : "回放已暂停。"); } },
-    { label: "跟随 / 总览", run: (): void => { if (disposed || viewer.isDestroyed()) return; viewer.trackedEntity = viewer.trackedEntity ? undefined : aircraft; if (!viewer.trackedEntity) viewChina(viewer); } },
+    { label: "暂停 / 继续", pressed: (): boolean => clock.shouldAnimate, run: (): void => { if (disposed || viewer.isDestroyed()) return; clock.shouldAnimate = !clock.shouldAnimate; viewer.scene.requestRenderMode = clock.shouldAnimate ? false : original.render; viewer.scene.requestRender(); report(clock.shouldAnimate ? "演示航线正在回放。" : "回放已暂停。"); } },
+    { label: "跟随 / 总览", pressed: (): boolean => !!viewer.trackedEntity, run: (): void => { if (disposed || viewer.isDestroyed()) return; viewer.trackedEntity = viewer.trackedEntity ? undefined : aircraft; if (!viewer.trackedEntity) viewChina(viewer); } },
     { label: "从头播放", run: (): void => { if (disposed || viewer.isDestroyed()) return; clock.currentTime = JulianDate.clone(start); clock.shouldAnimate = true; viewer.scene.requestRenderMode = false; } },
   ], sliders: [{ id: "speed", label: "回放速度", min: 0.2, max: 5, step: 0.2, value: 1, unit: "×", onChange: (value: number): void => { if (!disposed && !viewer.isDestroyed()) clock.multiplier = value; } }], dispose: (): void => {
     if (disposed) return;

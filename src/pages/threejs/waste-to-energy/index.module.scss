@@ -1,0 +1,13 @@
+@use "@/shared/styles/chrome" as chrome;
+
+[role="dialog"] .routes {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+
+  > button {
+    @include chrome.action;
+    flex: 1;
+    padding-inline: 5px;
+  }
+}

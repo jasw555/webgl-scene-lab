@@ -56,8 +56,8 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
   report("影像覆盖东经 113.8°–114.5°、北纬 30.2°–30.9°。白点标出四个角。");
   return {
     actions: [
-      { label: "显示 / 隐藏配准影像", run: (): void => { if (active()) { layer.show = !layer.show; viewer.scene.requestRender(); } } },
-      { label: "显示 / 隐藏角点", run: (): void => { if (active()) { for (const marker of markers) marker.show = !marker.show; viewer.scene.requestRender(); } } },
+      { label: "显示 / 隐藏配准影像", pressed: (): boolean => layer.show, run: (): void => { if (active()) { layer.show = !layer.show; viewer.scene.requestRender(); } } },
+      { label: "显示 / 隐藏角点", pressed: (): boolean => markers.every((marker: Entity): boolean => marker.show), run: (): void => { if (active()) { for (const marker of markers) marker.show = !marker.show; viewer.scene.requestRender(); } } },
       { label: "定位配准区域", run: focus },
     ],
     sliders: [

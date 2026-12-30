@@ -34,7 +34,7 @@ export async function setup(viewer: Viewer, report: Reporter): Promise<ProfileSe
       points: samples.map((sample: Cartographic, index: number) => ({ x: distance * index / (samples.length - 1) / 1000, y: sample.height })),
     },
     actions: [
-      { label: "显示 / 隐藏采样点", run: (): void => { if (viewer.isDestroyed()) return; samplePoints.forEach((point: Entity): void => { point.show = !point.show; }); viewer.scene.requestRender(); } },
+      { label: "显示 / 隐藏采样点", pressed: (): boolean => samplePoints.every((point: Entity): boolean => point.show), run: (): void => { if (viewer.isDestroyed()) return; samplePoints.forEach((point: Entity): void => { point.show = !point.show; }); viewer.scene.requestRender(); } },
       { label: "重置视角", run: (): void => focusTerrain(viewer) },
     ],
     dispose: (): void => { clear(viewer, entities); terrain.dispose(); },

@@ -54,21 +54,57 @@
   .viewer :global(.cesium-viewer-bottom) { max-width: calc(100% - 270px); }
 }
 .viewer :global(.cesium-credit-textContainer) { font-size: 10px; }
+// 署名弹窗由 Cesium 动态插入，保留其显隐和原始署名链接。
+.viewer :global(.cesium-credit-lightbox-overlay) {
+  @include chrome.theme;
+  z-index: 5;
+  background: #08193366;
+}
+.viewer :global(.cesium-credit-lightbox[role="dialog"]) {
+  @include chrome.panel(0);
+  min-height: 0;
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scene-track) transparent;
+  overflow-wrap: anywhere;
+  :global(.cesium-credit-lightbox-title) { padding-right: 56px; font-size: 16px; font-weight: 600; }
+  :global(.cesium-credit-lightbox-close) {
+    @include chrome.button;
+    @include chrome.dismiss;
+    top: 10px;
+    right: 10px;
+    font-size: 22px;
+    line-height: 1;
+  }
+  :global(.cesium-credit-text) { color: inherit; }
+  li a, li a:visited { color: var(--scene-accent); }
+}
+// 窄屏下 Cesium 会将上边距置零并铺满视口，短署名仍按内容高度居中显示。
+.viewer :global(.cesium-credit-lightbox.cesium-credit-lightbox-mobile) {
+  width: min(470px, 100% - 24px);
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
   &:empty { display: none; }
-  &:not(:empty) + .field { margin-top: 15px; }
+  &:not(:empty) + .field { margin-top: 16px; }
 }
+.actions button { flex: 1 1 auto; max-width: 100%; overflow-wrap: anywhere; }
 .actions button, .error button {
   @include chrome.button;
-  @include chrome.action;
+  &:not([aria-pressed="true"]) { @include chrome.action; }
+  &[aria-pressed="true"] { @include chrome.active; }
   font-size: 13px;
   white-space: normal;
 }
 .field { @include chrome.field; }
-.field + .field { margin-top: 14px; }
+.field + .field { margin-top: 16px; }
 .reference {
   display: inline-block;
   margin-top: 12px;
@@ -94,6 +130,7 @@
 .error {
   width: min(440px, 85%);
   h2 { font-size: 16px; margin-bottom: 12px; }
-  p { color: #edbbbb; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; user-select: text; max-height: 160px; overflow-y: auto; }
+  p { color: #9e2c24; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; user-select: text; max-height: 160px; overflow-y: auto; }
+  [data-theme="dark"] & p { color: #edbbbb; }
   button { margin-top: 16px; }
 }

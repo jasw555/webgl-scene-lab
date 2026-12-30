@@ -10,8 +10,8 @@ export function setup(viewer: Viewer, report: (message: string) => void): Exampl
   const original = { brightness: base.brightness, alpha: base.alpha };
   return {
     actions: [
-      { label: "本地自然地球", run: (): void => { if (disposed || viewer.isDestroyed()) return; if (online) online.show = false; viewer.scene.requestRender(); report("当前为 Natural Earth II 底图，适合查看大范围地貌。"); } },
-      { label: "OpenStreetMap", run: (): void => {
+      { label: "本地自然地球", pressed: (): boolean => !online?.show, run: (): void => { if (disposed || viewer.isDestroyed()) return; if (online) online.show = false; viewer.scene.requestRender(); report("当前为 Natural Earth II 底图，适合查看大范围地貌。"); } },
+      { label: "OpenStreetMap", pressed: (): boolean => online?.show === true, run: (): void => {
         if (disposed || viewer.isDestroyed()) return;
         if (online && onlineFailed) {
           // Cesium 会把失败瓦片记为 FAILED；show=false/true 不会清空该缓存。

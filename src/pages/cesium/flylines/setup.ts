@@ -198,7 +198,7 @@ export function setup(viewer: Viewer, report: (message: string) => void): Exampl
 
   return {
     actions: [
-      { label: "暂停 / 继续", run: (): void => { if (disposed || viewer.isDestroyed()) return; paused = !paused; previousFrame = performance.now(); scene.requestRender(); status(); } },
+      { label: "暂停 / 继续", pressed: (): boolean => !paused, run: (): void => { if (disposed || viewer.isDestroyed()) return; paused = !paused; previousFrame = performance.now(); scene.requestRender(); status(); } },
       { label: "重置视角", run: resetView },
     ],
     sliders: [

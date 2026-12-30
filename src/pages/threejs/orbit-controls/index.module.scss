@@ -29,79 +29,36 @@
 .overlay {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 28px;
+  padding: 20px 24px;
   pointer-events: none;
 }
 
-.introPanel {
-  @include chrome.panel(16px 18px);
-  display: flex;
-  flex-direction: column;
-  width: min(390px, 100%);
-  pointer-events: auto;
-
-  h1 {
-    @include chrome.title;
-    order: -1;
-  }
-}
-
-.eyebrow {
-  @include chrome.subtitle;
-}
-
-.description {
-  max-width: 330px;
-  margin: 9px 0 0;
-  color: var(--scene-muted);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 15px;
-
-  span {
-    padding: 5px 8px;
-    border: var(--scene-border);
-    border-radius: 6px;
-    color: var(--scene-text);
-    background: var(--scene-tint);
-    font-size: 11px;
-    line-height: 1;
-  }
-}
-
 .helpPanel {
-  @include chrome.panel(14px);
-  pointer-events: auto;
-  align-self: flex-end;
-  display: flex;
-  min-width: 228px;
-  flex-direction: column;
-  gap: 8px;
-
+  @include chrome.dock;
+  @include chrome.cluster(8px, 20px);
+  padding-left: 20px;
   p {
-    margin: 0;
     color: var(--scene-muted);
-    font-size: 11px;
-    line-height: 1.4;
+    font-size: 13px;
+    white-space: nowrap;
+    svg { margin-right: 8px; vertical-align: -4px; color: var(--scene-text); }
   }
+  p + p { padding-left: 20px; border-left: var(--scene-border); }
+}
+
+.touch { display: none; }
+@media (pointer: coarse) {
+  .touch { display: inline; }
+  .mouse { display: none; }
 }
 
 .resetButton {
   @include chrome.button;
-  @include chrome.action;
-  font-size: 12px;
-  margin-top: 4px;
-  span:first-child { font-size: 16px; }
+  @include chrome.active;
+  padding-inline: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  pointer-events: auto;
 }
 
 .canvasFallback {
@@ -117,49 +74,30 @@
   text-align: center;
 }
 
-@container (max-width: 720px) {
-  .overlay {
-    display: block;
-    padding: 16px;
-  }
+@container (width < 840px) {
+  .overlay { padding: 12px; }
+}
 
-  .introPanel {
-    width: min(390px, 100%);
-    padding: 16px 17px 15px;
-
-    h1 { font-size: 19px; }
-  }
-
+@container (width < 560px) {
   .helpPanel {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    left: 16px;
-    display: flex;
-    min-width: 0;
-    flex-direction: row;
-    align-items: center;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: calc(100% - 24px);
+    max-width: 420px;
     justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-
+    padding: 8px 8px 8px 12px;
+    gap: 4px;
     p {
-      display: none;
+      font-size: 12px;
+      text-align: center;
+      svg { display: block; margin: 0 auto 4px; }
     }
+    p + p { padding: 0; border: 0; }
   }
-
-  .resetButton {
-    width: 100%;
-    margin-top: 0;
-  }
+  .resetButton { padding-inline: 8px; min-height: 40px; font-size: 12px; gap: 4px; }
 }
 
-@container (height <= 620px) {
-  .tags { display: none; }
-  .introPanel { padding: 9px 12px; }
-}
-
-@container (height <= 380px) {
-  .description { display: none; }
-  .introPanel h1 { font-size: 18px; }
+@container (height < 380px) {
+  .helpPanel { bottom: 8px; padding-block: 4px; }
+  .helpPanel p svg { display: none; }
+  .resetButton { min-height: 32px; }
 }

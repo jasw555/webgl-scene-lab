@@ -61,7 +61,7 @@ export function setup(viewer: Viewer, report: Reporter): ExampleSession {
   resetView();
   return {
     actions: [
-      { label: "开启 / 关闭裁剪", run: (): void => { clipping.enabled = !clipping.enabled; refresh(); } },
+      { label: "开启 / 关闭裁剪", pressed: (): boolean => clipping.enabled, run: (): void => { clipping.enabled = !clipping.enabled; refresh(); } },
       { label: "重置视角", run: resetView },
     ],
     sliders: [{

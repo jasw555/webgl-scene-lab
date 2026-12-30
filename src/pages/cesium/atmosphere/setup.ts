@@ -22,9 +22,9 @@ export function setup(viewer: Viewer, report: Reporter): ExampleSession {
   globeView(viewer);
   report("拉远看昼夜分界和大气边缘，拉近看雾。时间为 UTC。");
   return { actions: [
-    { label: "大气开关", run: (): void => { if (disposed || viewer.isDestroyed()) return; globe.showGroundAtmosphere = !globe.showGroundAtmosphere; if (sky) sky.show = globe.showGroundAtmosphere; refresh(); } },
-    { label: "地球光照开关", run: (): void => { if (disposed || viewer.isDestroyed()) return; globe.enableLighting = !globe.enableLighting; refresh(); } },
-    { label: "雾开关", run: (): void => { if (disposed || viewer.isDestroyed()) return; scene.fog.enabled = !scene.fog.enabled; refresh(); } },
+    { label: "大气开关", pressed: (): boolean => globe.showGroundAtmosphere, run: (): void => { if (disposed || viewer.isDestroyed()) return; globe.showGroundAtmosphere = !globe.showGroundAtmosphere; if (sky) sky.show = globe.showGroundAtmosphere; refresh(); } },
+    { label: "地球光照开关", pressed: (): boolean => globe.enableLighting, run: (): void => { if (disposed || viewer.isDestroyed()) return; globe.enableLighting = !globe.enableLighting; refresh(); } },
+    { label: "雾开关", pressed: (): boolean => scene.fog.enabled, run: (): void => { if (disposed || viewer.isDestroyed()) return; scene.fog.enabled = !scene.fog.enabled; refresh(); } },
     { label: "近地雾景", run: (): void => focus(viewer, .2, Cartesian3.fromDegrees(114.3, 30.59), 95_000, -0.14) },
     { label: "全球视角", run: (): void => globeView(viewer) },
   ], sliders: [

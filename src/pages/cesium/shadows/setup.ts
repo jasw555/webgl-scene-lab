@@ -42,8 +42,8 @@ export function setup(viewer: Viewer, report: Reporter): ExampleSession {
   });
   setTime(); status(); focus(viewer, .25, district.center, 3100, -0.65);
   return { actions: [
-    { label: "播放 / 暂停日照", run: (): void => { if (disposed || viewer.isDestroyed()) return; running = !running; previous = performance.now(); status(); } },
-    { label: "阴影开关", run: (): void => { if (disposed || viewer.isDestroyed()) return; viewer.shadows = !viewer.shadows; scene.requestRender(); report(viewer.shadows ? "日照阴影已开启。" : "日照阴影已关闭。"); } },
+    { label: "播放 / 暂停日照", pressed: (): boolean => running, run: (): void => { if (disposed || viewer.isDestroyed()) return; running = !running; previous = performance.now(); status(); } },
+    { label: "阴影开关", pressed: (): boolean => viewer.shadows, run: (): void => { if (disposed || viewer.isDestroyed()) return; viewer.shadows = !viewer.shadows; scene.requestRender(); report(viewer.shadows ? "日照阴影已开启。" : "日照阴影已关闭。"); } },
     { label: "重置视角", run: (): void => focus(viewer, .25, district.center, 3100, -0.65) },
   ], sliders: [{ id: "sun-hour", label: "北京时间", min: 6, max: 18, step: 0.25, value: 9, unit: "h", onChange: (value: number): void => { hour = value; running = false; setTime(); status(); } }], dispose: (): void => {
     if (disposed) return; disposed = true; removeFrame();

@@ -25,9 +25,9 @@
 .slider { display: flex; align-items: center; }
 .stage .pin, .popup { @include chrome.panel; }
 .selection {
-  .object { color: var(--scene-accent); }
-  small { font-size: 12px; color: #cddcea; font-weight: 500; }
-  i { margin-left: 8px; color: #95aaba; }
+  .object { @include chrome.selected; }
+  small { font-size: 12px; font-weight: 500; }
+  i { margin-left: 8px; }
 }
 .stage .pin {
   position: absolute;
@@ -39,6 +39,7 @@
   border-color: var(--scene-selected-border);
   min-height: 31px;
   padding: 4px 9px;
+  @media (hover: hover) and (pointer: fine) { &:hover { background: var(--scene-hover); } }
   span { color: var(--scene-accent); }
   span:empty { display: none; }
   &::before, &::after { content: ""; position: absolute; left: calc(50% + var(--dx)); pointer-events: none; background: var(--scene-accent); }
@@ -56,9 +57,9 @@
   padding: 13px;
   border-color: var(--scene-selected-border);
   h2 { font-size: 16px; font-weight: 650; }
-  span { display: block; margin-top: 5px; font-size: 12px; color: #9fdefc; }
-  p { margin: 6px 0 0; font-size: 13px; color: #cbdbe7; }
-  .close { position: absolute; right: 2px; top: 4px; min-height: 32px; padding: 0 7px; }
+  span { display: block; margin-top: 5px; font-size: 12px; color: var(--scene-accent); }
+  p { margin: 6px 0 0; font-size: 13px; color: var(--scene-muted); }
+  .close { @include chrome.dismiss; }
   .action { margin-top: 10px; width: 100%; justify-content: space-between; }
 }
 .dock {
@@ -74,7 +75,7 @@
   gap: 19px;
   padding: 7px 13px;
   font-size: 12px;
-  color: #cedce5;
+  color: var(--scene-text);
   span::before { content: ""; display: inline-block; vertical-align: middle; width: 13px; height: 3px; margin-right: 6px; background: #39b6ff; }
   span:nth-child(2)::before { background: #ff8951; }
   span:nth-child(3)::before { background: #7efddb; }

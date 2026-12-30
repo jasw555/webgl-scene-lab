@@ -52,6 +52,7 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
       { label: '定位场景', run: focus },
       {
         label: '开关包围盒',
+        pressed: (): boolean => tileset.debugShowBoundingVolume,
         run: (): void => {
           if (disposed || viewer.isDestroyed()) return;
           tileset.debugShowBoundingVolume = !tileset.debugShowBoundingVolume;
@@ -61,6 +62,7 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
       },
       {
         label: '切换主题着色',
+        pressed: (): boolean => colored,
         run: (): void => {
           if (disposed || viewer.isDestroyed()) return;
           colored = !colored;

@@ -13,18 +13,15 @@
   [hidden] { display: none; }
   header { @include chrome.header; }
   footer {
-    @include chrome.panel(7px);
+    @include chrome.cluster(7px, 8px);
     position: absolute;
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
     width: max-content;
     max-width: calc(100% - 32px);
-    display: flex;
-    align-items: center;
-    gap: 8px;
   }
-  .play { @include chrome.active; }
+  .play { @include chrome.active; min-width: 36px; }
   .canvas::after {
     content: "";
     position: absolute;
@@ -45,7 +42,7 @@
 .heading { @include chrome.heading; white-space: nowrap; }
 .picker { @include chrome.picker; z-index: 2; }
 .list {
-  @include chrome.panel(6px);
+  @include chrome.menu($grid: false);
   position: absolute;
   top: calc(100% + 8px);
   left: 0;
@@ -53,10 +50,9 @@
   min-width: 176px;
   max-height: calc(100cqh - 168px);
   overflow: auto;
-  scrollbar-width: thin;
   display: grid;
   gap: 2px;
-  button { justify-content: flex-start; }
+  button { justify-content: flex-start; padding-inline: 12px; }
 }
 .views {
   @include chrome.views;
@@ -67,12 +63,11 @@
   display: flex;
   gap: 6px;
   padding-right: 12px;
-  border-right: 1px solid #caeafa38;
+  border-right: var(--scene-border);
   align-items: center;
   .option {
-    background: var(--scene-field);
-    border-color: var(--scene-stroke);
-    &[data-on="true"] { @include chrome.selected; }
+    @include chrome.action;
+    &[data-on="true"] { @include chrome.selected; span { color: inherit; } }
     span { font-size: 12px; color: var(--scene-muted); }
     i { font: 20px/1 sans-serif; }
   }
@@ -118,9 +113,9 @@
 .card {
   @include chrome.panel(16px);
   width: min(284px, 100cqw - 22px);
-  strong { color: var(--scene-accent); font-size: 16px; }
-  p { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #e4f1f6; }
-  button { position: absolute; right: 5px; top: 5px; }
+  strong { display: block; padding-right: 32px; color: var(--scene-accent); font-size: 16px; font-weight: 600; }
+  p { margin: 8px 0 0; font-size: 13px; line-height: 1.65; color: var(--scene-muted); text-wrap: pretty; }
+  > button { @include chrome.dismiss; }
 }
 @container lab (max-width: 1170px) {
   .views nav svg { display: none; }
@@ -140,6 +135,9 @@
   .timeline button { width: min(22px, 13.5%); }
   .settings {
     @include chrome.panel(9px);
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scene-track) transparent;
     position: absolute;
     bottom: calc(100% + 8px);
     left: 50%;
@@ -148,7 +146,7 @@
     max-height: calc(100cqh - 192px);
     overflow: auto;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
     &[data-expanded="false"] { display: none; }
     .range { width: auto; }

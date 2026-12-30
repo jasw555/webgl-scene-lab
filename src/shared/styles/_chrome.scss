@@ -1,17 +1,85 @@
-// 两个引擎共用的场景界面。设备材质、管线类别和告警采用各场景自身的颜色。
-@mixin theme {
-  --scene-accent: #64d9ff;
-  --scene-text: #f1f7ff;
-  --scene-muted: #aec1d5;
-  --scene-ink: #061927;
-  --scene-glass: #0d1b2df2;
-  --scene-field: #14293e;
-  --scene-stroke: #93bce042;
+// 面板、控件组和内部控件逐级减小圆角，图标键与开关保留原有轮廓。
+$panel-radius: 12px;
+$group-radius: 10px;
+$control-radius: 8px;
+$small-radius: 6px;
+
+// 材质、灯光和画布不读取 UI 色板。直接覆盖场景的文字需在深色背景上保持对比度。
+@mixin canvas-text {
+  --scene-text: #f2f6fc;
+  --scene-accent: #71d9ff;
+  --scene-muted: #afc0d3;
+  --scene-title-shadow: #071526a6;
+}
+
+@mixin palette {
+  color-scheme: light;
+  --scene-text: #172d50;
+  --scene-label: #2d4468;
+  --scene-muted: #435b7e;
+  --scene-accent: #115bac;
+  --scene-ink: #fff;
+  --scene-rim: #ffffffbd;
+  --scene-glint: #fff;
+  --scene-shade: #34497122;
+  --scene-inset: #ffffffa8;
+  --scene-field: #345da512;
+  --scene-stroke: #32558226;
   --scene-border: 1px solid var(--scene-stroke);
-  --scene-hover: #213d56;
-  --scene-tint: #50cfff24;
-  --scene-selected-border: #64d9ff70;
-  --scene-track: #415770;
+  --scene-hover: #e9f4ff;
+  --scene-tint: #e1f0ff;
+  --scene-selected-border: #3786dc61;
+  --scene-switch: #157fef;
+  --scene-track: #91a5c0;
+  --scene-contour: #7199d338;
+  --scene-title-shadow: transparent;
+
+  // 场景底图明暗变化比目录大，增加底色遮盖度，边缘反光和主按钮共用同一套样式。
+  --scene-glass:
+    radial-gradient(ellipse 58% 230% at 92% -156%, #b4d4ff26 71%, #ffffff75 83%, transparent 84%),
+    linear-gradient(122deg, #fffef9f7, #eff6ffeb 41%, #d6e8ffe3 78%, #fffcf4f5);
+  --scene-shadow:
+    inset 1px 1px 1px var(--scene-glint),
+    inset -1px -1px 2px var(--scene-rim),
+    inset 0 -3px 5px #5275ae12,
+    0 1px 2px var(--scene-shade),
+    0 6px 18px var(--scene-shade);
+  // 选中项在明暗两种底色上都使用浅色玻璃和深色文字。开关单独着色以衬托白色滑钮。
+  --scene-primary: linear-gradient(135deg, #deefff, #bcdeff 72%, #cce8ff);
+  --scene-primary-ink: #074b92;
+  --scene-primary-shadow:
+    inset 0 1px 0 #ffffffad,
+    inset 0 0 0 1px #3588d952,
+    0 1px 4px var(--scene-shade);
+
+  &[data-theme="dark"] {
+    color-scheme: dark;
+    --scene-text: #f3f7ff;
+    --scene-label: #dfeaff;
+    --scene-muted: #c0cee6;
+    --scene-accent: #afd7ff;
+    --scene-ink: #14213b;
+    --scene-rim: #ddeaff30;
+    --scene-glint: #d7eaff42;
+    --scene-shade: #020b2057;
+    --scene-glass:
+      radial-gradient(ellipse 58% 230% at 92% -156%, #77acff09 71%, #afd1ff20 83%, transparent 84%),
+      linear-gradient(122deg, #253653ee, #13213bee 41%, #223c65e8 78%, #20283ef0);
+    --scene-inset: #bed8ff18;
+    --scene-field: #040d2359;
+    --scene-stroke: #ccdeff2b;
+    --scene-hover: #354e71;
+    --scene-tint: #2a4d74;
+    --scene-selected-border: #91caff73;
+    --scene-primary: linear-gradient(135deg, #c0e4ff, #92caff 72%, #aad9ff);
+    --scene-primary-ink: #062e56;
+    --scene-switch: #288df4;
+    --scene-track: #637a9b;
+    --scene-contour: #a6caf936;
+  }
+}
+
+@mixin theme {
   color: var(--scene-text);
   font: 14px/1.4 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
   font-variant-numeric: tabular-nums;
@@ -19,13 +87,73 @@
   input[type="range"], input[type="checkbox"] { accent-color: var(--scene-accent); }
 }
 
+@mixin glass($surface: var(--scene-glass)) {
+  background: $surface;
+  border: 1px solid var(--scene-rim);
+  box-shadow: var(--scene-shadow);
+  backdrop-filter: blur(16px) saturate(1.2);
+}
+
 @mixin panel($padding: 4px) {
-  background: var(--scene-glass);
-  border: var(--scene-border);
-  box-shadow: 0 6px 22px #020b1838;
-  backdrop-filter: blur(14px);
+  @include glass;
+  color: var(--scene-text);
   padding: $padding;
-  border-radius: 12px;
+  border-radius: $panel-radius;
+}
+
+// 标准标题与独立参数面板使用同一套留白和角落纹理。
+@mixin overview {
+  @include panel(18px 22px 19px);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  h1 {
+    margin: 8px 0 0;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    top: -74px;
+    right: -100px;
+    width: 240px;
+    height: 240px;
+    background: repeating-radial-gradient(transparent 0 6px, var(--scene-contour) 6px 7px);
+    transform: skew(-26deg) rotate(-23deg);
+    mask-image: linear-gradient(220deg, #000 25%, transparent 70%);
+  }
+}
+
+@mixin description {
+  margin-top: 7px;
+  max-width: 24em;
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--scene-muted);
+  text-wrap: pretty;
+}
+
+@mixin tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  span {
+    padding: 4px 11px;
+    border-radius: $small-radius;
+    background: var(--scene-inset);
+    color: var(--scene-label);
+    font-size: 12px;
+    line-height: 16px;
+    overflow-wrap: anywhere;
+  }
 }
 
 @mixin title {
@@ -35,7 +163,7 @@
   line-height: 1.25;
   font-weight: 650;
   letter-spacing: .04em;
-  text-shadow: 0 1px 5px #071526a6;
+  text-shadow: 0 1px 5px var(--scene-title-shadow);
 }
 
 @mixin subtitle {
@@ -48,7 +176,7 @@
   line-height: 1.25;
   letter-spacing: .1em;
   font-weight: 600;
-  text-shadow: 0 1px 4px #061321;
+  text-shadow: 0 1px 4px var(--scene-title-shadow);
   &::before {
     content: "";
     width: 8px;
@@ -60,6 +188,8 @@
 }
 
 @mixin heading($responsive: false) {
+  @include canvas-text;
+  color: var(--scene-text);
   white-space: nowrap;
   h1 { @include title; }
   > small, > span { @include subtitle; }
@@ -79,19 +209,20 @@
 }
 
 @mixin button {
-  color: inherit;
+  color: var(--scene-text);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   border: 1px solid transparent;
-  border-radius: 8px;
+  border-radius: $control-radius;
+  &:where([aria-label]:has(> svg:only-child)) { border-radius: 20px; }
   min-height: 36px;
   background: transparent;
   padding: 0 9px;
   cursor: pointer;
   font: inherit;
-  font-weight: 550;
+  font-weight: 500;
   touch-action: manipulation;
   white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
@@ -104,10 +235,14 @@
 }
 
 @mixin active {
-  color: var(--scene-ink);
-  background: var(--scene-accent);
+  color: var(--scene-primary-ink);
+  background: var(--scene-primary);
   border-color: transparent;
-  &:hover:enabled { background: #91e5ff; }
+  box-shadow: var(--scene-primary-shadow);
+  @media (hover: hover) and (pointer: fine) {
+    &:hover:not(:disabled) { background: linear-gradient(#ffffff30, #ffffff30), var(--scene-primary); }
+  }
+  &:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 }
 
 @mixin cluster($padding: 4px, $gap: 4px) {
@@ -115,6 +250,7 @@
   display: flex;
   align-items: center;
   gap: $gap;
+  > button { border-radius: $control-radius; }
 }
 
 @mixin views {
@@ -137,11 +273,12 @@
   > button {
     @include panel(0 13px);
     min-height: 46px;
-    &:hover, &[aria-expanded="true"] {
+    > svg { color: var(--scene-accent); }
+    &:hover {
       color: var(--scene-accent);
-      background: var(--scene-hover);
       border-color: var(--scene-selected-border);
     }
+    &[aria-expanded="true"] { @include selected; }
   }
 }
 
@@ -155,8 +292,39 @@
 }
 
 @mixin action {
-  @include selected;
-  &:hover:enabled { background: var(--scene-hover); }
+  background: var(--scene-inset);
+  color: var(--scene-accent);
+  border-color: var(--scene-stroke);
+  box-shadow: inset 0 1px 1px var(--scene-rim), 0 1px 2px var(--scene-shade);
+  &:where(:hover:enabled) { background: var(--scene-hover); border-color: var(--scene-selected-border); }
+}
+
+// 由触发按钮展开的对象列表与网格共用选中态，行列布局留给各场景。
+@mixin menu($padding: 6px, $grid: true) {
+  @include panel($padding);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scene-track) transparent;
+  @if $grid {
+    button:where(:not(:hover, [aria-pressed="true"])) { background: var(--scene-inset); }
+  }
+  button[aria-pressed="true"] { @include active; }
+}
+
+@mixin dismiss($absolute: true) {
+  @include action;
+  @if $absolute {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+  }
+  width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--scene-muted);
+  svg { width: 16px; height: 16px; }
+  &:where(:hover:enabled) { color: var(--scene-accent); }
 }
 
 @mixin switch {
@@ -168,7 +336,8 @@
   border: 1px solid var(--scene-stroke);
   border-radius: 12px;
   background: var(--scene-track);
-  color: var(--scene-text);
+  box-shadow: inset 0 1px 3px #17203724;
+  color: #fff;
   cursor: pointer;
   margin: 0;
   &::after {
@@ -181,7 +350,7 @@
     border-radius: 50%;
     background: currentColor;
   }
-  &:checked { color: var(--scene-ink); background: var(--scene-accent); border-color: transparent; }
+  &:checked { background: var(--scene-switch); border-color: transparent; }
   &:checked::after { transform: translateX(14px); }
   @media (forced-colors: active) { appearance: auto; &::after { content: none; } }
 }
@@ -219,10 +388,10 @@
   display: block;
   font-size: 13px;
   font-weight: 500;
-  color: #d2e1ef;
+  color: var(--scene-label);
   > span { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  output { color: var(--scene-accent); font-weight: 600; }
-  input[type="range"] { @include range; width: 100%; display: block; margin: 5px 0 0; }
+  output { color: var(--scene-accent); font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  input[type="range"] { @include range; width: 100%; display: block; margin: 4px 0 0; }
 }
 
 // 以场景容器为准。窄屏靠底，横向短屏则给控制面板单独留一列。
@@ -244,9 +413,10 @@
   color: var(--scene-muted);
   font-size: 11px;
   line-height: 1.4;
-  padding: 6px 10px;
-  border-radius: 7px;
+  padding: 6px 12px;
+  border-radius: $small-radius;
   background: var(--scene-glass);
+  border: 1px solid var(--scene-rim);
   pointer-events: none;
   i { width: 6px; height: 6px; border-radius: 50%; background: var(--scene-accent); }
   @container (width < 610px) { left: 12px; bottom: 10px; }

@@ -34,9 +34,17 @@
   @include chrome.panel(22px);
   max-height: calc(100% - 48px); overflow: auto; overscroll-behavior: contain;
   scrollbar-width: thin; scrollbar-color: var(--scene-stroke) transparent;
-  > svg { display: block; width: 100%; margin: 17px 0; }
-  svg g[role="button"] { cursor: pointer; }
-  svg g[role="button"]:hover rect { fill: var(--scene-hover); }
+  > svg { --scene-hover: #273e55; display: block; width: 100%; margin: 17px 0; }
+  svg g[role="button"] {
+    cursor: pointer;
+    &:hover rect { fill: var(--scene-hover); }
+    &[aria-pressed="true"] {
+      rect { fill: var(--scene-tint); }
+      text { fill: var(--scene-text); }
+    }
+  }
+  // 保持路线原色，用暗边区分当前浅色房间的底图。
+  svg polyline { filter: drop-shadow(0 0 .04px #081321); }
 }
 .panelTitle {
   display: flex; align-items: center; justify-content: space-between;
@@ -48,8 +56,9 @@
   button {
     @include chrome.button;
     justify-content: space-between; gap: 5px; padding: 9px;
-    font-size: 12px; border-color: var(--scene-stroke);
-    &:where(:not(:hover, [aria-pressed="true"])) { background: var(--scene-tint); }
+    font-size: 12px;
+    &:where(:not(:hover, [aria-pressed="true"])) { background: var(--scene-inset); }
+    &[aria-pressed="true"] { @include chrome.active; small { color: inherit; } }
   }
   small { color: var(--scene-muted); font-size: 10px; white-space: nowrap; }
 }
@@ -59,8 +68,8 @@
   output { color: var(--scene-accent); font-variant-numeric: tabular-nums; }
   input { @include chrome.range; width: 100%; margin: 12px 0 0; }
 }
-.status { margin: 16px 0 0; min-height: 40px; padding: 12px; border: var(--scene-border); border-radius: 7px; background: var(--scene-tint); color: var(--scene-muted); font-size: 11px; line-height: 1.8; }
-.viewSwitch .stop { color: #ead19d; background: #443b2c; kbd { margin-left: 4px; font-size: 9px; opacity: .65; } }
+.status { margin: 16px 0 0; min-height: 40px; padding: 12px; border-radius: chrome.$control-radius; background: var(--scene-inset); box-shadow: inset 0 1px var(--scene-rim); color: var(--scene-muted); font-size: 12px; line-height: 1.65; }
+.viewSwitch .stop { @include chrome.action; kbd { margin-left: 4px; font-size: 9px; opacity: .75; } }
 .location {
   position: absolute; bottom: 30px; left: 32px; display: flex; align-items: center; gap: 12px; pointer-events: none;
   > i { width: 7px; height: 7px; border-radius: 50%; background: var(--scene-accent); box-shadow: 0 0 0 5px var(--scene-tint); }
@@ -76,6 +85,9 @@
   span { color: var(--scene-accent); }
   &:hover { border-color: var(--scene-accent); }
 }
+
+.container[data-mode="overview"] :is(.heading, .location, .hint) { @include chrome.canvas-text; }
+.location strong { color: var(--scene-text); }
 
 @container house-tour (min-width: 761px) and (height > 480px) {
   // 室内浅色墙面会经过文字背后，用局部底板维持提示的对比度。
@@ -95,6 +107,7 @@
 
 // 窄屏把导航移到底部，保留独立的可触控画布；附加设置可在面板内滚动查看。
 @container house-tour (max-width: 760px) or (height <= 480px) {
+  .heading, .location, .hint { @include chrome.canvas-text; }
   .viewport { inset: 116px 0 231px; }
   .heading { top: 16px; left: 18px; p { font-size: 9px; letter-spacing: .08em; } h1 { font-size: 19px; } > span { font-size: 11px; margin-top: 4px; } > div { display: none; } }
   .viewSwitch { top: 84px; left: 18px; padding: 2px; button { min-height: 30px; padding: 0 8px; font-size: 11px; } }

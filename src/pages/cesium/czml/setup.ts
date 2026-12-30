@@ -30,7 +30,7 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
   report(`已通过 CzmlDataSource 加载 ${source.entities.values.length} 条合成巡检轨迹；CZML 时钟周期为 120 秒。`);
   return {
     actions: [
-      { label: "暂停 / 继续", run: (): void => {
+      { label: "暂停 / 继续", pressed: (): boolean => viewer.clock.shouldAnimate, run: (): void => {
         if (!active()) return;
         viewer.clock.shouldAnimate = !viewer.clock.shouldAnimate;
         // 暂停后恢复按需渲染，避免静止轨迹仍持续占用 GPU；相机操作会自行请求下一帧。
@@ -38,7 +38,7 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
         viewer.scene.requestRender();
         report(viewer.clock.shouldAnimate ? "CZML 合成轨迹正在回放。" : "CZML 时钟已暂停，仍可拖动视角或跳转时间。");
       } },
-      { label: "跟随 / 总览", run: (): void => {
+      { label: "跟随 / 总览", pressed: (): boolean => !!viewer.trackedEntity, run: (): void => {
         if (!active()) return;
         viewer.trackedEntity = viewer.trackedEntity ? undefined : source.entities.getById("vehicle-0");
         if (!viewer.trackedEntity) focusArea(viewer);

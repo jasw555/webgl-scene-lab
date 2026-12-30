@@ -1,16 +1,12 @@
 import { useId, useState, type ReactNode } from "react";
 import { Icon } from "./Icon";
+import { ExampleHeading, type ExampleHeadingProps } from "./ExampleHeading";
 import styles from "./ExampleOverlay.module.scss";
 
 type OverlayPart = "overlay" | "heading" | "tags" | "panel" | "status";
 
-export interface ExampleOverlayProps {
+export interface ExampleOverlayProps extends ExampleHeadingProps {
   classNames?: Partial<Record<OverlayPart, string>>;
-  engine: string;
-  name: string;
-  category: string;
-  description: string;
-  tags: readonly string[];
   children: ReactNode;
   status?: string;
   reference?: ReactNode;
@@ -19,18 +15,13 @@ export interface ExampleOverlayProps {
 
 // 只承载标题、面板和折叠状态。按钮行为、数值和画布生命周期仍由示例管理。
 export function ExampleOverlay({
-  engine, name, category, description, tags, children, status, reference, onReset, classNames,
+  children, status, reference, onReset, classNames, ...heading
 }: ExampleOverlayProps): React.JSX.Element {
   const bodyId = useId();
   const [expanded, setExpanded] = useState(true);
   const part = (name: OverlayPart): string => [styles[name], classNames?.[name]].filter(Boolean).join(" ");
   return <div className={part("overlay")}>
-    <header className={part("heading")}>
-      <h1>{name}</h1>
-      <small>{engine}<i aria-hidden="true" />{category}</small>
-      <p>{description}</p>
-      <div className={part("tags")}>{tags.map((tag: string): React.JSX.Element => <span key={tag}>{tag}</span>)}</div>
-    </header>
+    <ExampleHeading {...heading} classNames={classNames} />
     <aside className={part("panel")} aria-label="示例控制面板">
       <div className={styles.bar}>
         <h2>
@@ -45,7 +36,7 @@ export function ExampleOverlay({
       </div>
       <div className={styles.body} id={bodyId} hidden={!expanded}>
         {children}
-        {status && <p className={part("status")} role="status">{status}</p>}
+        {status && <p className={part("status")} role="status"><Icon name="info" />{status}</p>}
         {reference}
       </div>
     </aside>

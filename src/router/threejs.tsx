@@ -21,6 +21,7 @@ export const threejsRoutes: RouteObject[] = [
   { path: "three/refinery", Component: lazy(() => import("@/pages/threejs/refinery")) },
   { path: "three/tomogram", Component: lazy(() => import("@/pages/threejs/tomogram")) },
   { path: "three/drone-ballet", Component: lazy(() => import("@/pages/threejs/drone-ballet")) },
+  { path: "three/waste-to-energy", Component: lazy(() => import("@/pages/threejs/waste-to-energy")) },
 
   // 基础场景
   { path: "orbit-controls", Component: lazy(() => import("@/pages/threejs/orbit-controls")) },
@@ -54,12 +55,15 @@ export const threejsRoutes: RouteObject[] = [
   { path: "shader", Component: lazy(() => import("@/pages/threejs/shader")) },
   { path: "three/reflector", Component: lazy(() => import("@/pages/threejs/reflector")) },
   { path: "three/multi-view", Component: lazy(() => import("@/pages/threejs/multi-view")) },
+  { path: "three/glass-ring", Component: lazy(() => import("@/pages/threejs/glass-ring")) },
 
   // 性能与物理
   { path: "instancing", Component: lazy(() => import("@/pages/threejs/instancing")) },
   { path: "physics", Component: lazy(() => import("@/pages/threejs/physics")) },
   { path: "three/lod", Component: lazy(() => import("@/pages/threejs/lod")) },
   { path: "three/instanced-picking", Component: lazy(() => import("@/pages/threejs/instanced-picking")) },
+  { path: "three/wind-tunnel", Component: lazy(() => import("@/pages/threejs/wind-tunnel")) },
+  { path: "three/lanyard", Component: lazy(() => import("@/pages/threejs/lanyard")) },
 
   // 地图与空间
   { path: "map", Component: lazy(() => import("@/pages/threejs/map")) },

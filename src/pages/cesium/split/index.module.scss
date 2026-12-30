@@ -20,7 +20,8 @@
     width: 32px;
     height: 32px;
     border-radius: 50%;
-    background: var(--scene-hover);
-    border: 1px solid var(--scene-accent);
+    background: var(--scene-accent);
+    color: var(--scene-ink);
+    border: 1px solid var(--scene-rim);
   }
 }

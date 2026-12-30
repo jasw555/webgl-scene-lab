@@ -1,0 +1,150 @@
+@use "@/shared/styles/chrome" as chrome;
+
+.bench {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  height: 100%;
+  padding: 20px 24px 22px;
+  background: radial-gradient(ellipse at center, #112f4d, #07111e 75%);
+}
+.top, .playback, .options, .scale {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.top { justify-content: space-between; align-items: flex-start; gap: 12px; }
+.legend { @include chrome.panel(6px); min-width: 222px; }
+.scale {
+  padding: 10px 8px 4px;
+  color: var(--scene-muted);
+  font-size: 12px;
+  gap: 8px;
+  i { height: 6px; flex: 1; border-radius: 3px; }
+}
+.options, .playback {
+  button {
+    @include chrome.button;
+    font-size: 13px;
+    flex: 1;
+    &[aria-pressed="true"] { @include chrome.active; }
+  }
+}
+.options i { width: 14px; height: 14px; border: 1.5px solid currentColor; }
+.cylinder { border-radius: 50%; }
+.pier { border-radius: 4px; }
+.options i.ellipse { width: 17px; height: 10px; border-radius: 50%; }
+
+.stage {
+  min-height: 0;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  margin-left: max(0px, calc(var(--scene-tools-inset, 0px) - 16px));
+}
+.tunnel {
+  position: relative;
+  width: min(100cqw, 236.36cqh);
+  aspect-ratio: 208 / 88;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #436181, 0 0 0 6px #122438, 0 22px 45px #02070f85;
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    inset: 0 1% auto;
+    height: 6px;
+    background: repeating-linear-gradient(to right, #dcfaff8a 0 1px, transparent 1px 2%);
+    pointer-events: none;
+  }
+  &::after { inset-block: auto 0; }
+  canvas { display: block; width: 100%; height: 100%; border-radius: inherit; aspect-ratio: inherit; }
+  button {
+    position: absolute;
+    transform: translate(-50%, 50%);
+    width: max(9%, 44px);
+    aspect-ratio: 1;
+    cursor: grab;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    padding: 0;
+    color: #eef8ff;
+    touch-action: none;
+    &:active { cursor: grabbing; }
+    &:focus-visible { outline-color: #fff; }
+    svg { width: clamp(14px, 2cqw, 28px); height: auto; }
+  }
+}
+.dock {
+  @include chrome.cluster(8px, 18px);
+  justify-self: center;
+  > label:first-of-type { width: clamp(120px, 18cqw, 232px); }
+  label { white-space: nowrap; }
+}
+.playback {
+  border-left: var(--scene-border);
+  padding-left: 10px;
+  button:first-child { @include chrome.active; }
+  button:last-child { @include chrome.action; }
+}
+@container (width < 840px) {
+  .bench { padding: 12px; gap: 12px; }
+  .dock { gap: 10px; padding: 6px; }
+  .options button, .playback button { padding: 0 6px; gap: 4px; }
+  .dock > label:first-of-type { width: 110px; }
+}
+@container (width < 700px) {
+  .dock {
+    width: min(100%, 448px);
+    display: grid;
+    grid-template-columns: auto 1fr;
+    .options { grid-row: 1; grid-column: 1 / -1; }
+    > label:first-of-type { width: 100%; grid-column: 1 / -1; }
+    .playback { justify-self: end; padding-left: 6px; }
+  }
+}
+@container (width < 530px) {
+  .top { display: grid; gap: 10px; }
+  .top > header { max-width: none; width: 100%; }
+  .legend { padding: 4px; }
+  .scale { padding-top: 5px; }
+  .stage { margin-left: 0; }
+}
+@container (height < 500px) {
+  .bench { gap: 10px; padding-block: 8px; }
+  .dock, .legend { padding: 4px; gap: 4px; }
+  .options button, .playback button { min-height: 30px; font-size: 12px; }
+  .scale { padding-block: 0; }
+}
+@container (width < 530px) and (height < 500px) {
+  .top { display: flex; align-items: center; }
+  .top > header { width: auto; padding-inline: 6px; white-space: nowrap; }
+  .legend { min-width: 0; width: 200px; }
+  .scale { font-size: 11px; padding-inline: 3px; }
+}
+@container (height < 320px) and (width >= 480px) {
+  .bench {
+    grid-template-columns: minmax(0, 1fr) 244px;
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    gap: 4px 12px;
+  }
+  .top { display: contents; }
+  .top > header { position: absolute; clip-path: inset(50%); }
+  .legend { grid-area: 2 / 2; width: 100%; }
+  .stage { grid-area: 1 / 1 / -1 / 2; }
+  .dock {
+    grid-area: 3 / 2;
+    display: grid;
+    width: 100%;
+    grid-template-columns: auto 1fr;
+    .options, > label:first-of-type { grid-column: 1 / -1; width: 100%; }
+    .playback { padding-left: 4px; }
+    label { font-size: 12px; gap: 5px; }
+  }
+  .options button, .playback button { padding-inline: 4px; gap: 3px; }
+  .dock > label:first-of-type { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+  .dock > label:first-of-type > span { gap: 5px; }
+  .dock > label:first-of-type input[type="range"] { margin: 0; }
+}

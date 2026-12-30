@@ -49,6 +49,8 @@ import { example as cameraTour } from "../pages/cesium/camera-tour/meta.ts";
 import { example as coordinates } from "../pages/cesium/coordinates/meta.ts";
 import { example as underground } from "../pages/cesium/underground/meta.ts";
 import { example as geojsonExport } from "../pages/cesium/geojson-export/meta.ts";
+import { example as windField } from "../pages/cesium/wind-field/meta.ts";
+import { example as railProgress } from "../pages/cesium/rail-progress/meta.ts";
 
 // 仅汇总导航顺序，场景代码由对应路由按需加载。
 export const CESIUM_EXAMPLES = [
@@ -61,7 +63,7 @@ export const CESIUM_EXAMPLES = [
   // 场景
   camera, sceneMode, picking, split,
   // 可视化
-  flylines, digitalTwin, flight, heatmap, bars, pulse,
+  flylines, digitalTwin, flight, heatmap, bars, pulse, windField,
   // 量测
   distance, area,
   // 分析
@@ -87,7 +89,7 @@ export const CESIUM_EXAMPLES = [
   // 场景
   cameraTour, coordinates,
   // 行业场景
-  underground,
+  underground, railProgress,
   // 编辑
   geojsonExport,
 ];

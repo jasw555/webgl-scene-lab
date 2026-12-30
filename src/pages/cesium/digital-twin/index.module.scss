@@ -1,14 +1,22 @@
 @use "@/shared/styles/chrome" as chrome;
 
-.cityOverview { position: absolute; left: 24px; bottom: 92px; width: min(420px, calc(100% - 48px)); padding: 16px 20px 12px; background: linear-gradient(115deg, #092332eb, #07131dd9); border: 1px solid #38708266; border-top: 2px solid #55d4e5aa; border-radius: 6px; pointer-events: none; }
-.cityCaption { color: #c6e6ed; font-size: 12px; letter-spacing: 1px; }
+.cityOverview {
+  @include chrome.panel(16px 20px 14px);
+  position: absolute;
+  left: 24px;
+  bottom: 92px;
+  width: min(420px, 100% - 48px);
+  pointer-events: none;
+}
+.cityCaption { font-size: 14px; font-weight: 600; }
 .cityOverview dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
-.cityOverview dt { color: #80a5b7; font-size: 10px; }
-.cityOverview dd { margin: 7px 0 0; font-size: 24px; color: #68dfeb; font-variant-numeric: tabular-nums; }
-.cityOverview dd small { margin-left: 5px; font-size: 9px; color: #6d9dab; }
-.cityAlert dd { color: #ffb86a; }
-.cityOverview p { display: flex; gap: 6px; align-items: center; color: #678b9c; font-size: 9px; margin-top: 14px; }
-.cityOverview i { height: 4px; width: 4px; border-radius: 50%; background: #4ddbea; margin-left: 8px; }
+.cityOverview dt { color: var(--scene-muted); font-size: 12px; }
+.cityOverview dd { margin: 4px 0 0; font-size: 24px; color: var(--scene-accent); font-weight: 600; }
+.cityOverview dd small { margin-left: 5px; font-size: 11px; color: var(--scene-muted); font-weight: 400; }
+.cityAlert dd { color: #aa4b07; }
+[data-theme="dark"] .cityAlert dd { color: #ffba64; }
+.cityOverview p { display: flex; gap: 6px; align-items: center; color: var(--scene-muted); font-size: 11px; margin-top: 14px; }
+.cityOverview i { height: 6px; width: 6px; border-radius: 50%; background: #4ddbea; margin-left: 8px; }
 .cityOverview i:first-child { margin-left: 0; }
 .cityOverview i:nth-child(2) { background: #ffb969; }
 .cityOverview i:nth-child(3) { background: #277c99; }
@@ -21,10 +29,11 @@
     padding: 9px 12px;
   }
   .cityOverview dl { gap: 6px; margin-top: 7px; }
+  .cityOverview dt { font-size: 10px; }
   .cityOverview dd { margin-top: 2px; font-size: 17px; }
   .cityOverview dd small { margin-left: 2px; }
   .cityOverview p { display: none; }
-  .cityCaption { font-size: 10px; }
+  .cityCaption { font-size: 12px; }
 }
 @include chrome.compact-side-controls {
   .cityOverview { left: 12px; bottom: 38px; width: min(254px, 52cqw - 32px); }

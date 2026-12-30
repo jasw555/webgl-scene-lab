@@ -29,8 +29,19 @@
   .side { top: calc(50% + 10px); left: calc(50% + 10px); }
 }
 
-@media (max-width: 1100px) {
-  .canvasWrapper { top: 176px; right: 258px; }
+// 只压缩标题和面板，给三个视口保留已有的绘制区域。
+@container (width >= 840px) {
+  .page .panel { width: 278px; }
+  .page .heading {
+    padding: 12px 16px;
+    h1 { margin-top: 4px; font-size: 23px; }
+    p { margin-top: 5px; line-height: 19px; }
+    .tags { margin-top: 9px; }
+  }
+}
+
+@container (width < 840px) {
+  .canvasWrapper { right: 258px; }
 }
 
 @media (max-width: 878px), (max-height: 480px) {
@@ -57,7 +68,7 @@
     grid-template-rows: auto minmax(0, 1fr);
     padding-left: max(12px, var(--scene-tools-inset, 0px));
     .canvasWrapper { grid-column: 1; }
-    .panel { grid-area: 1 / 2 / 3 / 3; }
+    .panel { grid-area: 1 / 2 / 3 / 3; align-self: start; max-height: 100%; }
   }
 }
 

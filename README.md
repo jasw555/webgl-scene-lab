@@ -1,6 +1,6 @@
 # WebGL 场景与特效库
 
-WebGL Scene Lab 收录 49 个 Three.js 示例和 51 个 CesiumJS 示例，用 React 和 TypeScript 编写。在左侧切换引擎，可以按分类浏览，也可以直接搜索示例名称。[在线演示](https://jasw555.github.io/webgl-scene-lab/)
+WebGL Scene Lab 收录 53 个 Three.js 示例和 53 个 CesiumJS 示例，用 React 和 TypeScript 编写。在左侧切换引擎，可以按分类浏览，也可以直接搜索示例名称。[在线演示](https://jasw555.github.io/webgl-scene-lab/)
 
 ## 本地运行
 
@@ -35,7 +35,13 @@ pnpm dev
 | [原油分馏塔](https://jasw555.github.io/webgl-scene-lab/#/three/refinery) | 剖开塔身观察气泡和介质流向，切换原油种类与进料量查看各段分馏过程。 |
 | [工业 CT](https://jasw555.github.io/webgl-scene-lab/#/three/tomogram) | 旋转剖切面、移动截面，查看工件内部结构并定位缺陷。 |
 | [无人机光影秀](https://jasw555.github.io/webgl-scene-lab/#/three/drone-ballet) | 观察机群在不同编队间平滑变换，开启航迹并跟随单灯查看飞行路径。 |
+| [垃圾焚烧发电工艺](https://jasw555.github.io/webgl-scene-lab/#/three/waste-to-energy) | 跟随抓斗投料，选中锅炉，分别追踪蒸汽发电与烟气净化路径。 |
+| [交互风洞](https://jasw555.github.io/webgl-scene-lab/#/three/wind-tunnel) | 拖动圆柱、桥墩或椭圆截面，调节来流速度，切换流速、压力和涡量着色。 |
+| [物理挂绳](https://jasw555.github.io/webgl-scene-lab/#/three/lanyard) | 拖动工牌再松手，观察绳节和卡片回摆，轻点卡面翻转。 |
+| [玻璃环与弹性方阵](https://jasw555.github.io/webgl-scene-lab/#/three/glass-ring) | 划过玻璃环与方块，调整色散和拨动力度，拖动环绕展台。 |
 | [海上风场](https://jasw555.github.io/webgl-scene-lab/#/cesium/offshore-wind) | 点选风机，查看连接升压站的海缆。进入机舱拆解部件后，可返回风场。 |
+| [台风与分层风场](https://jasw555.github.io/webgl-scene-lab/#/cesium/wind-field) | 切换近地面、850 hPa、500 hPa 风场，回放一天的台风演变，在地图上点选采样。 |
+| [轨交施工进度对比](https://jasw555.github.io/webgl-scene-lab/#/cesium/rail-progress) | 拖动施工日，查看立墩、架梁和铺轨过程，点选标段对比计划与实际进度。 |
 | [三维地图](https://jasw555.github.io/webgl-scene-lab/#/map) | 点击省份让它升起，再点城市标记查看设备数量。 |
 | [全局看房](https://jasw555.github.io/webgl-scene-lab/#/three/house-tour) | 在户型图上选一个房间，相机会绕开家具走过去。 |
 | [迁徙飞线](https://jasw555.github.io/webgl-scene-lab/#/cesium/flylines) | 从武汉出发的五条航线共用一组速度和尾长控件。 |
@@ -53,7 +59,7 @@ pnpm dev
 - [机房到芯片源码](src/pages/threejs/flux-core/) · [许可声明](public/licenses/flux-core.txt)
 - [机械臂工位源码](src/pages/threejs/assembly-hall/)
 - [涡扇发动机源码](src/pages/threejs/turbofan/) · [许可声明](public/licenses/turbofan.txt)
-- [三维场景控件样式](src/shared/styles/_chrome.scss) 统一标题、对象选择、视角和播放控件。墨蓝底上用冰蓝实色标识主操作和当前机位，用冰蓝描边标识已开启的选项。参数较多的页面使用[可折叠面板](src/shared/components/ExampleOverlay.tsx)。例如[国际机场](src/pages/threejs/skyport/index.tsx)在页面内处理航班、机位和时间轴联动，通过 [useScene](src/shared/threejs/lab/useScene.ts) 管理渲染循环和资源释放，通过 [model.ts](src/pages/threejs/skyport/model.ts) 创建可选对象。[场景与素材许可](public/licenses/industrial-scenes.txt)
+- [三维场景控件样式](src/shared/styles/_chrome.scss) 统一标题、对象选择、视角和播放控件。目录和场景面板共用亮暗两套玻璃样式。浅冰蓝底和深蓝文字标识主操作和当前机位，蓝色描边标识已开启的选项。参数较多的页面使用[可折叠面板](src/shared/components/ExampleOverlay.tsx)。例如[国际机场](src/pages/threejs/skyport/index.tsx)在页面内处理航班、机位和时间轴联动，通过 [useScene](src/shared/threejs/lab/useScene.ts) 管理渲染循环和资源释放，通过 [model.ts](src/pages/threejs/skyport/model.ts) 创建可选对象。[场景与素材许可](public/licenses/industrial-scenes.txt)
 - Cesium 页面在 `src/pages/cesium/`。页面直接引入本例的 `setup.ts`，用 [useCesiumViewer](src/shared/cesium/useCesiumViewer.ts) 管理 Viewer 的初始化、重置和销毁。每个页面自行组合画布、按钮、滑块和专用弹窗。[Cesium 效果用法](src/shared/cesium/effects/README.md) · [海上风场入口](src/pages/cesium/offshore-wind/index.tsx)
 - `public/` 保存地图、全景照片和建筑模型。重新生成示例 GLB 和 3D Tiles 入口可运行 `node scripts/generateCesiumAssets.mjs`。
 - `tests/` 包含示例目录、几何计算、交互和资源释放的测试。
@@ -61,6 +67,8 @@ pnpm dev
 ## 数据与量测
 
 默认地球使用随 Cesium 分发的 Natural Earth II 底图，可免 Token 浏览。OpenStreetMap、NASA GIBS 影像和 GeoSolutions WFS 在点击对应的加载按钮后联网。示例中的山地、城区和设备指标由本地数据生成。
+
+台风风场使用本地生成的时变矢量网格，轨交示例采用虚构线路和工期。交互风洞采用二维格子玻尔兹曼法，色标用于定性比较绕流。以上示例用于演示交互和渲染，不用于天气预报、施工验收或工程计算。
 
 距离沿 WGS84 椭球计算。面积是局部切平面上的投影面积，适合顶点跨度在 100 km 以内、边线无交叉的多边形。地形通视沿视线离散采样，两次采样之间的窄障碍可能漏过。
 

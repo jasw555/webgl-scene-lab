@@ -66,7 +66,7 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
   reset();
   return {
     actions: [
-      { label: "开始 / 暂停漫游", run: (): void => {
+      { label: "开始 / 暂停漫游", pressed: (): boolean => running, run: (): void => {
         if (!active()) return;
         running = !running;
         cancel();

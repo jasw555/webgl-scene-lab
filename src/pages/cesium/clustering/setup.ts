@@ -46,7 +46,7 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
   report("已载入 360 个站点。图钉数字是聚合的站点数，放大地图可展开。");
   return {
     actions: [
-      { label: "开启 / 关闭聚合", run: (): void => {
+      { label: "开启 / 关闭聚合", pressed: (): boolean => source.clustering.enabled, run: (): void => {
         if (!active()) return;
         source.clustering.enabled = !source.clustering.enabled;
         report(source.clustering.enabled ? "聚合已开启，图钉显示组内站点数。" : "聚合已关闭，显示全部 360 个站点。");

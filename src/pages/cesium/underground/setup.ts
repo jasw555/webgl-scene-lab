@@ -30,15 +30,19 @@ export function setup(viewer: Viewer, report: Reporter): ExampleSession {
     groups.push({ category, entities });
   }
   let disposed = false;
-  const filter = (category: "water" | "power" | "all"): void => {
+  let selected: "water" | "power" | "all" = "all";
+  const filter = (category: typeof selected): void => {
     if (disposed || viewer.isDestroyed()) return;
+    selected = category;
     groups.forEach((group): void => group.entities.forEach((entity: Entity): void => { entity.show = category === "all" || category === group.category; }));
     viewer.scene.requestRender();
     report(`${category === "all" ? "全部管线" : category === "water" ? "供水管线" : "电力管线"}。青色管线的标高为 −80 m，橙色为 −140 m。`);
   };
   filter("all"); focus(viewer, .2, position(0, 0, -80), 2300, -0.6);
   return { actions: [
-    { label: "全部管线", run: (): void => filter("all") }, { label: "供水管线", run: (): void => filter("water") }, { label: "电力管线", run: (): void => filter("power") },
+    { label: "全部管线", pressed: (): boolean => selected === "all", run: (): void => filter("all") },
+    { label: "供水管线", pressed: (): boolean => selected === "water", run: (): void => filter("water") },
+    { label: "电力管线", pressed: (): boolean => selected === "power", run: (): void => filter("power") },
     { label: "地下视角", run: (): void => focus(viewer, .2, position(0, 0, -110), 700, -0.08) },
     { label: "地上总览", run: (): void => focus(viewer, .2, center, 2300, -0.6) },
   ], sliders: [{ id: "ground-alpha", label: "地表不透明度", min: 0.05, max: 1, step: 0.05, value: 0.3, onChange: (value: number): void => { if (disposed || viewer.isDestroyed()) return; translucency.frontFaceAlpha = value; translucency.backFaceAlpha = value; viewer.scene.requestRender(); } }], dispose: (): void => {

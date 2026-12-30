@@ -11,8 +11,8 @@ export function HousePlan({ pose, path, activeRoom, onSelect }: HousePlanProps):
   };
   return <svg viewBox="-5.6 -4.5 11.2 9" role="group" aria-label="可点击的户型导航">
     <rect x={HOUSE_BOUNDS.minX} y={HOUSE_BOUNDS.minZ} width="10" height="8" rx="0.1" fill="#111e2a" />
-    {HOUSE_ROOMS.map((room) => <g key={room.id} role="button" tabIndex={0} aria-label={`前往${room.name}`} onClick={(): void => onSelect(room.position, room.id)} onKeyDown={(event): void => activate(event, room.position, room.id)}>
-      <rect x={room.bounds.minX} y={room.bounds.minZ} width={room.bounds.maxX - room.bounds.minX} height={room.bounds.maxZ - room.bounds.minZ} fill={activeRoom === room.id ? "#355950" : "#20313e"} stroke="#101d29" strokeWidth="0.06" />
+    {HOUSE_ROOMS.map((room) => <g key={room.id} role="button" tabIndex={0} aria-label={`前往${room.name}`} aria-pressed={activeRoom === room.id} onClick={(): void => onSelect(room.position, room.id)} onKeyDown={(event): void => activate(event, room.position, room.id)}>
+      <rect x={room.bounds.minX} y={room.bounds.minZ} width={room.bounds.maxX - room.bounds.minX} height={room.bounds.maxZ - room.bounds.minZ} fill="#20313e" stroke="#101d29" strokeWidth="0.06" />
       <text x={(room.bounds.minX + room.bounds.maxX) / 2} y={(room.bounds.minZ + room.bounds.maxZ) / 2 + 0.15} textAnchor="middle" fill="#b9d1d7" fontSize="0.4">{room.name}</text>
     </g>)}
     <g pointerEvents="none">

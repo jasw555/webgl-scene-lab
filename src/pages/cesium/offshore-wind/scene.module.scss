@@ -15,21 +15,22 @@
   }
   svg { width: 19px; height: 19px; stroke-width: 1.6; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
   header { @include chrome.header; z-index: 3; }
-  .tools, .links { display: flex; align-items: center; }
+  .links { display: flex; align-items: center; }
 }
 
 .title { @include chrome.heading; }
 .picker {
   @include chrome.picker;
-  > button { font-weight: 600; letter-spacing: .04em; span { color: var(--scene-muted); } }
+  > button { font-weight: 600; letter-spacing: .04em; }
+  > button:not([aria-expanded="true"]) span { color: var(--scene-muted); }
 }
 .tools {
-  @include chrome.panel;
-  margin-left: auto; gap: 2px; pointer-events: auto;
+  @include chrome.cluster(4px, 2px);
+  margin-left: auto; pointer-events: auto;
   button { padding: 0 10px; }
 }
 .list {
-  @include chrome.panel(8px);
+  @include chrome.menu(8px);
   position: absolute;
   left: 0;
   top: calc(100% + 10px);
@@ -37,13 +38,14 @@
   grid-template-columns: repeat(5, 42px);
   gap: 4px;
   pointer-events: auto;
-  button { background: #def5ff0f; }
+  button:not([aria-pressed="true"]) { @include chrome.action; }
 }
 .ui .leader { position: absolute; inset: 0; width: 100%; height: 100%; stroke: var(--scene-accent); stroke-width: 1; filter: drop-shadow(0 1px 2px #032232); }
 .markers {
   position: absolute;
   inset: 0;
-  button { @include chrome.panel(0 9px); position: absolute; top: 0; left: 0; font-size: 12px; min-height: 27px; border-radius: 5px; }
+  button { @include chrome.panel(0 9px); position: absolute; top: 0; left: 0; font-size: 12px; min-height: 27px; }
+  button[aria-pressed="true"] { @include chrome.active; }
 }
 .views {
   @include chrome.views;
@@ -52,7 +54,7 @@
   bottom: max(30px, env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
-  button { min-height: 42px; padding: 0 16px; color: #d4e8ef; letter-spacing: .015em; }
+  button { min-height: 42px; padding: 0 16px; color: var(--scene-text); letter-spacing: .015em; }
 }
 .card {
   @include chrome.panel(17px);
@@ -61,14 +63,14 @@
   left: var(--scene-tools-inset, 0px);
   width: 237px;
   box-sizing: border-box;
-  .close { position: absolute; top: 6px; right: 5px; color: #c6dfeb; }
+  .close { @include chrome.dismiss; }
   h2 { font-size: 19px; letter-spacing: .035em; }
   h2::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--scene-accent); border-radius: 50%; margin: 0 9px 3px 0; }
-  p { margin: 7px 0 15px; color: #d2e5ec; font-size: 13px; }
+  p { margin: 7px 0 15px; color: var(--scene-muted); font-size: 13px; }
   .links { gap: 7px; }
-  .links > * { flex: auto; font-size: 13px; background: #304552; }
+  .links > * { flex: auto; font-size: 13px; }
+  .links button { @include chrome.action; }
   .links a { @include chrome.active; }
-  .links > *:hover { filter: brightness(1.12); }
 }
 @container (max-width: 900px) {
   .views { bottom: max(36px, env(safe-area-inset-bottom)); }

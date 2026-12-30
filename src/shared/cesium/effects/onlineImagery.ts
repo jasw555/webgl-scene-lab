@@ -68,8 +68,8 @@ export function openImagery(viewer: Viewer, report: (message: string) => void, s
   report(`当前显示本地底图。点击“加载公开 ${protocol}”获取 NASA GIBS 影像。`);
   return {
     actions: [
-      { label: `加载公开 ${protocol}`, run: (): void => { void load(); } },
-      { label: "显示本地地球", run: (): void => {
+      { label: `加载公开 ${protocol}`, pressed: (): boolean => online?.show === true, run: (): void => { void load(); } },
+      { label: "显示本地地球", pressed: (): boolean => !online?.show, run: (): void => {
         if (!active()) return;
         requests.cancel();
         clearLayer();

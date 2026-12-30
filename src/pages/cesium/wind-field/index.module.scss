@@ -1,0 +1,131 @@
+@use "@/shared/styles/chrome" as chrome;
+
+.controls {
+  display: grid;
+  gap: 17px;
+  font-size: 13px;
+  color: var(--scene-label);
+  button { @include chrome.button; padding-inline: 6px; }
+}
+
+.layers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+  background: var(--scene-field);
+  border-radius: chrome.$group-radius;
+  button { min-height: 34px; padding-inline: 2px; }
+  button[aria-pressed="true"] { @include chrome.active; }
+}
+
+.time {
+  display: grid;
+  gap: 14px;
+  padding-inline: 3px;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  button { @include chrome.active; min-height: 42px; border-radius: 50%; }
+  label, input { min-width: 0; }
+  output { font-size: 16px; }
+}
+
+.tools {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 3px;
+  label { display: flex; gap: 12px; align-items: center; cursor: pointer; }
+  input { @include chrome.switch; }
+  button {
+    @include chrome.action;
+    padding-inline: 15px;
+    &::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, currentColor 2px, transparent 2.5px);
+      border: 1.5px solid currentColor;
+    }
+  }
+}
+
+.probe {
+  display: grid;
+  gap: 8px;
+  padding: 16px 15px 14px;
+  font-size: 12px;
+  background: var(--scene-inset);
+  border-radius: chrome.$control-radius;
+  box-shadow: inset 0 1px var(--scene-rim);
+  color: var(--scene-muted);
+  > div { display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+  span { display: inline-flex; align-items: center; gap: 6px; }
+  span:first-child {
+    font-weight: 600;
+    color: var(--scene-label);
+    &::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--scene-accent); box-shadow: 0 0 0 3px var(--scene-tint);
+    }
+  }
+  strong { font-size: 36px; line-height: 1.15; font-weight: 600; letter-spacing: -1px; color: var(--scene-accent); }
+  small { font-size: 14px; font-weight: 500; letter-spacing: 0; }
+  i {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(var(--scene-accent) 50%, var(--scene-track) 50%);
+    clip-path: polygon(50% 0, 70% 50%, 50% 100%, 30% 50%);
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin: -2px 5px 3px;
+  line-height: 1;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--scene-muted);
+  div { width: 100%; height: 6px; border-radius: 4px; margin-bottom: 7px; }
+}
+
+@container (width < 840px) or (height < 500px) {
+  .controls { gap: 10px; }
+  .probe {
+    padding: 10px;
+    gap: 4px;
+    strong { font-size: 25px; }
+    small { font-size: 12px; }
+    i { width: 16px; height: 16px; }
+  }
+  .legend { margin-block: 0; }
+  .layers { padding: 3px; button { font-size: 12px; min-height: 30px; } }
+  .time { grid-template-columns: 34px minmax(0, 1fr); gap: 8px; padding: 0; }
+  .time button { min-height: 34px; }
+  .time output { font-size: 13px; }
+  .tools { padding: 0; label { gap: 6px; } button { min-height: 32px; padding-inline: 9px; } }
+}
+
+@include chrome.bottom-controls {
+  .controls { gap: 6px; }
+  .tools button, .layers button { min-height: 28px; }
+  .probe { padding: 5px 10px; gap: 0; strong { font-size: 21px; } }
+  .legend div { margin-bottom: 4px; }
+}
+
+@container (320px <= width < 480px) or ((480px <= width < 610px) and (height >= 480px)) {
+  .controls { grid-template-columns: minmax(144px, 1.18fr) minmax(0, 1fr); column-gap: 8px; }
+  .layers { align-self: center; }
+  .layers button { font-size: clamp(11px, 3.1cqw, 12px); padding-inline: 0; }
+  .time { grid-template-columns: 30px minmax(0, 1fr); gap: 6px; }
+  .time button { min-height: 30px; }
+  .time label, .time output { font-size: clamp(11px, 3.1cqw, 12px); }
+  .tools, .probe, .legend { grid-column: 1 / -1; }
+}
+
+// 目录占去大半屏高时，先露出操作行，采样读数仍可在面板内滚动查看。
+@container (width < 480px) and (height < 550px) {
+  .layers, .time, .tools { order: -1; }
+}

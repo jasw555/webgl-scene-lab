@@ -38,8 +38,8 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
   report("已从内存 Blob 解析 KML：合成观测站、巡检线和作业面；无外部数据请求。");
   return {
     actions: [
-      { label: "显示 / 隐藏 KML", run: (): void => { if (active()) { source.show = !source.show; viewer.scene.requestRender(); } } },
-      { label: "显示 / 隐藏名称", run: (): void => {
+      { label: "显示 / 隐藏 KML", pressed: (): boolean => source.show, run: (): void => { if (active()) { source.show = !source.show; viewer.scene.requestRender(); } } },
+      { label: "显示 / 隐藏名称", pressed: (): boolean => labelsVisible, run: (): void => {
         if (!active()) return;
         labelsVisible = !labelsVisible;
         for (const entity of source.entities.values) if (entity.label) entity.label.show = new ConstantProperty(labelsVisible);

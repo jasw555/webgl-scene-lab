@@ -44,7 +44,7 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
   viewer.camera.setView({ destination: Rectangle.fromDegrees(109.7, 27.7, 114.1, 31) });
   return {
     actions: [
-      { label: "属性分级 / 统一颜色", run: (): void => { classified = !classified; update(); } },
+      { label: "属性分级 / 统一颜色", pressed: (): boolean => classified, run: (): void => { classified = !classified; update(); } },
       { label: "查看最高值分区", run: (): void => {
         if (!active()) return;
         let maximum = -Infinity;

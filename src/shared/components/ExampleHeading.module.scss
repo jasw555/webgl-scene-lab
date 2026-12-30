@@ -1,0 +1,53 @@
+@use "@/shared/styles/chrome" as chrome;
+
+.heading {
+  @include chrome.overview;
+  min-width: 0;
+  width: fit-content;
+  max-width: min(366px, 100%);
+  pointer-events: none;
+  small {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    color: var(--scene-accent);
+    svg { width: 16px; height: 16px; }
+    svg:last-child { width: 12px; height: 12px; transform: rotate(-90deg); color: var(--scene-muted); }
+  }
+  p { @include chrome.description; }
+}
+
+.tags { @include chrome.tags; }
+
+@container (width < 840px) {
+  .heading {
+    padding: 12px;
+    h1 { font-size: 20px; }
+    p { max-width: none; font-size: 12px; line-height: 18px; }
+  }
+  .tags { display: none; }
+}
+
+@include chrome.bottom-controls {
+  .heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding-block: 10px;
+    h1 { order: -1; margin: 0; font-size: 18px; }
+    small { font-size: 11px; gap: 4px; }
+    p { flex-basis: 100%; margin: 0; }
+  }
+}
+
+@container (height < 480px) {
+  .heading {
+    padding: 8px 12px;
+    h1 { margin: 0; font-size: 17px; }
+    p, small, .tags { display: none; }
+  }
+}

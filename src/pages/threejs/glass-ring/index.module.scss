@@ -1,0 +1,16 @@
+// 短屏保留整组拨动操作，避免震动按钮被面板折叠区域盖住。
+@container (width < 610px) {
+  .controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    > label:has(input[type="range"]) {
+      grid-column: 1 / -1;
+      display: grid;
+      align-items: center;
+      grid-template-columns: minmax(96px, 32%) minmax(0, 1fr);
+      gap: 8px;
+      > span { gap: 4px; }
+      input { margin: 0; }
+    }
+  }
+}

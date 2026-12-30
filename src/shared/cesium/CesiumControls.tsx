@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from "react";
+import { useReducer, useState, type ChangeEvent } from "react";
 import type { ExampleAction, ExampleSlider } from "./types";
 import styles from "./CesiumCanvas.module.scss";
 
@@ -13,9 +13,17 @@ export interface ActionButtonsProps {
 }
 
 export function ActionButtons({ viewer, actions }: ActionButtonsProps): React.JSX.Element {
+  // 有的操作只改变图层或播放状态，提示文案不会变化。点击后重新读取整组，兼顾复位和互斥选项。
+  const [, refresh] = useReducer((revision: number): number => revision + 1, 0);
+  function run(action: ExampleAction): void {
+    viewer.run(action.run);
+    if (actions?.some((item: ExampleAction): boolean => !!item.pressed)) refresh();
+  }
+
   return <div className={styles.actions}>
     {actions?.map((action: ExampleAction): React.JSX.Element => (
-      <button key={action.label} type="button" disabled={!!viewer.error} onClick={(): void => viewer.run(action.run)}>
+      <button key={action.label} type="button" aria-pressed={viewer.error ? undefined : action.pressed?.()}
+        disabled={!!viewer.error} onClick={(): void => run(action)}>
         {action.label}
       </button>
     ))}

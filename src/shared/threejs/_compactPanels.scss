@@ -1,10 +1,117 @@
+@use "../styles/chrome" as chrome;
+
+// 实例化、物理、后处理和着色器示例共用的标题、参数区与操作提示。
+@mixin panels {
+  .overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 20px 22px 20px 18px;
+    pointer-events: none;
+  }
+  .heroPanel {
+    @include chrome.overview;
+    pointer-events: auto;
+    width: min(366px, 100%);
+  }
+  .eyebrow, .panelKicker { @include chrome.subtitle; }
+  .eyebrow { margin: 0; font-size: 12px; }
+  .description { @include chrome.description; }
+  .tags { @include chrome.tags; }
+  .controlPanel {
+    @include chrome.panel(17px);
+    pointer-events: auto;
+    width: min(308px, 100%);
+    flex: none;
+    max-height: calc(100% - 52px);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scene-track) transparent;
+  }
+  .panelHeading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+    > div { display: flex; flex-direction: column; }
+    h2 { order: -1; margin: 0; font-size: 17px; font-weight: 600; }
+  }
+  .resetButton {
+    @include chrome.button;
+    @include chrome.action;
+    font-size: 12px;
+    padding-inline: 12px;
+  }
+  .settingRow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 10px;
+    padding: 9px 0;
+    &:last-child { padding-bottom: 0; }
+    span { display: flex; flex-direction: column; gap: 3px; }
+    b { color: var(--scene-label); font-size: 13px; font-weight: 600; }
+    small { color: var(--scene-muted); font-size: 11px; line-height: 1.45; }
+    output { align-self: center; color: var(--scene-accent); font-size: 14px; font-weight: 600; }
+    input { @include chrome.range; grid-column: 1 / -1; width: 100%; min-width: 0; margin: 0; }
+  }
+  .footerHint {
+    @include chrome.panel(9px 12px);
+    pointer-events: auto;
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--scene-muted);
+    font-size: 12px;
+  }
+  .statusDot {
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--scene-accent);
+    box-shadow: 0 0 0 3px var(--scene-tint);
+  }
+}
+
+@mixin metrics {
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 10px;
+    > div {
+      display: grid;
+      gap: 5px;
+      padding: 10px;
+      border-radius: chrome.$control-radius;
+      background: var(--scene-inset);
+      box-shadow: inset 0 1px var(--scene-rim);
+    }
+    span { color: var(--scene-muted); font-size: 11px; }
+    strong { color: var(--scene-accent); font-size: 16px; font-weight: 600; }
+  }
+  .tip { margin: 13px 0 0; color: var(--scene-muted); font-size: 11px; line-height: 1.6; }
+  @container (width >= 480px) and (height < 300px) {
+    .metrics > div { padding-inline: 5px; }
+    .metrics strong { font-size: 13px; }
+  }
+}
+
 // 同一布局的参数面板在横屏改到画布右侧，避免标题、控件和页脚挤在一起。
 @mixin compact-panels {
   @container (width <= 760px) {
     .overlay { display: block; padding: 16px; }
     .heroPanel { width: 100%; padding: 10px 12px; }
-    .heroPanel h1 { font-size: 19px; }
-    .description { margin-top: 4px; font-size: 11px; line-height: 1.35; }
+    .heroPanel h1 { font-size: 19px; margin-top: 3px; }
+    .description { max-width: none; margin-top: 4px; font-size: 11px; line-height: 1.35; }
     .tags { display: none; }
     .controlPanel {
       position: absolute;

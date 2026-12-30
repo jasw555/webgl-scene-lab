@@ -42,9 +42,9 @@ export function setup(viewer: Viewer, report: Reporter): ExampleSession {
   hint();
   return {
     actions: [
-      { label: "绘制点", run: (): void => setMode("point") },
-      { label: "绘制线", run: (): void => setMode("line") },
-      { label: "绘制面", run: (): void => setMode("polygon") },
+      { label: "绘制点", pressed: (): boolean => mode === "point", run: (): void => setMode("point") },
+      { label: "绘制线", pressed: (): boolean => mode === "line", run: (): void => setMode("line") },
+      { label: "绘制面", pressed: (): boolean => mode === "polygon", run: (): void => setMode("polygon") },
       { label: "完成图形", run: finish },
       { label: "撤销", run: (): void => {
         if (sketch.points.length > 0) { sketch.points.pop(); sketch.preview = undefined; sketch.refresh(); }

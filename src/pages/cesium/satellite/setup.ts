@@ -48,8 +48,8 @@ export function setup(viewer: Viewer, report: Reporter): ExampleSession {
   });
   update(); globeView(viewer); status();
   return { actions: [
-    { label: "暂停 / 继续", run: (): void => { if (disposed) return; running = !running; previous = performance.now(); report(running ? "演示轨道已继续。" : "卫星与地面投影已暂停。"); } },
-    { label: "跟随 / 全球", run: (): void => { if (disposed || viewer.isDestroyed()) return; following = !following; if (following) update(); else globeView(viewer); } },
+    { label: "暂停 / 继续", pressed: (): boolean => running, run: (): void => { if (disposed) return; running = !running; previous = performance.now(); report(running ? "演示轨道已继续。" : "卫星与地面投影已暂停。"); } },
+    { label: "跟随 / 全球", pressed: (): boolean => following, run: (): void => { if (disposed || viewer.isDestroyed()) return; following = !following; if (following) update(); else globeView(viewer); } },
     { label: "从头演示", run: (): void => { elapsed = 0; lastTrack = -Infinity; update(); } },
   ], sliders: [
     { id: "orbit-speed", label: "时间倍率", min: 20, max: 300, step: 10, value: 100, unit: "×", onChange: (value: number): void => { speed = value; status(); } },

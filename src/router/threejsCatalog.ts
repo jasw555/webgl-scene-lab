@@ -16,6 +16,10 @@ import { example as span } from "../pages/threejs/span/meta.ts";
 import { example as refinery } from "../pages/threejs/refinery/meta.ts";
 import { example as tomogram } from "../pages/threejs/tomogram/meta.ts";
 import { example as droneBallet } from "../pages/threejs/drone-ballet/meta.ts";
+import { example as wasteToEnergy } from "../pages/threejs/waste-to-energy/meta.ts";
+import { example as glassRing } from "../pages/threejs/glass-ring/meta.ts";
+import { example as windTunnel } from "../pages/threejs/wind-tunnel/meta.ts";
+import { example as lanyard } from "../pages/threejs/lanyard/meta.ts";
 import { example as orbitControls } from "../pages/threejs/orbit-controls/meta.ts";
 import { example as geometries } from "../pages/threejs/geometries/meta.ts";
 import { example as cameras } from "../pages/threejs/cameras/meta.ts";
@@ -53,7 +57,7 @@ export const THREE_EXAMPLES = [
   // 实战场景
   windTurbine, warehouseAgv, buildingFloors, solarPatrol, subterra, fluxCore, assemblyHall,
   turbofan, hydroWorks, tideport, strata, factory, heliostat, skyport, span, refinery, tomogram,
-  droneBallet,
+  droneBallet, wasteToEnergy,
   // 基础场景
   orbitControls, geometries, cameras,
   // 材质与光照
@@ -63,9 +67,9 @@ export const THREE_EXAMPLES = [
   // 交互与编辑
   picking, transform,
   // 特效与渲染
-  particles, clipping, renderTarget, postprocessing, shader,
+  particles, clipping, renderTarget, postprocessing, shader, glassRing,
   // 性能与物理
-  instancing, physics,
+  instancing, physics, windTunnel, lanyard,
   // 地图与空间
   map, panorama, vrHouse, houseTour,
   // 材质与光照

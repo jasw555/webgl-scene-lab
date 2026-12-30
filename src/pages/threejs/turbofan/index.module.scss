@@ -24,7 +24,7 @@
   @include chrome.dock;
   display: grid; gap: 8px; justify-items: center;
 }
-.popup, .sample, .stage .labels button, .probe { @include chrome.panel; }
+.popup, .stage .labels button, .probe { @include chrome.panel; }
 .controls { @include chrome.cluster(7px, 14px); font-size: 13px; }
 .modes, .sliders, .flags, .actions { display: flex; align-items: center; }
 .modes {
@@ -40,18 +40,22 @@
 }
 .flags { padding-left: 6px; border-left: var(--scene-border); button { padding: 0 8px; } }
 .sample {
-  padding: 7px; width: min(418px, 95cqw);
+  @include chrome.menu(7px);
+  width: min(418px, 95cqw);
   input { width: 84%; display: block; margin: 0 auto; }
-  div { display: grid; grid-template-columns: repeat(6,1fr); }
+  div { display: grid; grid-template-columns: repeat(6,1fr); gap: 3px; }
   button { padding: 0; font-size: 12px; min-height: 28px; }
 }
 .line, .labels { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
 .line { stroke: var(--scene-accent); stroke-width: 1.25; }
 .stage .labels button {
-  padding-inline: 9px; font-size: 12px; color: #e1f6ff; min-height: 30px; position: absolute; left: 0; top: 0;
+  padding-inline: 9px; font-size: 12px; min-height: 30px; position: absolute; left: 0; top: 0;
   translate: -50% -50%; pointer-events: auto; border-color: var(--scene-selected-border);
-  &:hover { background: var(--scene-hover); }
-  &::before, &::after { content: ""; position: absolute; left: 50%; background: var(--scene-accent); pointer-events: none; z-index: -1; }
+  @media (hover: hover) and (pointer: fine) { &:hover { background: var(--scene-hover); } }
+  &::before, &::after {
+    @include chrome.canvas-text;
+    content: ""; position: absolute; left: 50%; background: var(--scene-accent); pointer-events: none; z-index: -1;
+  }
   &::before { width: 1px; top: calc(50% + min(var(--stem), 15px)); height: calc(max(var(--stem), -1 * var(--stem)) - 15px); }
   &::after { top: calc(50% + var(--stem) - 3px); width: 6px; height: 6px; margin-left: -2.5px; border-radius: 50%; box-shadow: 0 0 8px var(--scene-accent); }
 }
@@ -61,13 +65,15 @@
   padding: 15px; width: 236px; border-color: var(--scene-selected-border);
   h2 { font-weight: 600; font-size: 16px; }
   small { display: inline; margin-left: 9px; color: var(--scene-accent); }
-  p { margin: 8px 0 13px; color: #c6d8e4; font-size: 13px; line-height: 1.66; }
-  .close { position: absolute; right: 4px; top: 6px; padding: 0 7px; }
+  p { margin: 8px 0 13px; color: var(--scene-muted); font-size: 13px; line-height: 1.66; }
+  .close { @include chrome.dismiss; }
 }
 .actions {
   gap: 5px;
-  button { border: var(--scene-border); font-size: 20px; min-width: 34px; min-height: 33px; }
-  button:nth-child(2) { flex: 1; color: var(--scene-accent); font-size: 13px; }
+  button { font-size: 20px; min-width: 34px; min-height: 33px; }
+  button[aria-pressed] { flex: 1; font-size: 13px; }
+  button:not([aria-pressed="true"]) { @include chrome.action; }
+  button[aria-pressed="true"] { @include chrome.active; }
 }
 @container engine (width < 940px) {
   .header { inset: 0 12px auto; padding-top: 10px; gap: 10px; nav button { padding-inline: 6px; font-size: 13px; } }

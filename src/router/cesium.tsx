@@ -40,6 +40,7 @@ export const cesiumRoutes: RouteObject[] = [
   { path: "cesium/pulse", Component: lazy(() => import("@/pages/cesium/pulse")) },
   { path: "cesium/clustering", Component: lazy(() => import("@/pages/cesium/clustering")) },
   { path: "cesium/thematic", Component: lazy(() => import("@/pages/cesium/thematic")) },
+  { path: "cesium/wind-field", Component: lazy(() => import("@/pages/cesium/wind-field")) },
 
   // 量测
   { path: "cesium/distance", Component: lazy(() => import("@/pages/cesium/distance")) },
@@ -80,4 +81,5 @@ export const cesiumRoutes: RouteObject[] = [
 
   // 行业场景
   { path: "cesium/underground", Component: lazy(() => import("@/pages/cesium/underground")) },
+  { path: "cesium/rail-progress", Component: lazy(() => import("@/pages/cesium/rail-progress")) },
 ];

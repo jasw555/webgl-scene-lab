@@ -89,7 +89,7 @@ function TurbofanExample({ onReset }: ExamplePageProps): React.JSX.Element {
       <p>{part.note}</p>
       <div className={styles.actions}>
         <button aria-label="上一个部件" onClick={(): void => pick(active - 1)}>‹</button>
-        <button onClick={(): void => send({ type: "only" })}><Icon name="isolate" />{s.only ? "显示全部" : "单独查看"}</button>
+        <button aria-pressed={s.only} onClick={(): void => send({ type: "only" })}><Icon name="isolate" />{s.only ? "显示全部" : "单独查看"}</button>
         <button aria-label="下一个部件" onClick={(): void => pick(active + 1)}>›</button>
       </div>
     </div>

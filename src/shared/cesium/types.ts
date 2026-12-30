@@ -1,5 +1,7 @@
 export interface ExampleAction {
   label: string;
+  /** 只读已有模式或开关状态，随场景状态通知刷新。一次性操作省略此项。 */
+  pressed?: () => boolean;
   run: () => void;
 }
 

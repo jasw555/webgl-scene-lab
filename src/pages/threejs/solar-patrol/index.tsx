@@ -97,7 +97,7 @@ function SolarPatrolExample({ onReset }: ExamplePageProps): React.JSX.Element {
         <button ref={picker} title="选择巡检对象" aria-label="选择巡检对象" aria-expanded={menu}
           onClick={(): void => { setRow(panel?.row ?? row); setMenu(!menu); }}><Icon name="parts" /><span>选择对象</span></button>
         {menu && <div className={styles.grid} role="group" aria-label="巡检对象">
-          <button onClick={(): void => select("aircraft")}>巡检机 UAV-07</button>
+          <button aria-pressed={selected === "aircraft"} onClick={(): void => select("aircraft")}>巡检机 UAV-07</button>
           <div>{rows.map((name: string, i: number) => <button key={name} aria-label={name + " 排"} aria-pressed={i === row}
             onClick={(): void => setRow(i)}>{name}</button>)}</div>
           <div>{panels.filter((p: Panel): boolean => p.row === row).map((p: Panel) =>

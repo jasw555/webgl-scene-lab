@@ -25,7 +25,7 @@ export async function setup(viewer: Viewer, report: Reporter): Promise<ExampleSe
     : "点和折线固定在椭球高程 3800 m。");
   focusTerrain(viewer); status();
   return { actions: [
-    { label: "切换贴地 / 固定高程", run: (): void => {
+    { label: "切换贴地 / 固定高程", pressed: (): boolean => clamped, run: (): void => {
       if (viewer.isDestroyed()) return;
       clamped = !clamped;
       if (line.polyline) line.polyline.clampToGround = new ConstantProperty(clamped);

@@ -19,12 +19,12 @@ const LEGACY_CESIUM_IDS = [
 function sorted(values: readonly string[]): string[] { return [...values].sort(); }
 
 test("双引擎目录数量正确且标识、最终路径唯一", (): void => {
-  assert.equal(THREE_EXAMPLES.length, 49);
-  assert.equal(CESIUM_EXAMPLES.length, 51);
-  assert.equal(new Set(THREE_EXAMPLES.map((example) => example.id)).size, 49);
-  assert.equal(new Set(CESIUM_EXAMPLES.map((example) => example.id)).size, 51);
+  assert.equal(THREE_EXAMPLES.length, 53);
+  assert.equal(CESIUM_EXAMPLES.length, 53);
+  assert.equal(new Set(THREE_EXAMPLES.map((example) => example.id)).size, 53);
+  assert.equal(new Set(CESIUM_EXAMPLES.map((example) => example.id)).size, 53);
   const paths = [...THREE_EXAMPLES.map((example) => example.path), ...CESIUM_EXAMPLES.map((example) => `/cesium/${example.id}`)];
-  assert.equal(new Set(paths).size, 100);
+  assert.equal(new Set(paths).size, 106);
   for (const example of [...THREE_EXAMPLES, ...CESIUM_EXAMPLES]) {
     assert.match(example.id, /^[a-z][a-z0-9-]*$/);
     assert.ok(example.name.trim() && example.description.trim() && example.category.trim());
@@ -83,7 +83,8 @@ function readPageRoutes(engine: string): Map<string, string> {
 test("两套显式路由与目录地址、独立懒加载页面一一对应", (): void => {
   const three = readPageRoutes("threejs");
   const cesium = readPageRoutes("cesium");
-  assert.equal(three.size + cesium.size, 100);
+  assert.equal(three.size, THREE_EXAMPLES.length);
+  assert.equal(cesium.size, CESIUM_EXAMPLES.length);
   for (const { id, path } of THREE_EXAMPLES) {
     assert.equal(three.get(path.slice(1)), `@/pages/threejs/${id}`, path);
   }
@@ -141,6 +142,7 @@ test("Three.js 保留八个根路径，其余示例按标识访问，实战场�
   const cases = [
     "wind-turbine", "warehouse-agv", "building-floors", "solar-patrol", "subterra", "flux-core", "assembly-hall", "turbofan",
     "hydro-works", "tideport", "strata", "factory", "heliostat", "skyport", "span", "refinery", "tomogram", "drone-ballet",
+    "waste-to-energy",
   ];
   assert.deepEqual(THREE_EXAMPLES.slice(0, cases.length).map((example) => example.id), cases);
   assert.deepEqual(THREE_EXAMPLES.filter((example) => example.category === "实战场景").map((example) => example.id), cases);
@@ -153,7 +155,7 @@ test("Cesium 数据、分析和海上风场示例均保留独立入口", (): voi
   assert.equal(new Set(assigned).size, 24);
   assert.ok(!assigned.includes("offshore-wind"));
   const added = CESIUM_EXAMPLES.filter((example) => !LEGACY_CESIUM_IDS.includes(example.id));
-  assert.deepEqual(sorted([...assigned, "offshore-wind"]), sorted(added.map((example) => example.id)));
+  assert.deepEqual(sorted([...assigned, "offshore-wind", "wind-field", "rail-progress"]), sorted(added.map((example) => example.id)));
   for (const id of assigned) assert.ok(!LEGACY_CESIUM_IDS.includes(id));
 });
 

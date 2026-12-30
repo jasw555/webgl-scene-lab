@@ -51,9 +51,9 @@ export async function setup(viewer: Viewer, report: (message: string) => void): 
   setMode("point");
   return {
     actions: [
-      { label: "编辑点", run: (): void => { if (active()) setMode("point"); } },
-      { label: "编辑线", run: (): void => { if (active()) setMode("line"); } },
-      { label: "编辑面", run: (): void => { if (active()) setMode("polygon"); } },
+      { label: "编辑点", pressed: (): boolean => mode === "point", run: (): void => { if (active()) setMode("point"); } },
+      { label: "编辑线", pressed: (): boolean => mode === "line", run: (): void => { if (active()) setMode("line"); } },
+      { label: "编辑面", pressed: (): boolean => mode === "polygon", run: (): void => { if (active()) setMode("polygon"); } },
       { label: "导出 GeoJSON", run: (): void => {
         if (!active()) return;
         const url = URL.createObjectURL(new Blob([JSON.stringify(exportGeoJsonDraft(draft), null, 2)], { type: "application/geo+json" }));

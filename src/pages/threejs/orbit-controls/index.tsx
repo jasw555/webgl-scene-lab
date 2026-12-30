@@ -1,6 +1,8 @@
 import { useCallback, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls as DreiOrbitControls } from "@react-three/drei";
+import { Icon } from "@/shared/components/Icon";
+import { ExampleHeading } from "@/shared/components/ExampleHeading";
 import { DEFAULT_CANVAS_DPR, DEFAULT_CANVAS_GL } from "@/shared/threejs/canvas";
 import {
   type IResettableControls,
@@ -9,6 +11,7 @@ import {
 import { configureRenderer } from "@/shared/threejs/renderer";
 import { createCanvasEvents } from "@/shared/threejs/createCanvasEvents";
 import styles from "./index.module.scss";
+import { example } from "./meta";
 
 type IOrbitControlsApi = IResettableControls;
 
@@ -86,33 +89,23 @@ function OrbitControls(): React.JSX.Element {
       </Canvas>
 
       <div className={styles.overlay}>
-        <div className={styles.introPanel}>
-          <p className={styles.eyebrow}>THREE.JS BASICS / 01</p>
-          <h1>OrbitControls</h1>
-          <p className={styles.description}>
-            一个立方体、一组灯光、一台透视相机，以及一个可以环绕观察的控制器。
-          </p>
-          <div className={styles.tags} aria-label="场景组成">
-            <span>Cube</span>
-            <span>Light</span>
-            <span>Camera</span>
-            <span>Controls</span>
-          </div>
-        </div>
+        <ExampleHeading engine="Three.js" name="OrbitControls" category={example.category}
+          description="围绕立方体旋转、缩放或平移镜头，观察各面的光照。"
+          tags={["Cube", "Light", "Camera", "Controls"]} />
 
-        <div className={styles.helpPanel}>
-          <p>拖拽：旋转镜头</p>
-          <p>滚轮 / 双指：缩放</p>
-          <p>右键 / 双指拖动：平移</p>
+        <aside className={styles.helpPanel} aria-label="镜头操作">
+          <p><Icon name="orbit" />拖动旋转</p>
+          <p><Icon name="zoom" /><span className={styles.mouse}>滚轮</span><span className={styles.touch}>双指</span>缩放</p>
+          <p><Icon name="move" /><span className={styles.mouse}>右键</span><span className={styles.touch}>双指</span>平移</p>
           <button
             type="button"
             className={styles.resetButton}
             onClick={handleReset}
           >
-            <span aria-hidden="true">↺</span>
-            <span>重置镜头</span>
+            <Icon name="reset" />
+            重置镜头
           </button>
-        </div>
+        </aside>
       </div>
     </section>
   );

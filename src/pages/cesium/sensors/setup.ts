@@ -49,7 +49,7 @@ export function setup(viewer: Viewer, report: Reporter): ExampleSession {
   });
   update(); status(); focus(viewer, .2, origin, 15_000, -0.62);
   return { actions: [
-    { label: "开始 / 停止扫描", run: (): void => { scanning = !scanning; previous = performance.now(); report(scanning ? "传感器正在绕方位角扫描。" : "方位扫描已停止。"); } },
+    { label: "开始 / 停止扫描", pressed: (): boolean => scanning, run: (): void => { scanning = !scanning; previous = performance.now(); report(scanning ? "传感器正在绕方位角扫描。" : "方位扫描已停止。"); } },
     { label: "重置视角", run: (): void => focus(viewer, .2, origin, 15_000, -0.62) },
   ], sliders: [
     { id: "sensor-heading", label: "方位角", min: 0, max: 360, step: 1, value: 40, unit: "°", onChange: (value: number): void => { heading = value; scanning = false; update(); status(); } },

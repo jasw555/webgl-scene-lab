@@ -12,7 +12,12 @@
   canvas { touch-action: none; }
   button { @include chrome.button; }
 }
-.loading { position: absolute; top: 49%; width: 100%; text-align: center; text-shadow: 0 1px 4px #071f39; }
+.loading {
+  @include chrome.panel(8px 14px);
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: max-content; max-width: 100%;
+  button { @include chrome.action; margin-left: 8px; }
+}
 .header { @include chrome.header; z-index: 3; }
 .heading {
   @include chrome.heading($responsive: true);
@@ -21,7 +26,17 @@
     position: absolute; inset: -44px -50px -74px -56px; z-index: -1; content: "";
     background: radial-gradient(ellipse at 42% 41%, #061725f0, transparent 74%);
   }
-  p { position: absolute; display: flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 12px; }
+  // 仓库日景和界面主题可独立切换，画布上的文字跟随场景明暗。
+  .stage[data-day="true"] & {
+    --scene-text: #172d50;
+    --scene-accent: #1d50ac;
+    --scene-title-shadow: #fff;
+    &::before { background: radial-gradient(ellipse at 42% 41%, #eff7ffed, transparent 74%); }
+  }
+  p {
+    position: absolute; display: flex; gap: 8px; align-items: center; margin-top: 6px;
+    font-size: 12px; text-shadow: 0 1px 4px var(--scene-title-shadow);
+  }
   p::before { content: ""; width: 6px; height: 6px; background: #f9b15b; border-radius: 50%; }
   p[data-active="true"]::before { background: var(--scene-accent); box-shadow: 0 0 8px color-mix(in srgb, var(--scene-accent) 44%, transparent); }
 }
@@ -32,7 +47,7 @@
   .camera[aria-pressed="true"] { @include chrome.active; }
 }
 .views, .dock {
-  i { width: 1px; height: 19px; margin: 0 6px; background: #caeafa47; }
+  i { width: 1px; height: 19px; margin: 0 6px; background: var(--scene-stroke); }
 }
 .dock {
   @include chrome.dock;
@@ -40,13 +55,13 @@
   z-index: 2;
   .primary { @include chrome.active; padding: 0 14px; }
   .transfer { @include chrome.action; }
-  b { position: relative; width: 26px; height: 15px; border-radius: 12px; background: #718498; }
+  b { position: relative; width: 26px; height: 15px; border-radius: 12px; background: var(--scene-track); box-shadow: inset 0 1px 3px #17203724; }
   b::after { content: ""; position: absolute; top: 3px; left: 3px; width: 9px; height: 9px; border-radius: 50%; background: white; }
-  [aria-checked="true"] b { background: var(--scene-accent); }
-  [aria-checked="true"] b::after { transform: translateX(11px); background: var(--scene-ink); }
+  [aria-checked="true"] b { background: var(--scene-switch); }
+  [aria-checked="true"] b::after { transform: translateX(11px); }
 }
 .devices {
-  @include chrome.panel(8px);
+  @include chrome.menu(8px);
   position: absolute; top: calc(100% + 8px); left: 0;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
   button { font-size: 13px; }
@@ -62,10 +77,10 @@
     border: 1px solid white; background: var(--scene-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--scene-accent) 27%, transparent); border-radius: 50%;
   }
   button {
+    @include chrome.panel(0 9px);
     position: absolute; bottom: 33px; transform: translateX(-50%); min-height: 30px;
-    border: 1px solid #579bbc9c; color: inherit; background: var(--scene-glass);
     font-size: 12px; letter-spacing: .5px; pointer-events: auto;
-    &:hover { background: var(--scene-hover); }
+    @media (hover: hover) and (pointer: fine) { &:hover { background: var(--scene-hover); } }
   }
   [data-site="agv"] button { @include chrome.active; font-weight: 700; }
 }
@@ -73,8 +88,8 @@
   top: 0; left: 0; width: 242px; visibility: hidden;
   h2 { color: var(--scene-accent); font-size: 17px; font-weight: 550; }
   p { margin: 9px 0 12px; color: var(--scene-muted); font-size: 13px; line-height: 1.72; }
-  .close { position: absolute; top: 7px; right: 7px; }
-  button:not(.close) { border: var(--scene-border); color: inherit; font-size: 12px; }
+  .close { @include chrome.dismiss; }
+  button:not(.close) { @include chrome.action; font-size: 12px; }
 }
 @container warehouse (width < 790px) {
   .header { inset: 10px 12px auto; gap: 10px; }
@@ -85,7 +100,7 @@
 @container warehouse (width < 560px) {
   .header { inset: 7px 7px auto; gap: 5px; }
   .dock span { display: none; }
-  .picker > button { min-height: 34px; padding: 0 6px; }
+  .picker > button { min-height: 40px; min-width: 40px; padding: 0 6px; }
   .views {
     padding: 2px; gap: 0; button { min-height: 34px; padding: 0 6px; }
     i { margin: 0 2px; }
@@ -103,6 +118,9 @@
   .header { top: 5px; }
   .dock { bottom: 5px; }
   .card { padding: 10px; p { line-height: 1.4; margin: 4px 0; } }
+}
+@container warehouse (height < 240px) {
+  .devices { padding: 4px; button { min-height: 28px; } }
 }
 @container warehouse (width < 355px) {
   .views button { padding-inline: 4px; }

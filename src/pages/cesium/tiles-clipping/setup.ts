@@ -35,8 +35,8 @@ export async function setup(viewer: Viewer, report: Reporter): Promise<ExampleSe
   const removeError = tileset.tileFailed.addEventListener((error: { message: string }): void => { if (!disposed && !viewer.isDestroyed()) report(`本地模型内容加载失败：${error.message}`); });
   refresh(); reset();
   return { actions: [
-    { label: "裁剪开关", run: (): void => { if (disposed || viewer.isDestroyed()) return; collection.enabled = !collection.enabled; plane.show = collection.enabled; refresh(); } },
-    { label: "显示 / 隐藏平面", run: (): void => { if (disposed || viewer.isDestroyed()) return; plane.show = !plane.show; viewer.scene.requestRender(); } },
+    { label: "裁剪开关", pressed: (): boolean => collection.enabled, run: (): void => { if (disposed || viewer.isDestroyed()) return; collection.enabled = !collection.enabled; plane.show = collection.enabled; refresh(); } },
+    { label: "显示 / 隐藏平面", pressed: (): boolean => plane.show, run: (): void => { if (disposed || viewer.isDestroyed()) return; plane.show = !plane.show; viewer.scene.requestRender(); } },
     { label: "重置视角", run: reset },
   ], sliders: [
     { id: "tile-clip-offset", label: "平面偏移", min: -100, max: 140, step: 1, value: 55, unit: "m", onChange: (value: number): void => { offset = value; refresh(); } },

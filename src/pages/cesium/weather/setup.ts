@@ -61,8 +61,8 @@ export function setup(viewer: Viewer, report: Reporter): ExampleSession {
   focus(viewer, .25, district.center, 2800, -0.45); status();
   return { actions: [
     { label: "切换雨 / 雪", run: (): void => { if (disposed || viewer.isDestroyed()) return; snow = !snow; scene.requestRender(); status(); } },
-    { label: "暂停 / 继续", run: (): void => { if (disposed || viewer.isDestroyed()) return; running = !running; previous = performance.now(); status(); } },
-    { label: "效果开关", run: (): void => { if (disposed || viewer.isDestroyed()) return; stage.enabled = !stage.enabled; scene.requestRender(); report(stage.enabled ? "雨雪效果已开启。" : "雨雪效果已关闭，当前显示原始场景。"); } },
+    { label: "暂停 / 继续", pressed: (): boolean => running, run: (): void => { if (disposed || viewer.isDestroyed()) return; running = !running; previous = performance.now(); status(); } },
+    { label: "效果开关", pressed: (): boolean => stage.enabled, run: (): void => { if (disposed || viewer.isDestroyed()) return; stage.enabled = !stage.enabled; scene.requestRender(); report(stage.enabled ? "雨雪效果已开启。" : "雨雪效果已关闭，当前显示原始场景。"); } },
     { label: "重置视角", run: (): void => focus(viewer, .25, district.center, 2800, -0.45) },
   ], sliders: [{ id: "weather-density", label: "粒子密度", min: 0.1, max: 1, step: 0.05, value: 0.6, unit: "×", onChange: (value: number): void => { if (disposed || viewer.isDestroyed()) return; density = value; scene.requestRender(); status(); } }], dispose: (): void => {
     if (disposed) return; disposed = true; removeFrame();

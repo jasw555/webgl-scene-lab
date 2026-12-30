@@ -34,7 +34,7 @@ export function setup(viewer: Viewer, report: (message: string) => void): Exampl
   overview();
   return {
     actions: [
-      { label: "属性着色 / 单色", run: (): void => {
+      { label: "属性着色 / 单色", pressed: (): boolean => classified, run: (): void => {
         if (!active()) return;
         classified = !classified;
         for (let index = 0; index < samples.length; index += 1) points.get(index).color = colorFor(samples[index].value);

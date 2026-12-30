@@ -10,21 +10,21 @@
   container-type: size;
   background: #07111e;
 }
-.controls { display: grid; gap: 15px; }
+.controls { display: grid; gap: 16px; }
 .field { @include chrome.field; min-width: 0; }
 .toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #d2e1ef;
-  min-height: 26px;
+  color: var(--scene-label);
+  min-height: 28px;
   gap: 12px;
   font-size: 13px;
   cursor: pointer;
   input { @include chrome.switch; }
   &:hover { color: var(--scene-text); }
 }
-.toggle + .toggle { margin-top: -6px; }
+.toggle + .toggle { margin-top: -8px; }
 .action {
   @include chrome.button;
   @include chrome.action;
@@ -38,6 +38,7 @@
   gap: 4px;
   button, li {
     @include chrome.button;
+    padding-inline: 12px;
     justify-content: space-between;
     min-width: 0;
     text-align: left;
@@ -47,31 +48,34 @@
     span { white-space: normal; overflow-wrap: anywhere; }
   }
   button {
-    background: var(--scene-field);
-    border: var(--scene-border);
+    @include chrome.action;
     color: var(--scene-text);
-    svg { color: var(--scene-accent); }
-    &:hover { border-color: var(--scene-selected-border); }
-    &[aria-expanded="true"] svg { transform: rotate(180deg); }
+    svg { color: var(--scene-muted); width: 16px; height: 16px; }
+    &[aria-expanded="true"] {
+      @include chrome.selected;
+      // 键盘焦点留在触发器，焦点环只绘制在实际操作的选项上。
+      &:focus-visible { outline-color: transparent; }
+      svg { color: inherit; transform: rotate(180deg); }
+    }
   }
   ul {
-    background: var(--scene-field);
+    @include chrome.panel;
+    backdrop-filter: none;
     border: var(--scene-border);
-    padding: 4px;
-    border-radius: 10px;
+    box-shadow: inset 0 1px 1px var(--scene-glint), 0 3px 8px var(--scene-shade);
     list-style: none;
     display: grid;
     gap: 2px;
-    color: var(--scene-muted);
   }
+  button:focus-visible + ul [data-highlighted="true"] { outline: 2px solid currentColor; outline-offset: -3px; }
   li {
-    &[aria-selected="true"] { color: var(--scene-accent); }
-    &[data-highlighted="true"], &:hover { background: var(--scene-hover); }
+    &[aria-selected="true"] { @include chrome.active; }
+    &:hover:not([aria-selected="true"]) { background: var(--scene-hover); }
   }
 }
 .footer { @include chrome.footnote; }
 @container (width < 610px) {
-  .controls { gap: 10px; }
+  .controls { gap: 8px; }
   .field:has(.select) {
     display: grid;
     grid-template-columns: minmax(70px, 30%) minmax(0, 1fr);
@@ -80,10 +84,18 @@
   }
   .select { margin-top: 0; }
   .toggle { min-height: 32px; }
+  .toggle + .toggle { margin-top: 0; }
 }
 @container (350px <= width < 610px) {
   .controls:has(.toggle + .toggle) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; }
   .controls > :not(.toggle) { grid-column: 1 / -1; }
-  .toggle { gap: 5px; }
-  .toggle + .toggle { margin-top: 0; }
+  .toggle { gap: 4px; }
+  .field:has(input[type="range"]) {
+    display: grid;
+    grid-template-columns: minmax(30%, auto) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px;
+    > span { gap: 8px; }
+    input[type="range"] { margin: 0; }
+  }
 }
