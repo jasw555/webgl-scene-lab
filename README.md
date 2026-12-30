@@ -1,5 +1,7 @@
 # WebGL 场景与特效库
 
+**简体中文** | [English](README.en.md)
+
 WebGL Scene Lab 收录 53 个 Three.js 示例和 53 个 CesiumJS 示例，用 React 和 TypeScript 编写。在左侧切换引擎，可以按分类浏览，也可以直接搜索示例名称。[在线演示](https://jasw555.github.io/webgl-scene-lab/)
 
 ## 本地运行
